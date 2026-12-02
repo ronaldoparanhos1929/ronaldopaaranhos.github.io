@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestor de Horas & Ponto Pro — Controle Automatizado</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon">⏱</div>
+        <div>
+          <div class="brand-title">Gestor de Horas</div>
+          <div class="brand-sub">Ponto &amp; Banco Pro</div>
+        </div>
+      </div>
+
+      <nav class="nav-menu" id="navMenu">
+        <button class="nav-item active" data-tab="dashboard">
+          <span class="nav-ico">📊</span>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-tab="registros">
+          <span class="nav-ico">🗓</span>
+          <span>Registro Diário</span>
+        </button>
+        <button class="nav-item" data-tab="importar">
+          <span class="nav-ico">📄</span>
+          <span>Importar PDF / Dados</span>
+        </button>
+        <button class="nav-item" data-tab="relatorios">
+          <span class="nav-ico">📑</span>
+          <span>Relatórios Detalhados</span>
+        </button>
+        <button class="nav-item" data-tab="auditoria">
+          <span class="nav-ico">⚙</span>
+          <span>Auditoria &amp; Cadastro</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-label">Saldo Atual do Banco</div>
+        <div class="sidebar-balance" id="sidebarBalance">+00:00</div>
+        <div class="sidebar-status" id="sidebarStatus">A COMPENSAR</div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-ghost btn-sm full-width" id="btnToggleTheme">
+          🌓 Alternar Tema
+        </button>
+        <div class="employee-mini" id="sidebarEmployee">
+          Ronaldo Paranhos
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="btn-icon mobile-menu-btn" id="btnMobileMenu" title="Menu">☰</button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Dashboard</h1>
+            <p class="page-subtitle" id="pageSubtitle">Visão geral automatizada de horas, banco e alertas CLT</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div class="live-clock" id="liveClock">--:--:--</div>
+          <button class="btn btn-primary" id="btnQuickPunch">
+            <span>🕒</span> Bater Ponto Agora
+          </button>
+        </div>
+      </header>
+
+      <!-- TAB 1: DASHBOARD -->
+      <section class="tab-panel active" id="tab-dashboard">
+        <!-- Quick Punch Banner -->
+        <div class="card punch-banner">
+          <div class="punch-banner-info">
+            <div class="badge badge-info" id="todayDateBadge">Hoje</div>
+            <div>
+              <h2 id="todayStatusTitle">Registro de Hoje</h2>
+              <p class="muted" id="todayPunchesSummary">Nenhuma batida registrada hoje.</p>
+            </div>
+          </div>
+          <div class="punch-banner-controls">
+            <button class="btn btn-success" id="btnPunchToday">Bater Próximo Ponto</button>
+            <button class="btn btn-outline" id="btnEditToday">Editar Hoje</button>
+          </div>
+        </div>
+
+        <!-- KPI Grid -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span>Saldo Acumulado</span>
+              <span class="kpi-tag" id="kpiBalanceTag">Banco</span>
+            </div>
+            <div class="kpi-value" id="kpiBalance">+00:00</div>
+            <div class="kpi-foot" id="kpiBalanceSub">Saldo inicial: -09:03</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span>Horas Trabalhadas</span>
+              <span class="kpi-tag" id="kpiPeriodLabel">2026</span>
+            </div>
+            <div class="kpi-value" id="kpiWorked">00:00</div>
+            <div class="kpi-foot" id="kpiWorkedDays">0 dias trabalhados</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span>Extras × Atrasos</span>
+              <span class="kpi-tag">Líquido</span>
+            </div>
+            <div class="kpi-value" id="kpiNetPeriod">+00:00</div>
+            <div class="kpi-foot" id="kpiExtraVsAtraso">+00:00 extras / -00:00 atrasos</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span>Picos do Banco</span>
+              <span class="kpi-tag">Amplitude</span>
+            </div>
+            <div class="kpi-value kpi-value-sm" id="kpiPeaks">+00:00 / -00:00</div>
+            <div class="kpi-foot" id="kpiPeaksDates">Maior crédito e maior débito</div>
+          </div>
+        </div>
+
+        <!-- Filter & Goal Row -->
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h3>Evolução do Banco de Horas (Saldo Acumulado)</h3>
+              <select id="dashPeriodSelect" class="input-sm"></select>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chartBalance" height="220"></canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Extras vs Atrasos por Mês</h3>
+              <span class="muted text-sm">Consolidado mensal</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chartMonthly" height="220"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alerts & Monthly Reconciliation -->
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h3>Alertas Trabalhistas &amp; Metas</h3>
+              <span class="badge badge-warn" id="alertsCountBadge">0 alertas</span>
+            </div>
+            <div id="alertsContainer" class="alerts-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Conferência Automática (Planilha × PDFs)</h3>
+              <span class="badge badge-success">Mai–Nov 2026</span>
+            </div>
+            <div id="pdfReconciliationSummary" class="recon-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: REGISTRO DIÁRIO -->
+      <section class="tab-panel" id="tab-registros">
+        <div class="card toolbar-card">
+          <div class="toolbar-filters">
+            <div class="field-inline">
+              <label>Mês/Período</label>
+              <select id="filterMonth" class="input"></select>
+            </div>
+            <div class="field-inline">
+              <label>Classificação</label>
+              <select id="filterTipo" class="input">
+                <option value="ALL">Todas</option>
+                <option value="Normal">Normal</option>
+                <option value="Feriado">Feriado</option>
+                <option value="Folga(DSR)">Folga(DSR)</option>
+                <option value="Falta">Falta</option>
+                <option value="Falta Justificada">Falta Justificada</option>
+                <option value="ZERADO">ZERADO</option>
+                <option value="ALERTS">Com Alerta CLT</option>
+              </select>
+            </div>
+            <div class="field-inline">
+              <label>Busca</label>
+              <input type="text" id="filterSearch" class="input" placeholder="Data ou observação..." />
+            </div>
+          </div>
+          <div class="toolbar-buttons">
+            <button class="btn btn-primary" id="btnNewDay">+ Novo Lançamento</button>
+            <button class="btn btn-outline" id="btnGenerateMonth">📅 Gerar Mês Completo</button>
+          </div>
+        </div>
+
+        <!-- Summary bar for filtered records -->
+        <div class="mini-stats-bar" id="recordsStatsBar"></div>
+
+        <div class="card table-card">
+          <div class="table-responsive">
+            <table class="data-table" id="recordsTable">
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Dia</th>
+                  <th>Classificação</th>
+                  <th>Ent 1</th>
+                  <th>Saí 1</th>
+                  <th>Ent 2</th>
+                  <th>Saí 2</th>
+                  <th>Trab.</th>
+                  <th>Comp. (I)</th>
+                  <th>Exec. (J)</th>
+                  <th>Extra (K)</th>
+                  <th>Atraso (L)</th>
+                  <th>Saldo (M)</th>
+                  <th>Noturno</th>
+                  <th>Alertas</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="recordsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: IMPORTAR PDF / DADOS -->
+      <section class="tab-panel" id="tab-importar">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h3>Importar Cartão de Ponto (PDF)</h3>
+              <span class="badge badge-info">100% Offline</span>
+            </div>
+            <p class="muted mb-12">
+              Arraste um ou mais arquivos PDF do <strong>Cartão de Ponto (Motiva / Metrô Bahia / RM Chronus)</strong>.
+              O sistema lê todas as batidas, ocorrências, feriados e saldos diretamente no navegador.
+            </p>
+            <div class="dropzone" id="pdfDropzone">
+              <div class="dropzone-ico">📄</div>
+              <div class="dropzone-title">Solte os PDFs aqui ou clique para selecionar</div>
+              <div class="dropzone-sub">Suporta importação em lote (ex: vários meses de uma vez)</div>
+              <input type="file" id="pdfFileInput" accept=".pdf,application/pdf" multiple hidden />
+            </div>
+            <div id="pdfImportStatus" class="mt-12"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Backup, CSV e Base 2026</h3>
+              <span class="badge badge-neutral">Dados Locais</span>
+            </div>
+            <p class="muted mb-12">
+              Seus registros ficam salvos automaticamente no navegador (<code>localStorage</code>).
+              Você também pode importar/exportar JSON/CSV ou carregar os dados já extraídos da sua planilha e PDFs.
+            </p>
+            <div class="stack-buttons">
+              <button class="btn btn-primary" id="btnLoadSeed2026">
+                📥 Carregar Base Completa 2026 (Planilha + 7 PDFs)
+              </button>
+              <button class="btn btn-outline" id="btnExportJSON">
+                💾 Exportar Backup Completo (.json)
+              </button>
+              <button class="btn btn-outline" id="btnImportJSON">
+                📂 Restaurar Backup (.json)
+              </button>
+              <input type="file" id="jsonFileInput" accept=".json,application/json" hidden />
+              <button class="btn btn-outline" id="btnExportCSV">
+                📊 Exportar Registros Calculados (.csv)
+              </button>
+              <button class="btn btn-danger-outline" id="btnClearData">
+                🗑 Limpar Todos os Registros
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Preview of parsed PDFs before applying -->
+        <div class="card mt-16 hidden" id="pdfPreviewCard">
+          <div class="card-header">
+            <h3>Pré-visualização dos PDFs Lidos</h3>
+            <div class="btn-group">
+              <button class="btn btn-success" id="btnApplyPdfImport">✅ Mesclar e Salvar no Sistema</button>
+              <button class="btn btn-ghost" id="btnCancelPdfImport">Cancelar</button>
+            </div>
+          </div>
+          <div id="pdfPreviewBody"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: RELATÓRIOS DETALHADOS -->
+      <section class="tab-panel" id="tab-relatorios">
+        <div class="card toolbar-card no-print">
+          <div class="toolbar-filters">
+            <div class="field-inline">
+              <label>Período do Relatório</label>
+              <select id="reportPeriodSelect" class="input"></select>
+            </div>
+          </div>
+          <div class="toolbar-buttons">
+            <button class="btn btn-primary" id="btnPrintReport">🖨 Imprimir / Salvar PDF</button>
+            <button class="btn btn-outline" id="btnExportReportCSV">📊 Exportar Relatório CSV</button>
+          </div>
+        </div>
+
+        <div id="reportPrintableArea">
+          <!-- Cabeçalho estilo Cartão de Ponto -->
+          <div class="card report-header-card" id="reportHeaderCard"></div>
+
+          <!-- Resumo Executivo & Totais com Acréscimos -->
+          <div class="card mt-16">
+            <div class="card-header">
+              <h3>Detalhamento por Categoria, Acréscimos (%) e Estimativa Financeira</h3>
+              <span class="muted text-sm" id="reportHourlyInfo"></span>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table" id="reportBreakdownTable">
+                <thead>
+                  <tr>
+                    <th>Categoria</th>
+                    <th>Horas Extras</th>
+                    <th>Acréscimo</th>
+                    <th>Total c/ Acrésc.</th>
+                    <th>Banco de Horas</th>
+                    <th>Hora Extra Paga</th>
+                    <th>Horas Negativas</th>
+                    <th>Valor Estimado (R$)</th>
+                  </tr>
+                </thead>
+                <tbody id="reportBreakdownTbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Consolidado Mês a Mês -->
+          <div class="card mt-16">
+            <div class="card-header">
+              <h3>Resumo Consolidado Mês a Mês</h3>
+              <span class="muted text-sm">Comparativo com saldos oficiais dos PDFs</span>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Mês</th>
+                    <th>Dias Trab.</th>
+                    <th>Horas Trab.</th>
+                    <th>Extras</th>
+                    <th>Atrasos</th>
+                    <th>Saldo Período</th>
+                    <th>Saldo Acumulado</th>
+                    <th>Noturno</th>
+                    <th>Conferência PDF</th>
+                  </tr>
+                </thead>
+                <tbody id="reportMonthlyTbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Espelho Diário do Período -->
+          <div class="card mt-16">
+            <div class="card-header">
+              <h3>Espelho Detalhado de Ponto do Período</h3>
+              <span class="muted text-sm" id="reportMirrorCount"></span>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table data-table-compact">
+                <thead>
+                  <tr>
+                    <th>Data</th>
+                    <th>Dia</th>
+                    <th>Tipo</th>
+                    <th>Ent 1</th>
+                    <th>Saí 1</th>
+                    <th>Ent 2</th>
+                    <th>Saí 2</th>
+                    <th>Trab.</th>
+                    <th>Comp.</th>
+                    <th>Exec.</th>
+                    <th>Extra</th>
+                    <th>Atraso</th>
+                    <th>Saldo</th>
+                    <th>Noturno</th>
+                    <th>Obs.</th>
+                  </tr>
+                </thead>
+                <tbody id="reportMirrorTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: AUDITORIA & CADASTRO -->
+      <section class="tab-panel" id="tab-auditoria">
+        <!-- Auditoria das Fórmulas da Planilha -->
+        <div class="card mb-16">
+          <div class="card-header">
+            <h3>Auditoria Completa das Fórmulas da Planilha ("Hora Extra 6.0 CCR.xlsm")</h3>
+            <span class="badge badge-success">Verificado em 335 dias + 7 PDFs</span>
+          </div>
+          <div class="audit-grid" id="formulaAuditContainer"></div>
+        </div>
+
+        <!-- Cadastro & Configurações -->
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h3>Dados do Colaborador &amp; Salário</h3>
+              <button class="btn btn-primary btn-sm" id="btnSaveSettings">Salvar Parâmetros</button>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Nome Completo</label>
+                <input type="text" id="cfgName" class="input" />
+              </div>
+              <div class="form-group">
+                <label>Chapa / Matrícula</label>
+                <input type="text" id="cfgChapa" class="input" />
+              </div>
+              <div class="form-group">
+                <label>Função</label>
+                <input type="text" id="cfgRole" class="input" />
+              </div>
+              <div class="form-group">
+                <label>Departamento / Seção</label>
+                <input type="text" id="cfgDept" class="input" />
+              </div>
+              <div class="form-group">
+                <label>Salário Base (R$)</label>
+                <input type="number" step="0.01" id="cfgSalary" class="input" />
+              </div>
+              <div class="form-group">
+                <label>Carga Mensal (Horas)</label>
+                <input type="number" id="cfgMonthlyHours" class="input" />
+              </div>
+              <div class="form-group">
+                <label>Tolerância Diária (min)</label>
+                <input type="number" id="cfgTolerance" class="input" />
+              </div>
+              <div class="form-group">
+                <label>Saldo Inicial do Banco (HH:MM, ex: -09:03)</label>
+                <input type="text" id="cfgInitBalance" class="input" placeholder="-09:03" />
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Acréscimos (%) &amp; Alertas CLT</h3>
+              <span class="muted text-sm">Aba Cadastro</span>
+            </div>
+            <div class="form-grid" id="ratesConfigGrid"></div>
+            <div class="clt-alert-box mt-12">
+              <strong>Referência Legal (da aba Cadastro da sua planilha):</strong>
+              <ul>
+                <li>Dia da Semana / Sábado / Interjornada / Intrajornada: mínimo CLT recomendado é <strong>50%</strong>.</li>
+                <li>Feriado / DSR: mínimo CLT recomendado é <strong>100%</strong>.</li>
+                <li>Adicional Noturno (22h às 05h): mínimo CLT recomendado é <strong>20%</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Jornada Semanal & Feriados -->
+        <div class="grid-2 mt-16">
+          <div class="card">
+            <div class="card-header">
+              <h3>Jornada Semanal Padrão</h3>
+              <span class="muted text-sm" id="weeklyHoursTotal">44h / semana</span>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table data-table-compact">
+                <thead>
+                  <tr>
+                    <th>Dia</th>
+                    <th>Entrada</th>
+                    <th>Saída Almoço</th>
+                    <th>Volta Almoço</th>
+                    <th>Saída</th>
+                    <th>Meta</th>
+                  </tr>
+                </thead>
+                <tbody id="scheduleConfigTbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Feriados Cadastrados</h3>
+              <div class="inline-add">
+                <input type="date" id="newHolidayDate" class="input-sm" />
+                <input type="text" id="newHolidayName" class="input-sm" placeholder="Nome do feriado" />
+                <button class="btn btn-primary btn-sm" id="btnAddHoliday">+</button>
+              </div>
+            </div>
+            <div id="holidaysList" class="holidays-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL DE LANÇAMENTO / EDIÇÃO DE DIA -->
+  <div class="modal-backdrop hidden" id="dayModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">Editar Registro</h3>
+        <button class="btn-icon" id="btnCloseModal">✕</button>
+      </div>
+      <form id="dayForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Data</label>
+            <input type="date" id="fldDate" class="input" required />
+          </div>
+          <div class="form-group">
+            <label>Classificação</label>
+            <select id="fldTipo" class="input">
+              <option value="Normal">Normal</option>
+              <option value="Feriado">Feriado</option>
+              <option value="Folga(DSR)">Folga(DSR)</option>
+              <option value="Falta">Falta</option>
+              <option value="Falta Justificada">Falta Justificada (Abono)</option>
+              <option value="ZERADO">ZERADO (Fechamento Banco)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Entrada 1</label>
+            <input type="time" id="fldEnt1" class="input" />
+          </div>
+          <div class="form-group">
+            <label>Saída 1</label>
+            <input type="time" id="fldSai1" class="input" />
+          </div>
+          <div class="form-group">
+            <label>Entrada 2</label>
+            <input type="time" id="fldEnt2" class="input" />
+          </div>
+          <div class="form-group">
+            <label>Saída 2</label>
+            <input type="time" id="fldSai2" class="input" />
+          </div>
+          <div class="form-group">
+            <label>Ação</label>
+            <select id="fldAcao" class="input">
+              <option value="Banco de horas">Banco de horas</option>
+              <option value="Hora extra">Hora extra (Paga)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Observação</label>
+            <input type="text" id="fldObs" class="input" placeholder="Ex: Day Off, Atestado, Turno noite..." />
+          </div>
+        </div>
+
+        <!-- Live preview inside modal -->
+        <div class="modal-preview" id="modalLivePreview"></div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-danger-outline" id="btnDeleteDay">Excluir Dia</button>
+          <div class="btn-group">
+            <button type="button" class="btn btn-outline" id="btnFillDefault">Preencher Horário Padrão</button>
+            <button type="button" class="btn btn-ghost" id="btnCancelModal">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Salvar Registro</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="js/calculator.js"></script>
+  <script src="js/pdf-parser.js"></script>
+  <script src="js/seed-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
