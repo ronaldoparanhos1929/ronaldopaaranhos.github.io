@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>BATTLE CITY 1990 - Tanques de Guerra Clássico</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+    <script>
+        window.onerror = function(msg, url, line, col, error) {
+            console.error("Window Error:", msg, url, line, col, error);
+            const errDiv = document.createElement('div');
+            errDiv.style = "position:fixed;top:0;left:0;width:100%;background:#e74c3c;color:#fff;padding:12px;font-family:monospace;font-size:12px;z-index:99999;";
+            errDiv.innerHTML = "<strong>AVISO DO SISTEMA:</strong> " + msg + " (" + (url ? url.split('/').pop() : '') + ":" + line + ")";
+            document.body.appendChild(errDiv);
+        };
+    </script>
+</head>
+<body>
+
+    <!-- TOP NAVIGATION BAR -->
+    <header class="top-navbar">
+        <div class="brand-title">
+            <span class="brand-icon">🛡️</span>
+            <span>TANK 1990 CLASSIC</span>
+            <span class="badge-creator">CRIADO POR MIM</span>
+        </div>
+        <div class="nav-actions">
+            <button id="btnTopBackMenu" class="btn-retro btn-sm btn-danger hidden">◀ VOLTAR AO MENU</button>
+            <button id="btnTopWorkshop" class="btn-retro btn-sm btn-gold">🛒 OFICINA</button>
+            <button id="btnSoundToggle" class="btn-retro btn-sm">🔊 SOM</button>
+            <button id="btnMenuRanking" class="btn-retro btn-sm">🏆 RANK</button>
+            <button id="btnMenuAccount" class="btn-retro btn-sm">👤 CONTAS</button>
+        </div>
+    </header>
+
+    <!-- ========================================================
+         MAIN MENU SCREEN
+         ======================================================== -->
+    <main id="mainMenu" class="menu-container">
+        <div class="menu-logo-box">
+            <div class="menu-title-sub">★ CRIADO POR MIM ★ RETRO ARCADE EDITION</div>
+            <h1 class="menu-logo">BATTLE CITY<br>TANK 1990</h1>
+            <p class="menu-subtitle">DESENVOLVIDO &bull; CRIADO POR MIM &bull; 99.999+ FASES</p>
+        </div>
+
+        <!-- Active User Display Card -->
+        <div class="active-user-container" id="activeUserDisplay">
+            <!-- Injected via JavaScript -->
+        </div>
+
+        <!-- Menu Action Options -->
+        <div class="menu-options">
+            <button id="btnStartGame" class="btn-retro btn-primary btn-lg">▶ JOGAR AGORA</button>
+            <button id="btnOpenWorkshop" class="btn-retro btn-gold btn-lg">🛒 OFICINA DE ARMAS & UPGRADES</button>
+            <button id="btnOpenStageSelect" class="btn-retro">🚩 SELECIONAR FASE (1-9999+)</button>
+            <button id="btnOpenAccounts" class="btn-retro">👤 GERENCIAR CONTAS</button>
+            <button id="btnOpenRanking" class="btn-retro">🏆 RANKING GERAL</button>
+            <button id="btnOpenHelp" class="btn-retro">❓ COMO JOGAR & CRÉDITOS</button>
+        </div>
+
+        <div class="menu-footer">
+            <label style="cursor:pointer; display:flex; align-items:center; gap:6px;">
+                <input type="checkbox" id="crtToggle" checked> Efeito Tubo CRT
+            </label>
+            <div class="creator-credits">★ JOGO CRIADO POR MIM ★ v3.0 &bull; HTML5 Canvas</div>
+        </div>
+    </main>
+
+    <!-- ========================================================
+         GAMEPLAY SCREEN & ARCADE CABINET
+         ======================================================== -->
+    <div id="gameWrapper" class="game-wrapper hidden">
+        <div class="arcade-bezel">
+            <!-- 624x624 Canvas for 26x26 Grid -->
+            <div class="canvas-container crt-scanlines" id="canvasContainer">
+                <canvas id="gameCanvas" width="624" height="624"></canvas>
+            </div>
+
+            <!-- Arcade Right HUD Sidebar -->
+            <aside class="game-hud-sidebar">
+                <!-- Enemies Remaining -->
+                <div class="hud-section">
+                    <div class="hud-label">INIMIGOS</div>
+                    <div id="hudEnemyGrid" class="hud-enemy-grid">
+                        <!-- 20 icons generated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Player Info & Lives -->
+                <div class="hud-section">
+                    <div class="hud-label">JOGADOR</div>
+                    <div id="hudPlayerName" class="hud-value" style="font-size:9px; margin-bottom:4px;">JOGADOR 1</div>
+                    <div class="hud-lives-box">
+                        <span class="hud-player-tank-icon"></span>
+                        <span id="hudLives" class="hud-lives-count">3</span>
+                    </div>
+                </div>
+
+                <!-- Coins / Moedas -->
+                <div class="hud-section">
+                    <div class="hud-label">MOEDAS</div>
+                    <div id="hudCoins" class="hud-value" style="color:#f1c40f;">🪙 0</div>
+                </div>
+
+                <!-- Weapon Active -->
+                <div class="hud-section">
+                    <div class="hud-label">ARMA ATIVA</div>
+                    <div id="hudWeapon" class="hud-value" style="font-size:8px; color:#00cec9;">💥 CANHÃO</div>
+                </div>
+
+                <!-- Support Abilities -->
+                <div class="hud-section">
+                    <div class="hud-label">SUPORTE (Q/E)</div>
+                    <div style="display:flex; justify-content:space-between; font-size:8px; margin-top:2px;">
+                        <span id="hudAirstrikes" title="Tecla Q para Ataque Aéreo">💣 x1</span>
+                        <span id="hudShields" title="Tecla E para Escudo">🛡️ x1</span>
+                    </div>
+                </div>
+
+                <!-- Score -->
+                <div class="hud-section">
+                    <div class="hud-label">PONTOS</div>
+                    <div id="hudScore" class="hud-value" style="color:#f1c40f;">000000</div>
+                </div>
+
+                <!-- High Score -->
+                <div class="hud-section">
+                    <div class="hud-label">RECORDE</div>
+                    <div id="hudHighScore" class="hud-value">000000</div>
+                </div>
+
+                <!-- Stage Flag -->
+                <div class="hud-section" style="margin-bottom:0;">
+                    <div class="hud-label">FASE</div>
+                    <div class="hud-flag-box">
+                        <span class="hud-flag-icon">🚩</span>
+                        <span id="hudStage" class="hud-stage-num">1</span>
+                    </div>
+                </div>
+
+                <!-- HUD Quick Actions -->
+                <div class="hud-section" style="margin-top:10px; display:flex; flex-direction:column; gap:5px;">
+                    <button id="btnHudWorkshop" class="btn-retro btn-sm btn-gold" style="width:100%;">🛒 OFICINA</button>
+                    <button id="btnHudPause" class="btn-retro btn-sm" style="width:100%;">⏸️ PAUSE</button>
+                    <button id="btnHudBackMenu" class="btn-retro btn-sm btn-danger" style="width:100%;">◀ MENU</button>
+                </div>
+
+                <div class="hud-creator-tag">CRIADO POR MIM</div>
+            </aside>
+        </div>
+
+        <!-- Touch Virtual Controls for Mobile -->
+        <div id="touchControls" class="touch-controls">
+            <div class="dpad-container">
+                <button class="dpad-btn dpad-up" data-dir="0">▲</button>
+                <button class="dpad-btn dpad-left" data-dir="3">◀</button>
+                <div class="dpad-btn dpad-center"></div>
+                <button class="dpad-btn dpad-right" data-dir="1">▶</button>
+                <button class="dpad-btn dpad-down" data-dir="2">▼</button>
+            </div>
+            <div class="touch-actions">
+                <div style="display:flex; gap:6px;">
+                    <button id="btnTouchAirstrike" class="touch-btn touch-skill" title="Ataque Aéreo">💣</button>
+                    <button id="btnTouchShield" class="touch-btn touch-skill" title="Escudo">🛡️</button>
+                    <button id="btnTouchWeapon" class="touch-btn touch-skill" title="Trocar Arma">🔄</button>
+                </div>
+                <div style="display:flex; gap:6px;">
+                    <button id="btnTouchPause" class="touch-btn touch-pause">PAUSE</button>
+                    <button id="btnTouchFire" class="touch-btn touch-fire">TIRO</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================
+         MODALS & DIALOGS
+         ======================================================== -->
+
+    <!-- PAUSE MODAL -->
+    <div id="pauseModal" class="modal-overlay hidden">
+        <div class="modal-content" style="max-width:380px; text-align:center;">
+            <h2 class="modal-title" style="margin-bottom:20px;">⏸️ JOGO PAUSADO</h2>
+            <div style="display:flex; flex-direction:column; gap:12px;">
+                <button id="btnResume" class="btn-retro btn-primary">Continuar (P)</button>
+                <button id="btnPauseWorkshop" class="btn-retro btn-gold">🛒 Abrir Oficina</button>
+                <button id="btnRestartStage" class="btn-retro">Reiniciar Fase</button>
+                <button id="btnQuitToMenu" class="btn-retro btn-danger">Menu Principal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- STAGE CLEAR / TALLY MODAL (AUTHENTIC NES) -->
+    <div id="stageClearModal" class="modal-overlay hidden">
+        <div class="modal-content tally-box" style="max-width:440px;">
+            <h2 id="tallyStageTitle" class="tally-title">FASE CONCLUÍDA!</h2>
+            
+            <table class="tally-table">
+                <tbody>
+                    <tr>
+                        <td class="tally-tank-cell">
+                            <span class="tally-tank-icon" style="background:#bdc3c7;"></span>
+                            <span>BÁSICO</span>
+                        </td>
+                        <td id="tallyBasicCount">0</td>
+                        <td id="tallyBasicPts">0 PTS</td>
+                    </tr>
+                    <tr>
+                        <td class="tally-tank-cell">
+                            <span class="tally-tank-icon" style="background:#ecf0f1;"></span>
+                            <span>RÁPIDO</span>
+                        </td>
+                        <td id="tallyFastCount">0</td>
+                        <td id="tallyFastPts">0 PTS</td>
+                    </tr>
+                    <tr>
+                        <td class="tally-tank-cell">
+                            <span class="tally-tank-icon" style="background:#27ae60;"></span>
+                            <span>POTENTE</span>
+                        </td>
+                        <td id="tallyPowerCount">0</td>
+                        <td id="tallyPowerPts">0 PTS</td>
+                    </tr>
+                    <tr>
+                        <td class="tally-tank-cell">
+                            <span class="tally-tank-icon" style="background:#e74c3c;"></span>
+                            <span>BLINDADO</span>
+                        </td>
+                        <td id="tallyArmorCount">0</td>
+                        <td id="tallyArmorPts">0 PTS</td>
+                    </tr>
+                    <tr class="tally-total-row">
+                        <td>TOTAL</td>
+                        <td id="tallyTotalKills">0</td>
+                        <td id="tallyTotalScore">0 PTS</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="tally-coin-reward">
+                🪙 RECOMPENSA DE FASE: +<strong id="tallyCoinsBonus">115</strong> MOEDAS!
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:8px; margin-top:14px;">
+                <button id="btnNextStage" class="btn-retro btn-primary btn-lg" style="width:100%;">
+                    PRÓXIMA FASE ➔
+                </button>
+                <button id="btnTallyWorkshop" class="btn-retro btn-gold" style="width:100%;">
+                    🛒 OFICINA (MELHORIAS & ARMAS)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- GAME OVER MODAL -->
+    <div id="gameOverModal" class="modal-overlay hidden">
+        <div class="modal-content" style="max-width:400px; text-align:center;">
+            <h2 class="modal-title" style="color:#e74c3c; font-size:20px; margin-bottom:12px;">💀 GAME OVER</h2>
+            <p id="gameOverReason" style="font-size:10px; color:#bdc3c7; margin-bottom:20px;">Sua base foi destruída!</p>
+            
+            <div style="background:#11141e; border:1px solid #2d3436; padding:15px; margin-bottom:20px; text-align:left;">
+                <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                    <span>Fase Atingida:</span>
+                    <strong id="gameOverStage" style="color:var(--gold);">FASE 1</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between;">
+                    <span>Pontuação Final:</span>
+                    <strong id="gameOverScore" style="color:#2ecc71;">0 PTS</strong>
+                </div>
+            </div>
+
+            <div style="display:flex; gap:10px; justify-content:center;">
+                <button id="btnRetryGameOver" class="btn-retro btn-primary">Tentar De Novo</button>
+                <button id="btnMenuGameOver" class="btn-retro">Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ACCOUNTS MANAGER MODAL -->
+    <div id="accountsModal" class="modal-overlay hidden">
+        <div class="modal-content" style="max-width:620px;">
+            <div class="modal-header">
+                <h2 class="modal-title">👤 GERENCIADOR DE CONTAS</h2>
+                <button class="close-modal-btn">&times;</button>
+            </div>
+
+            <div class="accounts-container">
+                <!-- Create Account Form -->
+                <form id="formCreateAccount" class="create-account-card">
+                    <div style="font-size:10px; color:var(--gold); margin-bottom:10px;">CRIAR NOVA CONTA:</div>
+                    <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end;">
+                        <div class="form-group" style="flex-grow:1; margin-bottom:0;">
+                            <label for="inputNewUsername">Nome ou Apelido:</label>
+                            <input type="text" id="inputNewUsername" class="retro-input" placeholder="Ex: Capitão_Silva" maxlength="18" required>
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label for="inputTankColor">Cor do Tanque:</label>
+                            <input type="color" id="inputTankColor" class="retro-color-input" value="#f1c40f">
+                        </div>
+                        <button type="submit" class="btn-retro btn-success" style="height:38px;">+ CRIAR</button>
+                    </div>
+                </form>
+
+                <!-- Accounts List -->
+                <div style="font-size:10px; color:#bdc3c7; margin-top:6px;">CONTAS SALVAS:</div>
+                <div id="accountsList" class="accounts-list">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Backup Import/Export -->
+                <div class="backup-actions">
+                    <button id="btnExportData" class="btn-retro btn-sm">💾 Exportar Dados (Backup)</button>
+                    <label class="btn-retro btn-sm" style="cursor:pointer;">
+                        📥 Importar Backup
+                        <input type="file" id="inputImportData" accept=".json" style="display:none;">
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- USER PROFILE & ACHIEVEMENTS MODAL -->
+    <div id="profileModal" class="modal-overlay hidden">
+        <div class="modal-content" style="max-width:580px;">
+            <div class="modal-header">
+                <h2 class="modal-title">DETALHES DO JOGADOR</h2>
+                <button class="close-modal-btn">&times;</button>
+            </div>
+
+            <div style="text-align:center; margin-bottom:16px;">
+                <h3 id="profileUsername" style="font-size:16px;">JOGADOR 1</h3>
+            </div>
+
+            <div class="profile-stats-grid">
+                <div class="stat-box">
+                    <span style="font-size:8px; color:#bdc3c7;">RECORDE PESSOAL</span>
+                    <div id="profileHighScore" class="stat-num">0</div>
+                </div>
+                <div class="stat-box">
+                    <span style="font-size:8px; color:#bdc3c7;">FASE MÁXIMA</span>
+                    <div id="profileMaxStage" class="stat-num">1</div>
+                </div>
+                <div class="stat-box">
+                    <span style="font-size:8px; color:#bdc3c7;">TOTAL DE KILLS</span>
+                    <div id="profileTotalKills" class="stat-num">0</div>
+                </div>
+                <div class="stat-box">
+                    <span style="font-size:8px; color:#bdc3c7;">PRECISÃO DE TIRO</span>
+                    <div id="profileAccuracy" class="stat-num">0%</div>
+                </div>
+                <div class="stat-box">
+                    <span style="font-size:8px; color:#bdc3c7;">PARTIDAS JOGADAS</span>
+                    <div id="profileGamesPlayed" class="stat-num">0</div>
+                </div>
+                <div class="stat-box">
+                    <span style="font-size:8px; color:#bdc3c7;">FASES VENCIDAS</span>
+                    <div id="profileGamesWon" class="stat-num">0</div>
+                </div>
+            </div>
+
+            <!-- Inimigos Abatidos -->
+            <div style="background:#11141e; border:1px solid #2d3436; padding:10px; margin-bottom:16px; font-size:9px;">
+                <div style="color:var(--gold); margin-bottom:8px;">INIMIGOS DESTRUÍDOS POR TIPO:</div>
+                <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:6px; text-align:center;">
+                    <div>Básico: <span id="profileBasicKills" style="color:#fff;">0</span></div>
+                    <div>Rápido: <span id="profileFastKills" style="color:#fff;">0</span></div>
+                    <div>Potente: <span id="profilePowerKills" style="color:#fff;">0</span></div>
+                    <div>Blindado: <span id="profileArmorKills" style="color:#fff;">0</span></div>
+                </div>
+            </div>
+
+            <div style="font-size:10px; color:var(--gold); margin-bottom:8px;">CONQUISTAS:</div>
+            <div id="profileAchievementsList" class="achievements-list">
+                <!-- Achievements injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- RANKING / LEADERBOARD MODAL -->
+    <div id="rankingModal" class="modal-overlay hidden">
+        <div class="modal-content" style="max-width:680px;">
+            <div class="modal-header">
+                <h2 class="modal-title">🏆 QUADRO DE LÍDERES (RANKING)</h2>
+                <button class="close-modal-btn">&times;</button>
+            </div>
+
+            <!-- Ranking Tabs -->
+            <div class="ranking-tabs">
+                <button class="btn-retro rank-tab-btn active" data-tab="highScore">Maior Pontuação</button>
+                <button class="btn-retro rank-tab-btn" data-tab="maxStage">Fase Mais Alta</button>
+                <button class="btn-retro rank-tab-btn" data-tab="totalKills">Total de Kills</button>
+                <button class="btn-retro rank-tab-btn" data-tab="accuracy">Precisão</button>
+            </div>
+
+            <div class="ranking-options">
+                <label style="cursor:pointer; display:flex; align-items:center; gap:6px;">
+                    <input type="checkbox" id="toggleBotsCheckbox" checked> Incluir Rivais Arcade (Bots)
+                </label>
+            </div>
+
+            <!-- Leaderboard Table -->
+            <div class="table-responsive">
+                <table class="retro-table">
+                    <thead>
+                        <tr>
+                            <th>POS</th>
+                            <th>JOGADOR</th>
+                            <th>RECORDE</th>
+                            <th>FASE</th>
+                            <th>KILLS</th>
+                            <th>PRECISÃO</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rankingTableBody">
+                        <!-- Injected by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- STAGE SELECT MODAL -->
+    <div id="stageSelectModal" class="modal-overlay hidden">
+        <div class="modal-content" style="max-width:480px; text-align:center;">
+            <div class="modal-header">
+                <h2 class="modal-title">🚩 ESCOLHER FASE</h2>
+                <button class="close-modal-btn">&times;</button>
+            </div>
+
+            <p style="font-size:9px; color:#bdc3c7; margin-bottom:14px;">
+                Digite qualquer número de fase entre <strong>1 e 99.999+</strong>:
+            </p>
+
+            <div style="display:flex; justify-content:center; gap:10px; margin-bottom:20px;">
+                <input type="number" id="inputStageNumber" class="retro-input" style="width:140px; text-align:center;" min="1" max="99999" value="1">
+                <button id="btnJumpStage" class="btn-retro btn-primary">INICIAR FASE</button>
+            </div>
+
+            <div style="font-size:9px; color:var(--gold); text-align:left; margin-bottom:6px;">ACESSO RÁPIDO:</div>
+            <div id="stageQuickGrid" class="stage-quick-grid">
+                <!-- Generated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- WORKSHOP & ARMORY MODAL (OFICINA DE ARMAS E EQUIPAMENTOS) -->
+    <div id="workshopModal" class="modal-overlay hidden">
+        <div class="modal-content workshop-modal" style="max-width:760px;">
+            <div class="modal-header">
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <h2 class="modal-title" style="color:var(--gold);">🛒 OFICINA DE ARMAS & UPGRADES</h2>
+                </div>
+                <div style="display:flex; align-items:center; gap:12px;">
+                    <span id="workshopCoinBalance" class="coin-balance-pill">🪙 0 MOEDAS</span>
+                    <button class="close-modal-btn">&times;</button>
+                </div>
+            </div>
+
+            <!-- Workshop Tabs -->
+            <div class="workshop-tabs">
+                <button class="btn-retro workshop-tab-btn active" data-tab="weapons">🔫 ARSENAL DE ARMAS</button>
+                <button class="btn-retro workshop-tab-btn" data-tab="upgrades">🛠️ MELHORAR EQUIPAMENTOS</button>
+                <button class="btn-retro workshop-tab-btn" data-tab="abilities">⚡ SUPORTE & HABILIDADES</button>
+            </div>
+
+            <!-- Tab Content: Weapons -->
+            <div id="workshopTabWeapons" class="workshop-tab-pane">
+                <div id="workshopWeaponsGrid" class="workshop-grid">
+                    <!-- Injected dynamically by JS -->
+                </div>
+            </div>
+
+            <!-- Tab Content: Upgrades -->
+            <div id="workshopTabUpgrades" class="workshop-tab-pane hidden">
+                <div id="workshopUpgradesGrid" class="workshop-grid">
+                    <!-- Injected dynamically by JS -->
+                </div>
+            </div>
+
+            <!-- Tab Content: Abilities -->
+            <div id="workshopTabAbilities" class="workshop-tab-pane hidden">
+                <div id="workshopAbilitiesGrid" class="workshop-grid">
+                    <!-- Injected dynamically by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HELP / INSTRUCTIONS MODAL -->
+    <div id="helpModal" class="modal-overlay hidden">
+        <div class="modal-content" style="max-width:580px;">
+            <div class="modal-header">
+                <h2 class="modal-title">❓ COMO JOGAR & CRÉDITOS</h2>
+                <button class="close-modal-btn">&times;</button>
+            </div>
+
+            <div style="font-size:9px; line-height:1.8; color:#ecf0f1;">
+                <div class="credits-banner" style="background:#1e272e; border:2px solid var(--gold); padding:10px; margin-bottom:12px; text-align:center;">
+                    <div style="color:var(--gold); font-size:12px; margin-bottom:4px;">★ JOGO CRIADO POR MIM ★</div>
+                    <p style="color:#bdc3c7; font-size:8px;">Edição Especial Aprimorada com Loja de Armas, Equipamentos de Guerra, Física Suave e Ranking Global!</p>
+                </div>
+
+                <h4 style="color:var(--gold); margin-bottom:6px;">🎯 OBJETIVO:</h4>
+                <p>Destrua todos os 20 tanques inimigos em cada fase e <strong>PROTEJA A BASE DE COMANDO (ÁGUIA)</strong> na parte inferior do mapa! Se a águia for atingida, é Game Over imediato!</p>
+
+                <h4 style="color:var(--gold); margin:12px 0 6px 0;">🎮 CONTROLES:</h4>
+                <ul style="margin-left:18px; margin-bottom:12px;">
+                    <li><strong>Setas do Teclado ou W, A, S, D:</strong> Mover o tanque (com Corner Assist suave)</li>
+                    <li><strong>Barra de Espaço ou Tecla J:</strong> Disparar canhão</li>
+                    <li><strong>Teclas 1, 2, 3, 4, 5 ou TAB:</strong> Trocar entre armas compradas</li>
+                    <li><strong>Tecla Q:</strong> Chamar Ataque Aéreo (Bombardeio massivo)</li>
+                    <li><strong>Tecla E:</strong> Ativar Escudo de Força Emergencial (6 segundos)</li>
+                    <li><strong>Tecla P ou Esc:</strong> Pausar jogo / Acessar Oficina</li>
+                    <li><strong>Mobile / Celular:</strong> Use o D-Pad virtual e botões de Tiro e Habilidades na tela</li>
+                </ul>
+
+                <h4 style="color:var(--gold); margin:12px 0 6px 0;">🪙 MOEDAS & OFICINA:</h4>
+                <p>Tanques inimigos destruídos deixam cair <strong>Moedas de Ouro 🪙</strong>! Colete-as no mapa ou após vencer cada fase para comprar <strong>Canhões Duplos, Escopetas, Lasers de Plasma, Lança-Mísseis</strong> e aprimorar sua <strong>Blindagem de Titânio, Motor, Velocidade e Ímã</strong> na Oficina!</p>
+
+                <h4 style="color:var(--gold); margin:12px 0 6px 0;">⚡ POWER-UPS ESPECIAIS:</h4>
+                <ul style="margin-left:18px; margin-bottom:12px;">
+                    <li><strong>⭐ Estrela:</strong> Aumenta a velocidade e poder de fogo do tanque (nível 4 destrói aço!)</li>
+                    <li><strong>🛡️ Capacete:</strong> Escudo de invulnerabilidade por 12 segundos</li>
+                    <li><strong>💣 Bomba:</strong> Elimina instantaneamente todos os inimigos na tela</li>
+                    <li><strong>⏱️ Relógio:</strong> Congela todos os inimigos por 10 segundos</li>
+                    <li><strong>⛏️ Pá:</strong> Transforma a parede da base em aço impenetrável temporariamente</li>
+                    <li><strong>🎖️ Tanque:</strong> +1 Vida extra</li>
+                </ul>
+
+                <h4 style="color:var(--gold); margin:12px 0 6px 0;">🧱 TIPOS DE TERRENO:</h4>
+                <ul style="margin-left:18px;">
+                    <li><strong>Tijolo Vermelho:</strong> Destrutível por qualquer tiro</li>
+                    <li><strong>Aço Branco:</strong> Impenetrável (apenas tiro nível 4 ou míssil fura)</li>
+                    <li><strong>Água Azul:</strong> Tanques não passam, mas os tiros atravessam</li>
+                    <li><strong>Floresta Verde:</strong> Dá camuflagem escondendo os tanques sob a folhagem</li>
+                    <li><strong>Gelo:</strong> Faz o tanque deslizar ao se mover</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS (Ordered by dependencies) -->
+    <script src="js/audio.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/levels.js"></script>
+    <script src="js/entities.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/ui.js"></script>
+</body>
+</html>
