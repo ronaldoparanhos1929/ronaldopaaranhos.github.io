@@ -54,5 +54,21 @@ window.portfolioProjects = [
     image: "img/financeiro.png",
     link: "financeiro/index.html",
     technologies: ["Aplicação web", "Finanças"]
+  },
+  {
+  title: "Gestão de PEP",
+  category: "Aplicações",
+  description: "Sistema de gestão de projeto.",
+  image: "img/GestaodePEP.png",
+  link: "sistema_pep_localv3.9/index.html",
+  technologies: ["Aplicação web", "Finanças"]
+  },
+  {
+    title: "Gestão de PEP-bkp",
+    category: "Aplicações",
+    description: "Sistema de gestão de projeto com BKP.",
+    image: "img/GestaodePEPbk.png",
+    link: "sistema_pep_localv3.10combkup/index.html",
+    technologies: ["Aplicação web", "Finanças"]
   }
 ];
