@@ -1,0 +1,2290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Controle Financeiro Avançado — Local</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%232563eb%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><path d=%22M21 12V7H5a2 2 0 0 1 0-4h14v4%22/><path d=%22M3 5v14a2 2 0 0 0 2 2h16v-5%22/><path d=%22M18 12a2 2 0 0 0 0 4h4v-4Z%22/></svg>">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Barra Lateral (Sidebar) -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/>
+              <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/>
+              <path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">Financeiro</div>
+            <div class="brand-subtitle">Gestão Local</div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a class="nav-item active" data-view="dashboard" onclick="navigateTo('dashboard')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="7" height="9" x="3" y="3" rx="1"/>
+            <rect width="7" height="5" x="14" y="3" rx="1"/>
+            <rect width="7" height="9" x="14" y="12" rx="1"/>
+            <rect width="7" height="5" x="3" y="16" rx="1"/>
+          </svg>
+          <span>Visão Geral</span>
+        </a>
+
+        <a class="nav-item" data-view="transactions" onclick="navigateTo('transactions')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/>
+            <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/>
+            <path d="M12 6v12"/>
+          </svg>
+          <span>Lançamentos</span>
+        </a>
+
+        <a class="nav-item" data-view="accounts" onclick="navigateTo('accounts')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          <span>Contas &amp; Cartões</span>
+        </a>
+
+        <a class="nav-item" data-view="limits" onclick="navigateTo('limits')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="18" height="18" x="3" y="3" rx="2"/>
+            <path d="M3 9h18"/>
+            <path d="M9 21V9"/>
+          </svg>
+          <span>Limites &amp; Projeção</span>
+        </a>
+
+        <a class="nav-item" data-view="invoices" onclick="navigateTo('invoices')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="20" height="14" x="2" y="5" rx="2"/>
+            <line x1="2" x2="22" y1="10" y2="10"/>
+          </svg>
+          <span>Faturas de Cartão</span>
+        </a>
+
+        <a class="nav-item" data-view="cashflow" onclick="navigateTo('cashflow')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3v18h18"/>
+            <path d="m7 14 4-4 4 4 5-6"/>
+          </svg>
+          <span>Fluxo de Caixa</span>
+        </a>
+
+        <a class="nav-item" data-view="investments" onclick="navigateTo('investments')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21.21 15.89A10 10 0 1 1 8 2.83"/>
+            <path d="M22 12A10 10 0 0 0 12 2v10z"/>
+          </svg>
+          <span>Investimentos</span>
+        </a>
+
+        <a class="nav-item" data-view="calculators" onclick="navigateTo('calculators')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="16" height="20" x="4" y="2" rx="2"/>
+            <line x1="8" x2="16" y1="6" y2="6"/>
+            <line x1="8" x2="16" y1="10" y2="10"/>
+            <line x1="8" x2="12" y1="14" y2="14"/>
+            <line x1="8" x2="12" y1="18" y2="18"/>
+          </svg>
+          <span>SAC, Price &amp; Metas</span>
+        </a>
+
+        <a class="nav-item" data-view="categories" onclick="navigateTo('categories')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/>
+            <path d="M7 7h.01"/>
+          </svg>
+          <span>Categorias</span>
+        </a>
+
+        <a class="nav-item" data-view="reports" onclick="navigateTo('reports')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" x2="8" y1="13" y2="13"/>
+            <line x1="16" x2="8" y1="17" y2="17"/>
+          </svg>
+          <span>Relatórios &amp; DRE</span>
+        </a>
+
+        <a class="nav-item" data-view="database" onclick="navigateTo('database')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="5" rx="9" ry="3"/>
+            <path d="M3 5V19A9 3 0 0 0 21 19V5"/>
+            <path d="M3 12A9 3 0 0 0 21 12"/>
+          </svg>
+          <span>Base de Dados &amp; Backup</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="storage-mode-text" id="db-save-badge">Base 100% Local</div>
+        <div style="font-size: 0.72rem; color: #94a3b8; line-height: 1.35;">
+          Sem internet necessária.<br>Seus dados ficam no seu computador.
+        </div>
+      </div>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <main class="main-wrapper">
+      <!-- Topbar Superior -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 class="page-title" id="topbar-view-title">Visão Geral</h1>
+          <span class="topbar-date" id="topbar-current-date"></span>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" onclick="toggleTheme()" title="Alternar Tema Claro / Escuro">
+            <span id="theme-toggle-label">Tema Escuro</span>
+          </button>
+          <button type="button" class="btn btn-outline" onclick="openTransferModal()" style="color: var(--primary); border-color: var(--primary);" title="Transferência entre contas">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
+            <span>Transferir</span>
+          </button>
+          <button type="button" class="btn btn-outline" onclick="openNewTxModal('income')" style="color: var(--success); border-color: var(--success-border);">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Receita</span>
+          </button>
+          <button type="button" class="btn btn-danger" onclick="openNewTxModal('expense')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Despesa</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Área de Conteúdo Dinâmico -->
+      <div class="content-area">
+
+        <!-- ================= VIEW: DASHBOARD ================= -->
+        <section class="view-section active" id="view-dashboard">
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-info">
+                <h4>Saldo Total em Contas</h4>
+                <div class="metric-value" id="metric-total-balance">R$ 0,00</div>
+                <div class="metric-sub">Contas correntes, poupança e carteira</div>
+              </div>
+              <div class="metric-icon-box icon-blue">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-info">
+                <h4>Receitas (Mês Atual)</h4>
+                <div class="metric-value val-income" id="metric-month-income">R$ 0,00</div>
+                <div class="metric-sub" id="metric-month-income-sub">Entradas previstas e recebidas</div>
+              </div>
+              <div class="metric-icon-box icon-green">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-info">
+                <h4>Despesas (Mês Atual)</h4>
+                <div class="metric-value val-expense" id="metric-month-expense">R$ 0,00</div>
+                <div class="metric-sub" id="metric-month-expense-sub">Pago vs Pendente no mês</div>
+              </div>
+              <div class="metric-icon-box icon-red">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-info">
+                <h4>Resultado Previsto</h4>
+                <div class="metric-value" id="metric-net-balance">R$ 0,00</div>
+                <div class="metric-sub">Receitas menos Despesas do mês</div>
+              </div>
+              <div class="metric-icon-box icon-purple">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 6v12"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Fluxo de Caixa (Últimos 6 Meses)</h3>
+                <div style="display: flex; gap: 12px; font-size: 0.78rem; font-weight: 600;">
+                  <span style="display:flex; align-items:center; gap:5px; color:var(--success);"><span class="legend-color-dot" style="background:var(--success);"></span>Receitas</span>
+                  <span style="display:flex; align-items:center; gap:5px; color:var(--danger);"><span class="legend-color-dot" style="background:var(--danger);"></span>Despesas</span>
+                </div>
+              </div>
+              <div class="chart-container">
+                <canvas id="chart-monthly-canvas"></canvas>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Despesas por Categoria (Mês)</h3>
+              </div>
+              <div class="chart-container" style="height: 215px;">
+                <canvas id="chart-categories-canvas"></canvas>
+              </div>
+              <div class="chart-legend" id="chart-categories-legend"></div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Cartões &amp; Limites Comprometidos</h3>
+                <div style="display:flex; gap:8px; align-items:center;">
+                  <button type="button" class="btn btn-sm btn-primary" onclick="openNewAccountModal('credit')">+ Novo Cartão</button>
+                  <button type="button" class="btn btn-sm btn-outline" onclick="navigateTo('limits')">Limites e Projeção</button>
+                </div>
+              </div>
+              <div id="dashboard-cards-summary"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Próximos Pagamentos</h3>
+                <button type="button" class="btn btn-sm btn-outline" onclick="navigateTo('transactions')">Ver Todos</button>
+              </div>
+              <div id="dashboard-upcoming-bills"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW: LANÇAMENTOS ================= -->
+        <section class="view-section" id="view-transactions">
+          <div class="actions-bar">
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-danger" onclick="openNewTxModal('expense')">Nova Despesa</button>
+              <button type="button" class="btn btn-success" onclick="openNewTxModal('income')">Nova Receita</button>
+              <button type="button" class="btn btn-primary" onclick="openTransferModal()">Transferência</button>
+              <button type="button" class="btn btn-outline" onclick="openLoanModal()" style="border-color: #d97706; color: #d97706;">Empréstimo</button>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-outline" onclick="downloadExcelTemplate()" style="color: var(--success); border-color: var(--success-border);">Modelo Excel</button>
+              <button type="button" class="btn btn-outline" onclick="openExcelImportModal()" style="color: var(--primary); border-color: var(--primary);">Importar Excel/CSV</button>
+              <button type="button" class="btn btn-outline" onclick="exportFilteredCSV()">Exportar Excel/CSV</button>
+              <button type="button" class="btn btn-outline" onclick="window.print()">Imprimir</button>
+            </div>
+          </div>
+
+          <div class="filters-panel">
+            <div class="form-group" style="grid-column: span 2;">
+              <label class="form-label">Buscar por Descrição ou Observação</label>
+              <div style="position: relative;">
+                <input type="text" class="form-control" id="filter-tx-search" style="padding-right: 32px;" placeholder="Ex: Supermercado, Shopee, Empréstimo..." oninput="handleFilterChange()">
+                <button type="button" id="btn-clear-tx-search" onclick="clearTxSearch()" title="Limpar busca" style="display:none; position:absolute; right:8px; top:50%; transform:translateY(-50%); background:transparent; border:none; color:var(--text-muted); cursor:pointer; align-items:center; justify-content:center; padding:4px; font-size:0.9rem; line-height:1;">&times;</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Tipo</label>
+              <select class="form-control" id="filter-tx-type" onchange="handleFilterChange()">
+                <option value="all">Todos os Tipos</option>
+                <option value="expense">Apenas Despesas</option>
+                <option value="income">Apenas Receitas</option>
+                <option value="transfer">Transferências</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Conta / Cartão</label>
+              <select class="form-control" id="filter-tx-account" onchange="handleFilterChange()">
+                <option value="all">Todas as Contas</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Categoria</label>
+              <select class="form-control" id="filter-tx-category" onchange="handleFilterChange()">
+                <option value="all">Todas as Categorias</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Meio de Pagamento</label>
+              <select class="form-control" id="filter-tx-payment" onchange="handleFilterChange()">
+                <option value="all">Todos</option>
+                <option value="pix">PIX</option>
+                <option value="credit_card">Cartão de Crédito</option>
+                <option value="debit_card">Cartão de Débito</option>
+                <option value="bank_transfer">Transferência (TED/DOC)</option>
+                <option value="boleto">Boleto Bancário</option>
+                <option value="cash">Dinheiro</option>
+                <option value="auto_debit">Débito Automático</option>
+                <option value="other">Outro</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Status</label>
+              <select class="form-control" id="filter-tx-status" onchange="handleFilterChange()">
+                <option value="all">Todos os Status</option>
+                <option value="paid">Pagos</option>
+                <option value="pending">Pendentes</option>
+                <option value="overdue">Vencidos / Atrasados</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Período</label>
+              <select class="form-control" id="filter-tx-period" onchange="handleFilterChange()">
+                <option value="current_month" selected>Mês Atual</option>
+                <option value="prev_month">Mês Anterior</option>
+                <option value="next_month">Próximo Mês</option>
+                <option value="month_pick">Escolher Mês (YYYY-MM)</option>
+                <option value="current_year">Ano Atual</option>
+                <option value="all">Todo o Histórico</option>
+                <option value="custom">Personalizado...</option>
+              </select>
+            </div>
+
+            <div class="form-group" id="filter-month-pick-group" style="display: none;">
+              <label class="form-label">Mês/Ano</label>
+              <input type="month" class="form-control" id="filter-tx-month" onchange="handleFilterChange()">
+            </div>
+
+            <div id="filter-custom-dates" style="display: none; grid-column: span 2; gap: 8px;">
+              <div class="form-group" style="flex: 1;">
+                <label class="form-label">Data Início</label>
+                <input type="date" class="form-control" id="filter-tx-start" onchange="handleFilterChange()">
+              </div>
+              <div class="form-group" style="flex: 1;">
+                <label class="form-label">Data Fim</label>
+                <input type="date" class="form-control" id="filter-tx-end" onchange="handleFilterChange()">
+              </div>
+            </div>
+
+            <div class="form-group" style="justify-content: flex-end;">
+              <button type="button" id="btn-clear-tx-filters" class="btn btn-outline" onclick="clearTxFilters()" style="width: 100%; justify-content: center; gap: 6px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                Limpar Filtros
+              </button>
+            </div>
+          </div>
+
+          <div class="bulk-bar" id="tx-bulk-bar" style="display: none;">
+            <div style="font-weight: 600; font-size: 0.9rem;">
+              <span id="bulk-selected-count">0 selecionados</span>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-sm btn-success" onclick="openBulkPayModal()">Pagar Selecionados com Conta...</button>
+              <button type="button" class="btn btn-sm btn-danger" onclick="bulkDelete()">Excluir Selecionados</button>
+            </div>
+          </div>
+
+          <div class="card" style="padding: 0; overflow: hidden;">
+            <div style="padding: 12px 18px; background: var(--bg-subtle); border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+              <span id="tx-filter-count" style="font-size: 0.82rem; font-weight: 600; color: var(--text-muted);">0 lançamentos</span>
+              <span id="tx-filter-totals" style="font-size: 0.82rem; font-weight: 600;"></span>
+            </div>
+            <div class="table-responsive" style="border: none; border-radius: 0;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width: 36px;"><input type="checkbox" id="tx-select-all" onchange="toggleSelectAllTx()"></th>
+                    <th>Status / Pontualidade</th>
+                    <th>Vencimento / Pgto</th>
+                    <th>Descrição / Parcela</th>
+                    <th>Categoria</th>
+                    <th>Origem / Pgto</th>
+                    <th class="text-right">Valor</th>
+                    <th style="width: 155px;">Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="tx-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW: CONTAS & CARTÕES ================= -->
+        <section class="view-section" id="view-accounts">
+          <div class="actions-bar">
+            <p class="text-muted" style="font-size: 0.9rem;">Gerencie contas bancárias separadamente dos cartões de crédito e limites digitais (ex: NU, Shopee).</p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline" onclick="openTransferModal()" style="border-color: var(--primary); color: var(--primary);">Transferir entre Contas</button>
+              <button type="button" class="btn btn-outline" onclick="openNewAccountModal('checking')">+ Nova Conta Bancária</button>
+              <button type="button" class="btn btn-primary" onclick="openNewAccountModal('credit')">+ Novo Cartão / Limite</button>
+            </div>
+          </div>
+          <h4 style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-muted); margin: 4px 0 10px;">Contas Bancárias &amp; Carteiras</h4>
+          <div class="accounts-grid" id="accounts-bank-grid" style="margin-bottom: 22px;"></div>
+          <h4 style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-muted); margin: 4px 0 10px;">Cartões de Crédito &amp; Limites</h4>
+          <div class="accounts-grid" id="accounts-cards-grid"></div>
+        </section>
+
+        <!-- ================= VIEW: LIMITES, PROJEÇÃO & ANUAL ================= -->
+        <section class="view-section" id="view-limits">
+          <div class="actions-bar">
+            <div class="segmented-control">
+              <button type="button" class="segment-btn active" data-limtab="limites" onclick="switchLimitsTab('limites')">Controle de Limites</button>
+              <button type="button" class="segment-btn" data-limtab="projecao" onclick="switchLimitsTab('projecao')">Projeção Mensal (Cartões x Meses)</button>
+              <button type="button" class="segment-btn" data-limtab="anual" onclick="switchLimitsTab('anual')">Resumo Anual</button>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <label class="form-label" style="margin:0;">Mês Referência:</label>
+              <input type="month" class="form-control" id="limits-month-select" style="width: 170px;" onchange="renderLimitsSection()">
+            </div>
+          </div>
+
+          <div id="limits-panel-limites"></div>
+          <div id="limits-panel-projecao" style="display: none;"></div>
+          <div id="limits-panel-anual" style="display: none;"></div>
+        </section>
+
+        <!-- ================= VIEW: FATURAS DE CARTÃO ================= -->
+        <section class="view-section" id="view-invoices">
+          <div class="card" style="padding: 14px 18px;">
+            <div class="actions-bar" style="margin-bottom: 0;">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <button type="button" class="btn btn-sm btn-outline" onclick="prevInvoiceMonth()">Mês Anterior</button>
+                <h2 id="invoice-month-display" style="font-size: 1.05rem; font-weight: 700; min-width: 170px; text-align: center;">-</h2>
+                <button type="button" class="btn btn-sm btn-outline" onclick="nextInvoiceMonth()">Próximo Mês</button>
+              </div>
+              <p class="text-muted text-xs">Faturas agrupadas pelo mês da data de vencimento de cada lançamento.</p>
+            </div>
+          </div>
+          <div id="invoices-container"></div>
+        </section>
+
+        <!-- ================= VIEW: FLUXO DE CAIXA ================= -->
+        <section class="view-section" id="view-cashflow">
+          <div class="actions-bar">
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+              <select class="form-control" id="cf-account-filter" style="width: 220px;" onchange="renderCashFlow()">
+                <option value="all">Todas as Contas Bancárias</option>
+              </select>
+              <select class="form-control" id="cf-horizon-filter" style="width: 180px;" onchange="renderCashFlow()">
+                <option value="current_month">Mês Atual</option>
+                <option value="next_3_months">Próximos 3 Meses</option>
+                <option value="current_year">Ano Atual Completo</option>
+                <option value="all">Todo o Período</option>
+              </select>
+              <select class="form-control" id="cf-status-filter" style="width: 180px;" onchange="renderCashFlow()">
+                <option value="all">Realizado + Previsto</option>
+                <option value="paid">Apenas Realizado (Pago)</option>
+                <option value="pending">Apenas Previsto (Pendente)</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-outline" onclick="window.print()">Imprimir Fluxo</button>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-info">
+                <h4>Saldo Inicial Base</h4>
+                <div class="metric-value" id="cf-initial-balance">R$ 0,00</div>
+              </div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-info">
+                <h4>Total de Entradas (+)</h4>
+                <div class="metric-value val-income" id="cf-total-in">R$ 0,00</div>
+              </div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-info">
+                <h4>Total de Saídas (-)</h4>
+                <div class="metric-value val-expense" id="cf-total-out">R$ 0,00</div>
+              </div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-info">
+                <h4>Saldo Final Projetado</h4>
+                <div class="metric-value" id="cf-final-balance">R$ 0,00</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Evolução do Saldo Acumulado</h3>
+            </div>
+            <div class="chart-container" style="height: 230px;">
+              <canvas id="chart-cashflow-canvas"></canvas>
+            </div>
+          </div>
+
+          <div class="card" style="padding: 0; overflow: hidden;">
+            <div class="table-responsive" style="border: none; border-radius: 0;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Data Efetiva</th>
+                    <th>Descrição</th>
+                    <th>Conta / Origem</th>
+                    <th>Status</th>
+                    <th class="text-right">Entrada (+)</th>
+                    <th class="text-right">Saída (-)</th>
+                    <th class="text-right">Saldo Acumulado</th>
+                  </tr>
+                </thead>
+                <tbody id="cf-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW: CATEGORIAS ================= -->
+        <section class="view-section" id="view-categories">
+          <div class="actions-bar">
+            <p class="text-muted" style="font-size: 0.9rem;">Organize receitas e despesas para análises precisas no Dashboard e no DRE.</p>
+            <div style="display: flex; gap: 8px;">
+              <button type="button" class="btn btn-success" onclick="openNewCategoryModal('income')">Nova Categoria de Receita</button>
+              <button type="button" class="btn btn-danger" onclick="openNewCategoryModal('expense')">Nova Categoria de Despesa</button>
+            </div>
+          </div>
+
+          <div class="grid-equal-2">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title" style="color: var(--danger)">Categorias de Despesas</h3>
+              </div>
+              <div id="categories-expense-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title" style="color: var(--success)">Categorias de Receitas</h3>
+              </div>
+              <div id="categories-income-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW: RELATÓRIOS & DRE ================= -->
+        <section class="view-section" id="view-reports">
+          <div class="card" style="padding: 14px 18px;">
+            <div class="actions-bar" style="margin-bottom: 0;">
+              <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                <label class="form-label" style="margin: 0;">Período:</label>
+                <select class="form-control" id="report-scope-select" style="width: 150px;" onchange="renderReports()">
+                  <option value="month">Mensal</option>
+                  <option value="year">Anual</option>
+                </select>
+                <input type="month" class="form-control" id="report-month-select" style="width: 170px;" onchange="renderReports()">
+                <input type="number" class="form-control" id="report-year-select" style="width: 110px; display: none;" min="2020" max="2040" onchange="renderReports()">
+              </div>
+              <button type="button" class="btn btn-outline" onclick="window.print()">Imprimir DRE</button>
+            </div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-info">
+                <h4>(+) Receitas Totais</h4>
+                <div class="metric-value val-income" id="report-dre-income">R$ 0,00</div>
+              </div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-info">
+                <h4>(-) Despesas Efetivas</h4>
+                <div class="metric-value val-expense" id="report-dre-expense">R$ 0,00</div>
+                <div class="metric-sub" id="report-dre-adjustments">Descontos vs Multas/Juros</div>
+              </div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-info">
+                <h4>(=) Resultado Líquido</h4>
+                <div class="metric-value" id="report-dre-net">R$ 0,00</div>
+              </div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-info">
+                <h4>Taxa de Poupança</h4>
+                <div class="metric-value" id="report-dre-rate" style="color: var(--primary)">0%</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Demonstrativo de Resultado (DRE Simplificado)</h3>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <tbody id="report-dre-lines"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Distribuição das Despesas por Categoria</h3>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Categoria</th>
+                    <th class="text-right">Total</th>
+                    <th class="text-right">% do Total</th>
+                    <th style="width: 32%;">Distribuição</th>
+                  </tr>
+                </thead>
+                <tbody id="report-category-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW: BASE DE DADOS & BACKUP ================= -->
+        <section class="view-section" id="view-database">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Base de Dados Local &amp; Backup</h3>
+              <span class="status-label status-paid" id="db-mode-status">100% Offline</span>
+            </div>
+
+            <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 20px; line-height: 1.6;">
+              No modo navegador direto, seus dados ficam gravados em <strong>IndexedDB + LocalStorage</strong>. Quando iniciado via servidor local (<code>iniciar-windows.bat</code> ou <code>iniciar-mac-linux.sh</code>), os dados são gravados diretamente no arquivo <code>banco_de_dados.json</code> dentro desta pasta.
+            </p>
+
+            <div class="metrics-grid">
+              <div class="subtle-box" style="text-align: center;">
+                <div class="text-xs text-muted">Contas e Cartões</div>
+                <div id="db-total-accounts" style="font-size: 1.4rem; font-weight: 800; margin-top: 4px;" class="tabular-nums">0</div>
+              </div>
+              <div class="subtle-box" style="text-align: center;">
+                <div class="text-xs text-muted">Categorias</div>
+                <div id="db-total-categories" style="font-size: 1.4rem; font-weight: 800; margin-top: 4px;" class="tabular-nums">0</div>
+              </div>
+              <div class="subtle-box" style="text-align: center;">
+                <div class="text-xs text-muted">Lançamentos</div>
+                <div id="db-total-transactions" style="font-size: 1.4rem; font-weight: 800; margin-top: 4px;" class="tabular-nums">0</div>
+              </div>
+              <div class="subtle-box" style="text-align: center;">
+                <div class="text-xs text-muted">Tamanho da Base</div>
+                <div id="db-storage-size" style="font-size: 1.4rem; font-weight: 800; margin-top: 4px;" class="tabular-nums">0 KB</div>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 10px;">
+              <button type="button" class="btn btn-success" onclick="downloadExcelTemplate()">Baixar Planilha Modelo (.XLSX)</button>
+              <button type="button" class="btn btn-primary" onclick="openExcelImportModal()">Importar Excel / CSV</button>
+              <button type="button" class="btn btn-outline" onclick="exportDatabaseBackup()">Baixar Backup (JSON)</button>
+              <label class="btn btn-outline" style="cursor: pointer;">
+                <span>Restaurar Backup (JSON)</span>
+                <input type="file" accept=".json" style="display: none;" onchange="handleImportBackupFile(event)">
+              </label>
+              <button type="button" class="btn btn-outline" onclick="exportFilteredCSV()">Exportar Excel (CSV)</button>
+              <button type="button" class="btn btn-outline" onclick="loadSampleDemoData()">Carregar Exemplos</button>
+              <button type="button" class="btn btn-outline" style="color: var(--danger); border-color: var(--danger-border);" onclick="resetToDefaultDatabase()">Redefinir Base</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW: INVESTIMENTOS ================= -->
+        <section class="view-section" id="view-investments">
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-info">
+                <h4>Patrimônio Atual</h4>
+                <div class="metric-value tabular-nums" id="inv-kpi-current">R$ 0,00</div>
+                <div class="metric-sub" id="inv-kpi-current-sub">0 ativos</div>
+              </div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-info">
+                <h4>Valor Aplicado (Custo)</h4>
+                <div class="metric-value tabular-nums" id="inv-kpi-invested">R$ 0,00</div>
+                <div class="metric-sub">Preço médio ponderado</div>
+              </div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-info">
+                <h4>Rentabilidade (Lucro/Prejuízo)</h4>
+                <div class="metric-value tabular-nums" id="inv-kpi-profit">R$ 0,00</div>
+                <div class="metric-sub" id="inv-kpi-profit-sub">0,00%</div>
+              </div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-info">
+                <h4>Proventos (Últimos 12m)</h4>
+                <div class="metric-value val-income tabular-nums" id="inv-kpi-div">R$ 0,00</div>
+                <div class="metric-sub" id="inv-kpi-div-sub">Mês: R$ 0,00</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="actions-bar" style="margin-bottom:16px;">
+            <div class="segmented-control" id="inv-subtabs">
+              <button type="button" class="seg-btn active" data-tab="portfolio" onclick="switchInvTab('portfolio')">Carteira &amp; Alocação</button>
+              <button type="button" class="seg-btn" data-tab="dividends" onclick="switchInvTab('dividends')">Proventos</button>
+              <button type="button" class="seg-btn" data-tab="rebalance" onclick="switchInvTab('rebalance')">Rebalanceamento</button>
+              <button type="button" class="seg-btn" data-tab="orders" onclick="switchInvTab('orders')">Ordens</button>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline" onclick="openInvDividendModal('')">+ Provento</button>
+              <button type="button" class="btn btn-outline" onclick="openInvOrderModal('', 'buy')">+ Aporte / Venda</button>
+              <button type="button" class="btn btn-primary" onclick="openInvAssetModal('')">+ Novo Ativo</button>
+            </div>
+          </div>
+
+          <div id="inv-panel-portfolio" class="inv-subpanel">
+            <div class="dashboard-grid-2">
+              <div class="card">
+                <div class="card-header"><h3 class="card-title">Composição por Classe</h3></div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:center;">
+                  <div class="chart-container" style="height:190px;"><canvas id="chart-inv-allocation"></canvas></div>
+                  <div id="inv-allocation-legend"></div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-header"><h3 class="card-title">Proventos Mensais (12 Meses)</h3></div>
+                <div class="chart-container" style="height:190px;"><canvas id="chart-inv-dividends"></canvas></div>
+              </div>
+            </div>
+
+            <div class="card" style="margin-top:16px;">
+              <div class="card-header" style="flex-wrap:wrap; gap:10px;">
+                <div id="inv-class-filters" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
+                <input type="text" id="inv-search-input" class="form-control" style="max-width:240px;" placeholder="Buscar ticker ou corretora..." oninput="renderInvestmentsView()">
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Ativo</th>
+                      <th class="text-right">Qtd</th>
+                      <th class="text-right">Preço Médio</th>
+                      <th class="text-right">Preço Atual</th>
+                      <th class="text-right">Saldo Atual</th>
+                      <th class="text-right">Resultado</th>
+                      <th class="text-right">Proventos 12m</th>
+                      <th class="text-right">% Cart.</th>
+                      <th class="text-right">Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody id="inv-assets-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="inv-panel-dividends" class="inv-subpanel" style="display:none;">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Histórico de Proventos</h3>
+                <button type="button" class="btn btn-sm btn-success" onclick="openInvDividendModal('')">+ Registrar Provento</button>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Data</th>
+                      <th>Ativo</th>
+                      <th>Tipo</th>
+                      <th>Observação</th>
+                      <th class="text-right">Valor</th>
+                      <th class="text-right">Ação</th>
+                    </tr>
+                  </thead>
+                  <tbody id="inv-dividends-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="inv-panel-rebalance" class="inv-subpanel" style="display:none;">
+            <div class="card">
+              <div class="card-header" style="flex-wrap:wrap; gap:10px;">
+                <div>
+                  <h3 class="card-title">Rebalanceamento Inteligente (Onde Aportar)</h3>
+                  <div class="text-xs text-muted">Soma das metas: <strong id="inv-rebalance-target-sum">100%</strong></div>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <label class="text-xs" style="font-weight:600;">Novo Aporte (R$):</label>
+                  <input type="text" id="inv-rebalance-aporte" value="1000" class="form-control" style="width:120px; text-align:right;" oninput="renderInvestmentsView()">
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Ativo</th>
+                      <th class="text-right">Saldo Atual</th>
+                      <th class="text-right">% Atual</th>
+                      <th class="text-right">% Meta Ideal</th>
+                      <th class="text-right">Diferença</th>
+                      <th class="text-right">Sugestão de Aporte</th>
+                      <th class="text-right">Qtd Est.</th>
+                    </tr>
+                  </thead>
+                  <tbody id="inv-rebalance-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="inv-panel-orders" class="inv-subpanel" style="display:none;">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Histórico de Compras &amp; Vendas</h3>
+                <button type="button" class="btn btn-sm btn-primary" onclick="openInvOrderModal('', 'buy')">+ Nova Ordem</button>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Data</th>
+                      <th>Tipo</th>
+                      <th>Ativo</th>
+                      <th class="text-right">Qtd</th>
+                      <th class="text-right">Preço Unit.</th>
+                      <th class="text-right">Total</th>
+                      <th class="text-right">Ação</th>
+                    </tr>
+                  </thead>
+                  <tbody id="inv-orders-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW: SAC, PRICE & METAS ================= -->
+        <section class="view-section" id="view-calculators">
+          <div class="actions-bar" style="margin-bottom:16px;">
+            <div class="segmented-control" id="calc-subtabs">
+              <button type="button" class="seg-btn active" data-tab="financing" onclick="switchCalcTab('financing')">Tabela SAC &amp; Price</button>
+              <button type="button" class="seg-btn" data-tab="compound" onclick="switchCalcTab('compound')">Juros Compostos</button>
+              <button type="button" class="seg-btn" data-tab="goals" onclick="switchCalcTab('goals')">Reserva &amp; Metas</button>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" onclick="createFinancingPlan('sac')">+ Nova Tabela SAC</button>
+              <button type="button" class="btn btn-outline" onclick="createFinancingPlan('price')">+ Nova Tabela Price</button>
+            </div>
+          </div>
+
+          <!-- Painel SAC & Price -->
+          <div id="calc-panel-financing" class="calc-subpanel">
+            <div id="fin-plans-strip" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;"></div>
+
+            <div class="card" style="margin-bottom:14px;">
+              <div class="card-header">
+                <h3 class="card-title">Parâmetros do Financiamento (SAC / Price)</h3>
+                <div style="display:flex; gap:8px;">
+                  <button type="button" class="btn btn-sm btn-outline" onclick="exportLocalFinancingCSV()">Exportar CSV</button>
+                  <button type="button" class="btn btn-sm btn-outline" style="color:var(--danger);" onclick="deleteActiveFinancingPlan()">Excluir</button>
+                </div>
+              </div>
+              <div class="form-grid-4">
+                <div class="form-group">
+                  <label class="form-label">Nome do Contrato</label>
+                  <input type="text" id="fin-name" class="form-control" onchange="updateFinancingParamFromUI()">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Sistema</label>
+                  <select id="fin-system" class="form-control" onchange="updateFinancingParamFromUI()">
+                    <option value="sac">Tabela SAC (Amortização Constante)</option>
+                    <option value="price">Tabela Price (Parcela Constante)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Montante (R$)</label>
+                  <input type="number" step="0.01" id="fin-principal" class="form-control" oninput="updateFinancingParamFromUI()">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Parcelas (Meses)</label>
+                  <input type="number" min="1" max="480" id="fin-installments" class="form-control" oninput="updateFinancingParamFromUI()">
+                </div>
+              </div>
+              <div class="form-grid-4" style="margin-top:10px;">
+                <div class="form-group">
+                  <label class="form-label">Taxa de Juros (%)</label>
+                  <div style="display:flex; gap:6px;">
+                    <input type="number" step="0.0001" id="fin-rate" class="form-control" oninput="updateFinancingParamFromUI()">
+                    <select id="fin-rate-period" class="form-control" style="width:92px;" onchange="updateFinancingParamFromUI()">
+                      <option value="annual">% a.a.</option>
+                      <option value="monthly">% a.m.</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Conversão da Taxa</label>
+                  <select id="fin-rate-conv" class="form-control" onchange="updateFinancingParamFromUI()">
+                    <option value="nominal">Nominal (a.a. ÷ 12)</option>
+                    <option value="effective">Equivalente Composta</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Efeito da Antecipação</label>
+                  <select id="fin-ant-mode" class="form-control" onchange="updateFinancingParamFromUI()">
+                    <option value="reduce_installment">Reduzir Valor das Parcelas</option>
+                    <option value="reduce_term">Reduzir Prazo (Quitar Antes)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">1º Vencimento</label>
+                  <input type="date" id="fin-start-date" class="form-control" onchange="updateFinancingParamFromUI()">
+                </div>
+              </div>
+              <div class="text-xs text-muted" id="fin-rate-summary" style="margin-top:10px; font-weight:600;"></div>
+            </div>
+
+            <div class="metrics-grid" style="margin-bottom:14px;">
+              <div class="metric-card"><div class="metric-info"><h4>1ª → Última Parcela</h4><div class="metric-value tabular-nums" style="font-size:1.15rem;" id="fin-kpi-parc">R$ 0,00</div></div></div>
+              <div class="metric-card"><div class="metric-info"><h4>Total de Juros</h4><div class="metric-value val-expense tabular-nums" style="font-size:1.15rem;" id="fin-kpi-juros">R$ 0,00</div></div></div>
+              <div class="metric-card"><div class="metric-info"><h4>Total Desembolsado</h4><div class="metric-value tabular-nums" style="font-size:1.15rem;" id="fin-kpi-total">R$ 0,00</div></div></div>
+              <div class="metric-card"><div class="metric-info"><h4>Economia c/ Antecipação</h4><div class="metric-value val-income tabular-nums" style="font-size:1.15rem;" id="fin-kpi-saved">R$ 0,00</div><div class="metric-sub" id="fin-kpi-saved-sub"></div></div></div>
+            </div>
+
+            <div class="subtle-box text-xs" id="fin-cmp-bar" style="margin-bottom:14px;"></div>
+
+            <div class="card">
+              <div class="card-header" style="flex-wrap:wrap; gap:10px;">
+                <h3 class="card-title">Planilha de Amortização (Edite a Antecipação direto na linha)</h3>
+                <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                  <span class="text-xs text-muted">Antecipar R$</span>
+                  <input type="text" id="fin-bulk-val" value="200" class="form-control" style="width:82px; padding:4px 8px; text-align:right;">
+                  <span class="text-xs text-muted">de</span>
+                  <input type="number" id="fin-bulk-from" value="1" class="form-control" style="width:58px; padding:4px 6px; text-align:center;">
+                  <span class="text-xs text-muted">até</span>
+                  <input type="number" id="fin-bulk-to" value="12" class="form-control" style="width:58px; padding:4px 6px; text-align:center;">
+                  <button type="button" class="btn btn-sm btn-primary" onclick="applyLocalBulkAnticipation()">Aplicar</button>
+                  <button type="button" class="btn btn-sm btn-outline" onclick="clearLocalAnticipations()">Limpar</button>
+                </div>
+              </div>
+              <div class="table-responsive" style="max-height:500px; overflow-y:auto;">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th style="text-align:center;">Paga</th>
+                      <th style="text-align:center;">Parcela</th>
+                      <th>Vencimento</th>
+                      <th class="text-right">Amortização</th>
+                      <th class="text-right">Juros</th>
+                      <th class="text-right">Valor Parcela</th>
+                      <th class="text-right">Antecipação (R$)</th>
+                      <th class="text-right">Total Desembolso</th>
+                      <th class="text-right">Saldo Devedor</th>
+                    </tr>
+                  </thead>
+                  <tbody id="fin-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Painel Juros Compostos -->
+          <div id="calc-panel-compound" class="calc-subpanel" style="display:none;">
+            <div class="card" style="margin-bottom:14px;">
+              <div class="card-header"><h3 class="card-title">Simulador de Juros Compostos &amp; Renda Passiva</h3></div>
+              <div class="form-grid-4">
+                <div class="form-group"><label class="form-label">Aporte Inicial (R$)</label><input type="text" id="ci-initial" value="5000" class="form-control" oninput="renderLocalCompound()"></div>
+                <div class="form-group"><label class="form-label">Aporte Mensal (R$)</label><input type="text" id="ci-monthly" value="600" class="form-control" oninput="renderLocalCompound()"></div>
+                <div class="form-group">
+                  <label class="form-label">Taxa (%)</label>
+                  <div style="display:flex; gap:6px;">
+                    <input type="text" id="ci-rate" value="12" class="form-control" oninput="renderLocalCompound()">
+                    <select id="ci-period" class="form-control" style="width:80px;" onchange="renderLocalCompound()">
+                      <option value="annual">a.a.</option>
+                      <option value="monthly">a.m.</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group"><label class="form-label">Prazo (Anos)</label><input type="number" id="ci-years" value="10" min="1" max="50" class="form-control" oninput="renderLocalCompound()"></div>
+              </div>
+            </div>
+
+            <div class="metrics-grid" style="margin-bottom:14px;">
+              <div class="metric-card"><div class="metric-info"><h4>Valor Final</h4><div class="metric-value val-income tabular-nums" id="ci-kpi-final">R$ 0,00</div></div></div>
+              <div class="metric-card"><div class="metric-info"><h4>Total Aportado</h4><div class="metric-value tabular-nums" id="ci-kpi-invested">R$ 0,00</div></div></div>
+              <div class="metric-card"><div class="metric-info"><h4>Juros Acumulados</h4><div class="metric-value val-income tabular-nums" id="ci-kpi-interest">R$ 0,00</div></div></div>
+              <div class="metric-card"><div class="metric-info"><h4>Renda Passiva (0,8% a.m.)</h4><div class="metric-value val-income tabular-nums" id="ci-kpi-passive">R$ 0,00/mês</div></div></div>
+            </div>
+
+            <div class="card">
+              <div class="table-responsive" style="max-height:380px; overflow-y:auto;">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Ano</th>
+                      <th class="text-right">Total Aportado</th>
+                      <th class="text-right">Juros Acumulados</th>
+                      <th class="text-right">Patrimônio Total</th>
+                      <th class="text-right">Renda Passiva Est.</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ci-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Painel Reserva & Metas -->
+          <div id="calc-panel-goals" class="calc-subpanel" style="display:none;">
+            <div class="card" style="margin-bottom:16px;">
+              <div class="card-header"><h3 class="card-title">Reserva de Emergência (Contas + Renda Fixa)</h3></div>
+              <div class="form-grid-4">
+                <div class="form-group"><label class="form-label">Custo Mensal (R$)</label><input type="text" id="res-monthly-cost" value="2500" class="form-control" oninput="renderLocalGoals()"></div>
+                <div class="form-group">
+                  <label class="form-label">Meses de Cobertura</label>
+                  <select id="res-months-target" class="form-control" onchange="renderLocalGoals()">
+                    <option value="3">3 meses</option>
+                    <option value="6" selected>6 meses</option>
+                    <option value="9">9 meses</option>
+                    <option value="12">12 meses</option>
+                  </select>
+                </div>
+                <div class="form-group"><label class="form-label">Reserva Ideal</label><strong id="res-ideal-val" style="font-size:1.1rem;" class="tabular-nums">R$ 0,00</strong></div>
+                <div class="form-group"><label class="form-label">Disponível Hoje</label><strong id="res-avail-val" style="font-size:1.1rem; color:var(--success);" class="tabular-nums">R$ 0,00</strong></div>
+              </div>
+              <div class="progress-bar-bg" style="margin-top:12px;"><div id="res-bar-fill" class="progress-bar-fill" style="width:0%; background:var(--success);"></div></div>
+            </div>
+
+            <div class="actions-bar" style="margin-bottom:12px;">
+              <h3 style="margin:0; font-size:1rem;">Metas Financeiras &amp; Caixinhas</h3>
+              <button type="button" class="btn btn-primary" onclick="openModal('modal-goal')">+ Nova Meta</button>
+            </div>
+            <div class="dashboard-grid-2" id="local-goals-list"></div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ================= MODAIS ================= -->
+
+  <!-- Modal: Nova / Editar Transação -->
+  <div class="modal-backdrop" id="modal-transaction">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title" id="tx-modal-title">Novo Lançamento</h3>
+        <button type="button" class="btn-close" onclick="closeModal('modal-transaction')">✕</button>
+      </div>
+      <form onsubmit="saveTransactionForm(event)">
+        <div class="modal-body">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Tipo de Lançamento</label>
+              <select class="form-control" id="tx-type" onchange="handleTxTypeChange()">
+                <option value="expense">Despesa (Saída)</option>
+                <option value="income">Receita (Entrada)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Conta / Cartão de Origem</label>
+              <select class="form-control" id="tx-account" onchange="handleTxAccountChange()"></select>
+            </div>
+          </div>
+
+          <div id="tx-card-cycle-box" class="subtle-box" style="display: none; border-color: #6366f1; background: rgba(99, 102, 241, 0.08);">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label">Data da Compra</label>
+                <input type="date" class="form-control" id="tx-purchase-date" oninput="handleTxPurchaseDateChange()">
+              </div>
+              <div class="form-group" style="display:flex; flex-direction:column; justify-content:flex-end;">
+                <button type="button" id="tx-recalc-due-btn" class="btn btn-sm btn-outline" style="display:none; color:#4f46e5; border-color:#6366f1;" onclick="recalcTxCardDueDate()">
+                  Recalcular vencimento pela fatura
+                </button>
+              </div>
+            </div>
+            <div id="tx-card-cycle-info" class="text-xs" style="margin-top: 8px; line-height: 1.45;"></div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" id="tx-date-label">Data de Vencimento</label>
+              <input type="date" class="form-control" id="tx-date" oninput="handleTxDueDateManualInput()" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Valor Base (R$)</label>
+              <input type="text" class="form-control" id="tx-amount" placeholder="0,00" oninput="updateTxPreview()" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Descrição / Motivo</label>
+            <input type="text" class="form-control" id="tx-desc" placeholder="Ex: Supermercado, Shopee, Curso, Salário..." required>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Categoria</label>
+              <select class="form-control" id="tx-category"></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Meio de Pagamento</label>
+              <select class="form-control" id="tx-payment-method" onchange="txPaymentTouched = true">
+                <option value="pix">PIX</option>
+                <option value="credit_card">Cartão de Crédito</option>
+                <option value="debit_card">Cartão de Débito</option>
+                <option value="bank_transfer">Transferência (TED/DOC)</option>
+                <option value="boleto">Boleto Bancário</option>
+                <option value="cash">Dinheiro</option>
+                <option value="auto_debit">Débito Automático</option>
+                <option value="other">Outro</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Ajustes Financeiros: Multa, Juros, Acréscimo e Desconto -->
+          <div class="subtle-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span class="form-label" style="margin:0;">Ajustes (Opcional): Multa, Juros, Acréscimo e Desconto</span>
+              <strong id="tx-final-preview" class="tabular-nums" style="font-size:0.84rem; color: var(--primary);">Final: R$ 0,00</strong>
+            </div>
+            <div class="form-grid-4">
+              <div class="form-group">
+                <label class="form-label">Multa (R$)</label>
+                <input type="text" class="form-control" id="tx-fine" placeholder="0,00" oninput="updateTxPreview()">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Juros (R$)</label>
+                <input type="text" class="form-control" id="tx-interest" placeholder="0,00" oninput="updateTxPreview()">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Acréscimo (R$)</label>
+                <input type="text" class="form-control" id="tx-addition" placeholder="0,00" oninput="updateTxPreview()">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Desconto (R$)</label>
+                <input type="text" class="form-control" id="tx-discount" placeholder="0,00" oninput="updateTxPreview()">
+              </div>
+            </div>
+          </div>
+
+          <!-- Parcelamento & Entrada -->
+          <div id="tx-installments-group" class="subtle-box">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label">Número de Parcelas</label>
+                <input type="number" min="1" max="60" class="form-control" id="tx-installments" value="1" oninput="updateTxPreview()">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Modo do Valor</label>
+                <select class="form-control" id="tx-installment-mode" onchange="updateTxPreview()">
+                  <option value="total">O valor é o TOTAL (dividir)</option>
+                  <option value="installment">O valor é POR PARCELA (multiplicar)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid-2" style="margin-top: 10px;">
+              <div class="form-group">
+                <label class="form-label">Entrada / Sinal (Opcional, R$)</label>
+                <input type="text" class="form-control" id="tx-entry-amount" placeholder="0,00" oninput="updateTxPreview()">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Conta da Entrada</label>
+                <select class="form-control" id="tx-entry-account"></select>
+              </div>
+            </div>
+
+            <div class="form-grid-2" id="tx-entry-extra" style="margin-top: 8px; display: none;">
+              <div class="form-group">
+                <label class="form-label">Data da Entrada</label>
+                <input type="date" class="form-control" id="tx-entry-date">
+              </div>
+              <div class="form-group" style="justify-content: flex-end;">
+                <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:0.84rem;">
+                  <input type="checkbox" id="tx-entry-paid" checked> Entrada já foi paga
+                </label>
+              </div>
+            </div>
+
+            <div id="tx-installment-summary" class="text-xs text-muted" style="margin-top: 8px; font-weight: 600;"></div>
+          </div>
+
+          <!-- Já Pago -->
+          <div class="subtle-box">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:0.86rem; font-weight:600;">
+              <input type="checkbox" id="tx-is-paid" onchange="toggleTxPaidDetails()">
+              <span>Este lançamento já foi pago / recebido?</span>
+            </label>
+            <div id="tx-paid-details" style="margin-top: 10px; display: none;">
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label">Data do Pagamento</label>
+                  <input type="date" class="form-control" id="tx-paid-date">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Pago com qual Conta / Saldo?</label>
+                  <select class="form-control" id="tx-paid-account"></select>
+                </div>
+              </div>
+              <label id="tx-paid-all-wrap" style="display:none; align-items:center; gap:8px; cursor:pointer; font-size:0.82rem; margin-top:10px; font-weight:600;">
+                <input type="checkbox" id="tx-paid-all">
+                <span id="tx-paid-all-label">Quitar todas as parcelas agora usando essa conta</span>
+              </label>
+              <div class="text-xs text-muted" style="margin-top:6px;">
+                Se comprou no cartão (ex: NU) e pagou com saldo de outra conta (ex: Caixa), o valor será debitado da conta pagadora e liberará o limite do cartão.
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Observações (opcional)</label>
+            <textarea class="form-control" id="tx-notes" rows="2" placeholder="Anotações adicionais..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-transaction')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar Lançamento</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Dar Baixa Inteligente -->
+  <div class="modal-backdrop" id="modal-baixa">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Registrar Pagamento (Dar Baixa)</h3>
+        <button type="button" class="btn-close" onclick="closeModal('modal-baixa')">✕</button>
+      </div>
+      <form onsubmit="saveBaixaForm(event)">
+        <div class="modal-body">
+          <div class="subtle-box">
+            <div class="text-xs text-muted">Lançamento:</div>
+            <strong id="baixa-desc" style="font-size: 1rem;">-</strong>
+            <div style="margin-top: 4px; font-size: 0.84rem; display: flex; gap: 14px; flex-wrap: wrap;">
+              <span>Valor Original: <strong id="baixa-original-val" class="tabular-nums">R$ 0,00</strong></span>
+              <span>Vencimento: <strong id="baixa-due-date">-</strong></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Modo da Baixa</label>
+            <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+              <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 0.85rem;">
+                <input type="radio" name="baixa-type" value="normal" checked onchange="handleBaixaModeChange()"> Normal
+              </label>
+              <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 0.85rem;">
+                <input type="radio" name="baixa-type" value="adjust" onchange="handleBaixaModeChange()"> Com Desconto / Multa / Juros
+              </label>
+              <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 0.85rem;">
+                <input type="radio" name="baixa-type" value="partial" onchange="handleBaixaModeChange()"> Pagamento Parcial
+              </label>
+            </div>
+          </div>
+
+          <div id="baixa-adjust-group" class="subtle-box" style="display: none;">
+            <div class="form-grid-4">
+              <div class="form-group">
+                <label class="form-label">Desconto (R$)</label>
+                <input type="text" class="form-control" id="baixa-discount" placeholder="0,00" oninput="recalcBaixaAmount()">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Multa (R$)</label>
+                <input type="text" class="form-control" id="baixa-fine" placeholder="0,00" oninput="recalcBaixaAmount()">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Juros (R$)</label>
+                <input type="text" class="form-control" id="baixa-interest" placeholder="0,00" oninput="recalcBaixaAmount()">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Acréscimo (R$)</label>
+                <input type="text" class="form-control" id="baixa-addition" placeholder="0,00" oninput="recalcBaixaAmount()">
+              </div>
+            </div>
+          </div>
+
+          <div id="baixa-partial-group" class="subtle-box" style="display: none;">
+            <div class="text-xs" style="color: var(--primary); font-weight: 600; margin-bottom: 8px;">
+              Um novo lançamento pendente será criado automaticamente com a diferença restante.
+            </div>
+            <div class="form-group">
+              <label class="form-label">Vencimento do Saldo Restante</label>
+              <input type="date" class="form-control" id="baixa-remaining-date">
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" id="baixa-paid-amount-label">Valor Efetivamente Pago (R$)</label>
+              <input type="text" class="form-control" id="baixa-paid-amount" oninput="updateBaixaCardInstallmentsOptions()" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" id="baixa-date-label">Data do Pagamento</label>
+              <input type="date" class="form-control" id="baixa-date" oninput="handleBaixaDateChange()" required>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Debitar de qual Conta / Cartão?</label>
+              <select class="form-control" id="baixa-account" onchange="handleBaixaAccountChange()"></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Meio de Pagamento</label>
+              <select class="form-control" id="baixa-payment-method">
+                <option value="pix">PIX</option>
+                <option value="credit_card">Cartão de Crédito</option>
+                <option value="debit_card">Cartão de Débito</option>
+                <option value="bank_transfer">Transferência (TED/DOC)</option>
+                <option value="boleto">Boleto Bancário</option>
+                <option value="cash">Dinheiro</option>
+                <option value="auto_debit">Débito Automático</option>
+                <option value="other">Outro</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="baixa-card-transfer-group" class="subtle-box" style="display: none; border-color: #6366f1; background: rgba(99, 102, 241, 0.08);">
+            <div id="baixa-card-transfer-info" class="text-xs" style="margin-bottom: 10px; line-height: 1.45;"></div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                  <label class="form-label" style="margin:0;">Vencimento na Fatura</label>
+                  <button type="button" id="baixa-card-recalc-btn" style="display:none; background:none; border:none; color:#4f46e5; font-size:0.74rem; font-weight:700; cursor:pointer;" onclick="recalcBaixaCardDue()">Auto</button>
+                </div>
+                <input type="date" class="form-control" id="baixa-card-due-date" style="margin-top:4px;" oninput="handleBaixaCardDueManual()">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Parcelar no Cartão</label>
+                <select class="form-control" id="baixa-card-installments"></select>
+              </div>
+            </div>
+          </div>
+
+          <div id="baixa-pontualidade" class="text-xs" style="font-weight: 600;"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-baixa')">Cancelar</button>
+          <button type="submit" id="baixa-submit-btn" class="btn btn-success">Confirmar Pagamento</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Conta Bancária / Cartão -->
+  <div class="modal-backdrop" id="modal-account">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title" id="acc-modal-title">Nova Conta / Cartão</h3>
+        <button type="button" class="btn-close" onclick="closeModal('modal-account')">✕</button>
+      </div>
+      <form onsubmit="saveAccountForm(event)">
+        <div class="modal-body">
+          <div class="segmented-control" style="display:grid; grid-template-columns:1fr 1fr; margin-bottom:14px;">
+            <button type="button" class="segment-btn active" id="acc-cat-bank-btn" onclick="switchAccountCategoryPreset('checking')">Conta Bancária / Carteira</button>
+            <button type="button" class="segment-btn" id="acc-cat-card-btn" onclick="switchAccountCategoryPreset('credit')">Cartão de Crédito / Limite</button>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Instituição / Banco</label>
+              <select class="form-control" id="acc-bank" onchange="handleBankSelectChange()">
+                <option value="Itaú">Itaú</option>
+                <option value="Nubank">Nubank (Nu)</option>
+                <option value="Inter">Inter</option>
+                <option value="Will">Will Bank</option>
+                <option value="BrasilCard">BrasilCard</option>
+                <option value="PicPay">PicPay</option>
+                <option value="Shopee">Shopee</option>
+                <option value="InfinitePay">InfinitePay</option>
+                <option value="Atacadão">Atacadão</option>
+                <option value="Caixa Econômica">Caixa Econômica</option>
+                <option value="Bradesco">Bradesco</option>
+                <option value="Santander">Santander</option>
+                <option value="Banco do Brasil">Banco do Brasil</option>
+                <option value="C6 Bank">C6 Bank</option>
+                <option value="Mercado Pago">Mercado Pago</option>
+                <option value="Outro">Outro</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Tipo</label>
+              <select class="form-control" id="acc-type" onchange="handleAccTypeChange()">
+                <option value="checking">Conta Corrente</option>
+                <option value="savings">Poupança</option>
+                <option value="cash">Carteira / Dinheiro</option>
+                <option value="credit">Cartão de Crédito</option>
+                <option value="shopee">Limite App (Shopee / Digital)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Nome de Identificação</label>
+              <input type="text" class="form-control" id="acc-name" placeholder="Ex: ITAU Salário, INTER Crédito..." oninput="accNameWasAuto = false" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Cor Visual</label>
+              <input type="color" class="form-control" id="acc-color" value="#ec7000" style="height: 38px; padding: 2px;">
+            </div>
+          </div>
+
+          <div class="form-group" id="acc-balance-group">
+            <label class="form-label">Saldo Inicial em Conta (R$)</label>
+            <input type="text" class="form-control" id="acc-balance" placeholder="0,00">
+          </div>
+
+          <div id="acc-credit-group" class="subtle-box" style="display: none;">
+            <div class="form-group">
+              <label class="form-label">Limite Total (R$)</label>
+              <input type="text" class="form-control" id="acc-limit" placeholder="Ex: 1000,00">
+            </div>
+            <div class="form-grid-2" style="margin-top: 10px;">
+              <div class="form-group">
+                <label class="form-label">Dia de Fechamento</label>
+                <input type="number" min="1" max="31" class="form-control" id="acc-closing" value="10">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Dia de Vencimento</label>
+                <input type="number" min="1" max="31" class="form-control" id="acc-due" value="15">
+              </div>
+            </div>
+            <div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border-color);">
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label">Anuidade Mensal do Cartão</label>
+                  <select class="form-control" id="acc-fee-mode" onchange="handleAccFeeModeChange()">
+                    <option value="none">Sem anuidade</option>
+                    <option value="on_usage">Por uso (só cobra nos meses com fatura)</option>
+                    <option value="fixed">Fixa (cobra todo mês)</option>
+                  </select>
+                </div>
+                <div class="form-group" id="acc-fee-amount-group" style="display: none;">
+                  <label class="form-label">Valor Mensal da Anuidade (R$)</label>
+                  <input type="text" class="form-control" id="acc-monthly-fee" placeholder="Ex: 14,99">
+                </div>
+              </div>
+              <div id="acc-fee-hint" class="text-xs text-muted" style="margin-top: 6px; display: none;">
+                Comum em cartões como Atacadão, BrasilCard e Riachuelo: cobra a taxa apenas nos meses com fatura/parcela ativa. Ao antecipar e zerar meses futuros, você economiza essas anuidades.
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-account')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar Conta</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Categoria -->
+  <div class="modal-backdrop" id="modal-category">
+    <div class="modal-content" style="max-width: 440px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="cat-modal-title">Nova Categoria</h3>
+        <button type="button" class="btn-close" onclick="closeModal('modal-category')">✕</button>
+      </div>
+      <form onsubmit="saveCategoryForm(event)">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">Tipo</label>
+            <select class="form-control" id="cat-type">
+              <option value="expense">Despesa</option>
+              <option value="income">Receita</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nome da Categoria</label>
+            <input type="text" class="form-control" id="cat-name" placeholder="Ex: Combustível, Assinaturas..." required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Cor</label>
+            <input type="color" class="form-control" id="cat-color" value="#3b82f6" style="height: 40px; padding: 2px;">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-category')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Pagar Fatura de Cartão -->
+  <div class="modal-backdrop" id="modal-pay-invoice">
+    <div class="modal-content" style="max-width: 460px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Pagar Fatura de Cartão</h3>
+        <button type="button" class="btn-close" onclick="closeModal('modal-pay-invoice')">✕</button>
+      </div>
+      <form onsubmit="confirmPayInvoice(event)">
+        <div class="modal-body">
+          <div class="subtle-box" style="text-align: center;">
+            <div class="text-xs text-muted">Fatura do Cartão:</div>
+            <strong id="pay-invoice-card-name" style="font-size: 1.05rem; display: block; margin: 4px 0;">-</strong>
+            <div style="font-size: 1.5rem; font-weight: 800; color: var(--danger)" class="tabular-nums" id="pay-invoice-val">R$ 0,00</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Debitar Pagamento de Qual Conta?</label>
+            <select class="form-control" id="pay-invoice-from-acc"></select>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Meio de Pagamento</label>
+              <select class="form-control" id="pay-invoice-method">
+                <option value="pix">PIX</option>
+                <option value="bank_transfer">Transferência (TED/DOC)</option>
+                <option value="debit_card">Cartão de Débito</option>
+                <option value="boleto">Boleto Bancário</option>
+                <option value="auto_debit">Débito Automático</option>
+                <option value="cash">Dinheiro</option>
+                <option value="credit_card">Cartão de Crédito</option>
+                <option value="other">Outro</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Data do Pagamento</label>
+              <input type="date" class="form-control" id="pay-invoice-date" required>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-pay-invoice')">Cancelar</button>
+          <button type="submit" class="btn btn-success">Confirmar Quitação</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Parcelar Fatura (Com ou Sem Entrada) -->
+  <div class="modal-backdrop" id="modal-split-invoice">
+    <div class="modal-content" style="max-width: 680px;">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="split-inv-title">Parcelar Fatura</h3>
+          <div class="text-xs text-muted">Parcele uma fatura em aberto (com ou sem entrada) sem duplicar sua dívida ou o limite.</div>
+        </div>
+        <button type="button" class="btn-close" onclick="closeModal('modal-split-invoice')">✕</button>
+      </div>
+      <form onsubmit="confirmSplitInvoice(event)">
+        <div class="modal-body">
+          <div class="subtle-box" style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div class="text-xs text-muted" id="split-inv-month-label">Fatura</div>
+              <strong id="split-inv-card-name" style="font-size:1rem;">-</strong>
+            </div>
+            <div style="text-align:right;">
+              <div class="text-xs text-muted">Saldo em Aberto</div>
+              <div class="val-expense tabular-nums" style="font-size:1.3rem; font-weight:800;" id="split-inv-pending-val">R$ 0,00</div>
+            </div>
+          </div>
+
+          <div class="subtle-box" style="margin-top: 10px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <span class="form-label" style="margin:0;">1. Entrada / Sinal (Opcional)</span>
+              <div class="segmented-control" style="display:inline-grid; grid-template-columns:1fr 1fr;">
+                <button type="button" class="segment-btn active" id="split-btn-no-entry" onclick="setSplitEntryMode(false)">Sem Entrada</button>
+                <button type="button" class="segment-btn" id="split-btn-with-entry" onclick="setSplitEntryMode(true)">Com Entrada</button>
+              </div>
+            </div>
+            <div id="split-no-entry-hint" class="text-xs text-muted">
+              Sem entrada: todo o saldo em aberto será dividido nas próximas parcelas.
+            </div>
+            <div id="split-entry-fields" style="display:none;">
+              <div class="form-grid-3">
+                <div class="form-group">
+                  <label class="form-label">Valor da Entrada (R$)</label>
+                  <input type="text" class="form-control" id="split-entry-amount" placeholder="Ex: 150,00" oninput="updateSplitInvoicePreview()">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Data da Entrada</label>
+                  <input type="date" class="form-control" id="split-entry-date">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Meio Pagamento</label>
+                  <select class="form-control" id="split-entry-method">
+                    <option value="pix">PIX</option>
+                    <option value="bank_transfer">Transferência (TED/DOC)</option>
+                    <option value="boleto">Boleto Bancário</option>
+                    <option value="auto_debit">Débito Automático</option>
+                    <option value="debit_card">Cartão de Débito</option>
+                    <option value="cash">Dinheiro</option>
+                    <option value="other">Outro</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-grid-2" style="margin-top:8px; align-items:center;">
+                <div class="form-group">
+                  <label class="form-label">Conta de Saída da Entrada</label>
+                  <select class="form-control" id="split-entry-acc"></select>
+                </div>
+                <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:0.82rem; padding-top:16px;">
+                  <input type="checkbox" id="split-entry-paid" checked> Entrada já foi paga hoje
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="subtle-box" style="margin-top: 10px;">
+            <div class="form-label" style="margin-bottom:8px;">2. Parcelamento do Restante</div>
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label class="form-label">Qtd. Parcelas</label>
+                <input type="number" min="1" max="36" class="form-control" id="split-installments" value="4" oninput="updateSplitInvoicePreview()">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Forma de Cálculo</label>
+                <select class="form-control" id="split-calc-mode" onchange="handleSplitCalcModeChange()">
+                  <option value="total">Dividir Saldo (+ Juros R$)</option>
+                  <option value="installment">Informar Valor da Parcela</option>
+                </select>
+              </div>
+              <div class="form-group" id="split-interest-wrap">
+                <label class="form-label">Juros / IOF Totais (R$)</label>
+                <input type="text" class="form-control" id="split-extra-interest" placeholder="0,00" oninput="updateSplitInvoicePreview()">
+              </div>
+              <div class="form-group" id="split-custom-inst-wrap" style="display:none;">
+                <label class="form-label">Valor da Parcela (R$)</label>
+                <input type="text" class="form-control" id="split-custom-inst" placeholder="Ex: 115,00" oninput="updateSplitInvoicePreview()">
+              </div>
+            </div>
+
+            <div class="form-grid-3" style="margin-top:8px;">
+              <div class="form-group">
+                <label class="form-label">1º Vencimento Parcelas</label>
+                <input type="date" class="form-control" id="split-first-due" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Cobrar Parcelas em</label>
+                <select class="form-control" id="split-target-acc"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Meio de Pagamento</label>
+                <select class="form-control" id="split-inst-method">
+                  <option value="credit_card">Cartão de Crédito</option>
+                  <option value="pix">PIX</option>
+                  <option value="boleto">Boleto Bancário</option>
+                  <option value="auto_debit">Débito Automático</option>
+                  <option value="bank_transfer">Transferência (TED/DOC)</option>
+                  <option value="other">Outro</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="subtle-box" style="margin-top:10px; background:var(--bg-card);">
+              <div id="split-preview-summary" class="text-xs tabular-nums" style="font-weight:700; color:var(--primary);"></div>
+              <div class="text-xs text-muted" style="margin-top:4px;">
+                Os lançamentos em aberto desta fatura serão encerrados como renegociados (R$ 0,00) para não duplicar sua dívida nem o limite comprometido.
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top:10px;">
+            <label class="form-label">Observações (opcional)</label>
+            <input type="text" class="form-control" id="split-notes" placeholder="Ex: Parcelamento feito no app do banco...">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-split-invoice')">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="split-confirm-btn">Confirmar Parcelamento</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Quitar Dívida / Parcelas do Cartão com Outra Conta -->
+  <div class="modal-backdrop" id="modal-pay-card-debt">
+    <div class="modal-content" style="max-width: 640px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="pcd-title">Quitar Parcelas / Dívida do Cartão</h3>
+        <button type="button" class="btn-close" onclick="closeModal('modal-pay-card-debt')">✕</button>
+      </div>
+      <form onsubmit="confirmPayCardDebt(event)">
+        <div class="modal-body">
+          <p class="text-xs text-muted" style="margin-bottom:10px;">
+            Selecione as parcelas ou compras pendentes deste cartão para pagar ou antecipar usando o saldo de outra conta (ex: Caixa Econômica). O limite do cartão será liberado e o valor debitado da conta escolhida.
+          </p>
+
+          <div id="pcd-fee-sim-box" class="subtle-box" style="display:none; margin-bottom:10px; border-color:#d97706; background:rgba(245, 158, 11, 0.08);"></div>
+
+          <div class="subtle-box" style="padding:0; overflow:hidden;">
+            <div style="padding:10px 14px; border-bottom:1px solid var(--border-color); display:flex; justify-content:space-between; align-items:center; font-size:0.82rem; font-weight:600;">
+              <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                <input type="checkbox" id="pcd-select-all" onchange="toggleAllCardDebtItems()" checked>
+                <span id="pcd-select-all-label">Selecionar todas</span>
+              </label>
+              <span id="pcd-selected-sum" class="tabular-nums">Selecionado: R$ 0,00</span>
+            </div>
+            <div id="pcd-items-list" style="max-height:220px; overflow-y:auto;"></div>
+          </div>
+
+          <div class="form-grid-2" style="margin-top:12px;">
+            <div class="form-group">
+              <label class="form-label">Pagar usando o saldo de qual Conta?</label>
+              <select class="form-control" id="pcd-from-acc"></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Meio de Pagamento</label>
+              <select class="form-control" id="pcd-method">
+                <option value="pix">PIX</option>
+                <option value="bank_transfer">Transferência (TED/DOC)</option>
+                <option value="debit_card">Cartão de Débito</option>
+                <option value="boleto">Boleto Bancário</option>
+                <option value="cash">Dinheiro</option>
+                <option value="auto_debit">Débito Automático</option>
+                <option value="credit_card">Cartão de Crédito</option>
+                <option value="other">Outro</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group" style="margin-top:10px;">
+            <label class="form-label">Data do Pagamento</label>
+            <input type="date" class="form-control" id="pcd-date" required>
+          </div>
+
+          <div class="form-grid-2" style="margin-top:10px; align-items:end;">
+            <div class="form-group">
+              <label class="form-label">Desconto na Antecipação (opcional, R$)</label>
+              <input type="text" class="form-control" id="pcd-discount" placeholder="0,00" oninput="updatePayCardDebtSummary()">
+            </div>
+            <div class="subtle-box" style="text-align:right; padding:10px 14px;">
+              <div class="text-xs text-muted">Total a Debitar da Conta</div>
+              <div id="pcd-final-total" style="font-size:1.25rem; font-weight:800; color:var(--success);" class="tabular-nums">R$ 0,00</div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-pay-card-debt')">Cancelar</button>
+          <button type="submit" class="btn btn-success" id="pcd-submit-btn">Pagar Itens</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Pagar Lançamentos Selecionados em Lote -->
+  <div class="modal-backdrop" id="modal-bulk-pay">
+    <div class="modal-content" style="max-width: 460px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Pagar Lançamentos Selecionados</h3>
+        <button type="button" class="btn-close" onclick="closeModal('modal-bulk-pay')">✕</button>
+      </div>
+      <form onsubmit="confirmBulkPay(event)">
+        <div class="modal-body">
+          <div class="subtle-box" style="text-align:center;">
+            <div class="text-xs text-muted" id="bulk-pay-count-label">0 lançamento(s) selecionado(s)</div>
+            <div id="bulk-pay-final-val" style="font-size:1.5rem; font-weight:800; color:var(--success); margin-top:4px;" class="tabular-nums">R$ 0,00</div>
+          </div>
+          <div class="form-grid-2" style="margin-top:12px;">
+            <div class="form-group">
+              <label class="form-label">Pagar usando qual Conta?</label>
+              <select class="form-control" id="bulk-pay-from-acc"></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Meio de Pagamento</label>
+              <select class="form-control" id="bulk-pay-method">
+                <option value="pix">PIX</option>
+                <option value="bank_transfer">Transferência (TED/DOC)</option>
+                <option value="debit_card">Cartão de Débito</option>
+                <option value="boleto">Boleto Bancário</option>
+                <option value="cash">Dinheiro</option>
+                <option value="auto_debit">Débito Automático</option>
+                <option value="credit_card">Cartão de Crédito</option>
+                <option value="other">Outro</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid-2" style="margin-top:10px;">
+            <div class="form-group">
+              <label class="form-label">Data do Pagamento</label>
+              <input type="date" class="form-control" id="bulk-pay-date" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Desconto Total (R$)</label>
+              <input type="text" class="form-control" id="bulk-pay-discount" placeholder="0,00" oninput="updateBulkPaySummary()">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-bulk-pay')">Cancelar</button>
+          <button type="submit" class="btn btn-success">Confirmar Pagamento</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Transferência entre Contas -->
+  <div class="modal-backdrop" id="modal-transfer">
+    <div class="modal-content" style="max-width: 520px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Transferência entre Contas</h3>
+        <button type="button" class="btn-close" onclick="closeModal('modal-transfer')">✕</button>
+      </div>
+      <form onsubmit="saveTransferForm(event)">
+        <div class="modal-body">
+          <p class="text-xs text-muted" style="margin-bottom: 12px;">
+            Move saldo de uma conta para outra (ex: Itaú para Caixa via PIX). Atualiza os saldos e o Fluxo de Caixa sem distorcer receitas e despesas do DRE.
+          </p>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Conta de Origem (Sai de)</label>
+              <select class="form-control" id="tr-from"></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Conta de Destino (Entra em)</label>
+              <select class="form-control" id="tr-to"></select>
+            </div>
+          </div>
+          <div class="form-grid-2" style="margin-top: 10px;">
+            <div class="form-group">
+              <label class="form-label">Valor (R$)</label>
+              <input type="text" class="form-control" id="tr-amount" placeholder="0,00" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Meio</label>
+              <select class="form-control" id="tr-method">
+                <option value="pix">PIX</option>
+                <option value="bank_transfer">Transferência (TED/DOC)</option>
+                <option value="cash">Dinheiro (Saque/Depósito)</option>
+                <option value="other">Outro</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid-2" style="margin-top: 10px;">
+            <div class="form-group">
+              <label class="form-label">Data</label>
+              <input type="date" class="form-control" id="tr-date" required>
+            </div>
+            <div class="form-group" style="justify-content: flex-end;">
+              <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:0.84rem;">
+                <input type="checkbox" id="tr-done" checked> Transferência já efetivada
+              </label>
+            </div>
+          </div>
+          <div class="form-group" style="margin-top: 10px;">
+            <label class="form-label">Observação (opcional)</label>
+            <input type="text" class="form-control" id="tr-notes" placeholder="Ex: Reserva para fatura, dinheiro do mês...">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-transfer')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Confirmar Transferência</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Registrar Empréstimo -->
+  <div class="modal-backdrop" id="modal-loan">
+    <div class="modal-content" style="max-width: 640px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Registrar Empréstimo</h3>
+        <button type="button" class="btn-close" onclick="closeModal('modal-loan')">✕</button>
+      </div>
+      <form onsubmit="saveLoanForm(event)">
+        <div class="modal-body">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Descrição / Origem do Empréstimo</label>
+              <input type="text" class="form-control" id="loan-desc" placeholder="Ex: Empréstimo Shopee, Itaú, InfinitePay..." required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Valor Recebido / Emprestado (R$)</label>
+              <input type="text" class="form-control" id="loan-received" placeholder="Ex: 1200,00" oninput="updateLoanPreview()">
+            </div>
+          </div>
+
+          <div class="subtle-box" style="margin-top: 10px;">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:0.86rem; font-weight:600;">
+              <input type="checkbox" id="loan-register-inflow" checked onchange="toggleLoanInflow()">
+              <span>Lançar entrada do valor recebido em uma conta bancária</span>
+            </label>
+            <div id="loan-inflow-details" style="margin-top: 10px;">
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label">Conta que Recebeu</label>
+                  <select class="form-control" id="loan-inflow-acc"></select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Meio de Recebimento</label>
+                  <select class="form-control" id="loan-inflow-method">
+                    <option value="pix">PIX</option>
+                    <option value="bank_transfer">Transferência (TED/DOC)</option>
+                    <option value="cash">Dinheiro</option>
+                    <option value="other">Outro</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-grid-2" style="margin-top: 8px; align-items: end;">
+                <div class="form-group">
+                  <label class="form-label">Data do Recebimento</label>
+                  <input type="date" class="form-control" id="loan-inflow-date">
+                </div>
+                <div class="form-group">
+                  <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:0.82rem;">
+                    <input type="checkbox" id="loan-inflow-paid" checked> Já entrou no saldo
+                  </label>
+                  <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:0.82rem; margin-top:4px;">
+                    <input type="checkbox" id="loan-exclude-dre" checked> Não somar como Receita no DRE
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="subtle-box" style="margin-top: 10px;">
+            <div class="form-label" style="margin-bottom: 8px;">Parcelas do Empréstimo (A Pagar)</div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label">Conta / Limite / Cartão de Cobrança</label>
+                <select class="form-control" id="loan-pay-acc"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Meio de Pagamento</label>
+                <select class="form-control" id="loan-pay-method">
+                  <option value="pix">PIX</option>
+                  <option value="credit_card">Cartão de Crédito</option>
+                  <option value="debit_card">Cartão de Débito</option>
+                  <option value="bank_transfer">Transferência (TED/DOC)</option>
+                  <option value="boleto">Boleto Bancário</option>
+                  <option value="cash">Dinheiro</option>
+                  <option value="auto_debit">Débito Automático</option>
+                  <option value="other">Outro</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-grid-4" style="margin-top: 8px;">
+              <div class="form-group">
+                <label class="form-label">Qtd. Parcelas</label>
+                <input type="number" min="1" max="60" class="form-control" id="loan-installments" value="6" oninput="updateLoanPreview()">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Modo</label>
+                <select class="form-control" id="loan-mode" onchange="updateLoanPreview()">
+                  <option value="installment">Valor da Parcela</option>
+                  <option value="total">Valor Total</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" id="loan-amount-label">Valor Parcela (R$)</label>
+                <input type="text" class="form-control" id="loan-pay-amount" placeholder="278,42" oninput="updateLoanPreview()" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">1º Vencimento</label>
+                <input type="date" class="form-control" id="loan-first-due" required>
+              </div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:10px;">
+              <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:0.82rem;">
+                <input type="checkbox" id="loan-first-paid"> 1ª parcela já foi paga
+              </label>
+              <span id="loan-preview-summary" class="text-xs tabular-nums" style="font-weight:700; color:var(--primary);"></span>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top: 10px;">
+            <label class="form-label">Observações (opcional)</label>
+            <input type="text" class="form-control" id="loan-notes" placeholder="Taxa, contrato, detalhes...">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-loan')">Cancelar</button>
+          <button type="submit" class="btn btn-primary" style="background:#d97706; border-color:#d97706;">Salvar Empréstimo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Importar Planilha Excel / CSV -->
+  <div class="modal-backdrop" id="modal-excel-import">
+    <div class="modal-content" style="max-width: 960px;">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title">Importar Planilha Excel / CSV</h3>
+          <div class="text-xs text-muted">Aceita a Planilha Modelo do sistema ou sua planilha atual (LOCAL, VENCIMENTO, VALOR, VALORPAGO, STATUS, banco, MOTIVO).</div>
+        </div>
+        <button type="button" class="btn-close" onclick="closeModal('modal-excel-import')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="subtle-box" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline" onclick="downloadExcelTemplate()" style="color:var(--success); border-color:var(--success-border);">Baixar Planilha Modelo (.XLSX)</button>
+            <label class="btn btn-primary" style="cursor:pointer;">
+              <span id="xl-file-btn-label">Selecionar Planilha (.xlsx, .xls, .csv)</span>
+              <input type="file" id="xl-file-input" accept=".xlsx,.xls,.csv" style="display:none;" onchange="handleExcelFileSelected(event)">
+            </label>
+          </div>
+          <span class="text-xs text-muted" id="xl-file-name"></span>
+        </div>
+
+        <div id="xl-empty-hint" class="subtle-box text-xs text-muted" style="text-align:center; padding:22px; border-style:dashed;">
+          Baixe a <strong>Planilha Modelo (.XLSX)</strong> já configurada com suas contas e categorias, ou envie diretamente seu arquivo Excel atual. Antes de salvar, você poderá conferir todos os lançamentos na pré-visualização.
+        </div>
+
+        <div id="xl-preview-area" style="display:none;">
+          <div class="form-grid-3" style="margin-bottom:12px;">
+            <div class="form-group">
+              <label class="form-label">Aba da Planilha</label>
+              <select class="form-control" id="xl-sheet-select" onchange="switchExcelSheet()"></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Conta Padrão (fallback)</label>
+              <select class="form-control" id="xl-default-acc" onchange="rebuildExcelPreview()"></select>
+            </div>
+            <div class="form-group" style="justify-content:flex-end;">
+              <button type="button" class="btn btn-outline" onclick="toggleExcelMappingBox()" id="xl-toggle-map-btn">Ajustar Colunas Detectadas</button>
+            </div>
+          </div>
+
+          <div id="xl-mapping-box" class="subtle-box" style="display:none; margin-bottom:12px;">
+            <div class="form-label" id="xl-mapping-title" style="margin-bottom:8px;">Mapeamento de Colunas</div>
+            <div class="form-grid-4" id="xl-mapping-fields"></div>
+          </div>
+
+          <div class="metrics-grid" style="margin-bottom:12px;">
+            <div class="subtle-box"><div class="text-xs text-muted">Selecionados</div><strong id="xl-stat-count" class="tabular-nums">0</strong></div>
+            <div class="subtle-box"><div class="text-xs text-muted">Pagos / Pendentes</div><strong id="xl-stat-status" class="tabular-nums">0 / 0</strong></div>
+            <div class="subtle-box"><div class="text-xs text-muted">Soma Total</div><strong id="xl-stat-total" class="tabular-nums" style="color:var(--primary)">R$ 0,00</strong></div>
+            <div class="subtle-box"><div class="text-xs text-muted">Ignoradas (vazias/totais)</div><strong id="xl-stat-skipped" class="tabular-nums">0</strong></div>
+          </div>
+
+          <div id="xl-missing-box" class="subtle-box" style="display:none; margin-bottom:12px; border-color:#f59e0b;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <span class="text-xs">Contas/cartões não cadastrados detectados: <strong id="xl-missing-list"></strong></span>
+              <label style="display:flex; align-items:center; gap:6px; cursor:pointer; font-size:0.8rem; font-weight:600;">
+                <input type="checkbox" id="xl-create-missing" checked> Criar essas contas automaticamente
+              </label>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:0.82rem;">
+              <input type="checkbox" id="xl-replace-existing"> Substituir todos os lançamentos atuais (desmarcado = somar aos atuais)
+            </label>
+            <span class="text-xs text-muted" id="xl-preview-showing"></span>
+          </div>
+
+          <div class="table-responsive" style="max-height: 290px; overflow-y: auto;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width:32px;">✓</th>
+                  <th>Status</th>
+                  <th>Vencimento</th>
+                  <th>Descrição</th>
+                  <th>Conta Origem</th>
+                  <th>Pgto / Meio</th>
+                  <th>Categoria</th>
+                  <th class="text-right">Valor</th>
+                </tr>
+              </thead>
+              <tbody id="xl-preview-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" onclick="closeModal('modal-excel-import')">Cancelar</button>
+        <button type="button" class="btn btn-success" id="xl-confirm-btn" disabled onclick="confirmExcelImport()">Importar 0 Lançamento(s)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Novo / Editar Ativo -->
+  <div class="modal-backdrop" id="modal-inv-asset">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title" id="inv-asset-modal-title">Novo Ativo na Carteira</h3>
+        <button type="button" class="btn-close" onclick="closeModal('modal-inv-asset')">✕</button>
+      </div>
+      <form onsubmit="saveInvAssetForm(event)">
+        <div class="modal-body">
+          <div class="form-grid-2">
+            <div class="form-group"><label class="form-label">Ticker / Código *</label><input type="text" id="inv-f-ticker" class="form-control" required placeholder="Ex: MXRF11, PETR4"></div>
+            <div class="form-group">
+              <label class="form-label">Classe</label>
+              <select id="inv-f-class" class="form-control">
+                <option value="acao">Ações Brasil</option>
+                <option value="fii">Fundos Imobiliários (FIIs)</option>
+                <option value="renda_fixa">Renda Fixa (CDB/Tesouro)</option>
+                <option value="etf">ETFs</option>
+                <option value="bdr_stock">Exterior / BDRs</option>
+                <option value="cripto">Criptomoedas</option>
+                <option value="reserva">Reserva de Emergência</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group"><label class="form-label">Nome</label><input type="text" id="inv-f-name" class="form-control" placeholder="Ex: Maxi Renda FII"></div>
+            <div class="form-group"><label class="form-label">Corretora / Banco</label><input type="text" id="inv-f-broker" class="form-control" placeholder="Ex: Inter, Nubank, XP"></div>
+          </div>
+          <div class="form-grid-3">
+            <div class="form-group"><label class="form-label">Quantidade *</label><input type="text" id="inv-f-qty" class="form-control" required value="1"></div>
+            <div class="form-group"><label class="form-label">Preço Médio (R$) *</label><input type="text" id="inv-f-avg" class="form-control" required placeholder="0,00"></div>
+            <div class="form-group"><label class="form-label">Cotação Atual (R$)</label><input type="text" id="inv-f-cur" class="form-control" placeholder="Igual ao PM"></div>
+          </div>
+          <div class="form-grid-3">
+            <div class="form-group"><label class="form-label">Setor</label><input type="text" id="inv-f-sector" class="form-control" placeholder="Opcional"></div>
+            <div class="form-group"><label class="form-label">Meta Carteira (%)</label><input type="number" step="0.5" id="inv-f-target" class="form-control" value="10"></div>
+            <div class="form-group"><label class="form-label">Taxa (se RF)</label><input type="text" id="inv-f-rate" class="form-control" placeholder="Ex: 110% CDI"></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-inv-asset')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar Ativo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Ordem Compra / Venda -->
+  <div class="modal-backdrop" id="modal-inv-order">
+    <div class="modal-content" style="max-width:460px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Registrar Compra ou Venda</h3>
+        <button type="button" class="btn-close" onclick="closeModal('modal-inv-order')">✕</button>
+      </div>
+      <form onsubmit="saveInvOrderForm(event)">
+        <div class="modal-body">
+          <div class="form-grid-2">
+            <div class="form-group"><label class="form-label">Ativo</label><select id="inv-ord-asset" class="form-control"></select></div>
+            <div class="form-group">
+              <label class="form-label">Operação</label>
+              <select id="inv-ord-type" class="form-control">
+                <option value="buy">Compra / Aporte</option>
+                <option value="sell">Venda / Resgate</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group"><label class="form-label">Data</label><input type="date" id="inv-ord-date" class="form-control"></div>
+            <div class="form-group"><label class="form-label">Quantidade</label><input type="text" id="inv-ord-qty" class="form-control" required value="1"></div>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group"><label class="form-label">Preço Unit. (R$)</label><input type="text" id="inv-ord-price" class="form-control" required></div>
+            <div class="form-group"><label class="form-label">Taxas (R$)</label><input type="text" id="inv-ord-fees" class="form-control" value="0"></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-inv-order')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Confirmar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Provento -->
+  <div class="modal-backdrop" id="modal-inv-dividend">
+    <div class="modal-content" style="max-width:460px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Registrar Provento</h3>
+        <button type="button" class="btn-close" onclick="closeModal('modal-inv-dividend')">✕</button>
+      </div>
+      <form onsubmit="saveInvDividendForm(event)">
+        <div class="modal-body">
+          <div class="form-grid-2">
+            <div class="form-group"><label class="form-label">Ativo</label><select id="inv-div-asset" class="form-control"></select></div>
+            <div class="form-group">
+              <label class="form-label">Tipo</label>
+              <select id="inv-div-type" class="form-control">
+                <option value="rendimento">Rendimento (FII/RF)</option>
+                <option value="dividendo">Dividendo</option>
+                <option value="jcp">JCP</option>
+                <option value="cupom">Cupom</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group"><label class="form-label">Data</label><input type="date" id="inv-div-date" class="form-control"></div>
+            <div class="form-group"><label class="form-label">Valor Recebido (R$) *</label><input type="text" id="inv-div-amount" class="form-control" required placeholder="0,00"></div>
+          </div>
+          <div class="form-group"><label class="form-label">Observação</label><input type="text" id="inv-div-notes" class="form-control" placeholder="Opcional"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-inv-dividend')">Cancelar</button>
+          <button type="submit" class="btn btn-success">Salvar Provento</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Nova Meta -->
+  <div class="modal-backdrop" id="modal-goal">
+    <div class="modal-content" style="max-width:460px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Nova Meta Financeira</h3>
+        <button type="button" class="btn-close" onclick="closeModal('modal-goal')">✕</button>
+      </div>
+      <form onsubmit="saveLocalGoalForm(event)">
+        <div class="modal-body">
+          <div class="form-group"><label class="form-label">Nome da Meta *</label><input type="text" id="goal-f-name" class="form-control" required placeholder="Ex: Entrada Imóvel, Viagem"></div>
+          <div class="form-grid-2">
+            <div class="form-group"><label class="form-label">Categoria</label><input type="text" id="goal-f-cat" class="form-control" value="Objetivo"></div>
+            <div class="form-group"><label class="form-label">Valor Alvo (R$) *</label><input type="text" id="goal-f-target" class="form-control" required placeholder="10000"></div>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group"><label class="form-label">Já Guardado (R$)</label><input type="text" id="goal-f-cur" class="form-control" value="0"></div>
+            <div class="form-group"><label class="form-label">Aporte Mensal (R$)</label><input type="text" id="goal-f-monthly" class="form-control" value="300"></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-goal')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Criar Meta</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Composição do Saldo / Extrato da Conta -->
+  <div class="modal-backdrop" id="modal-account-statement">
+    <div class="modal-content" style="max-width: 820px;">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="stmt-modal-title">Composição do Saldo</h3>
+          <div class="text-xs text-muted" id="stmt-modal-subtitle"></div>
+        </div>
+        <button type="button" class="btn-close" onclick="closeModal('modal-account-statement')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="metrics-grid" id="stmt-summary-grid" style="margin-bottom: 14px;"></div>
+        <div class="table-responsive" style="max-height: 380px; overflow-y: auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th id="stmt-col-date">Data Pgto</th>
+                <th>Descrição / Origem</th>
+                <th class="text-right">Impacto</th>
+                <th class="text-right" id="stmt-col-running">Saldo Acumulado</th>
+                <th class="text-right">Ação</th>
+              </tr>
+            </thead>
+            <tbody id="stmt-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer" style="justify-content: space-between;">
+        <button type="button" class="btn btn-primary" id="stmt-jump-btn">Abrir Filtrado na aba Lançamentos</button>
+        <button type="button" class="btn btn-outline" onclick="closeModal('modal-account-statement')">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Confirmação Genérica -->
+  <div class="modal-backdrop" id="modal-confirm">
+    <div class="modal-content" style="max-width: 420px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="confirm-modal-title">Confirmar Ação</h3>
+        <button type="button" class="btn-close" onclick="resolveConfirmModal(false)">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-modal-message" style="font-size: 0.92rem;"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" onclick="resolveConfirmModal(false)">Cancelar</button>
+        <button type="button" class="btn btn-danger" onclick="resolveConfirmModal(true)">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="js/xlsx.full.min.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/investments-calculators.js"></script>
+</body>
+</html>

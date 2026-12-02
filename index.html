@@ -1,126 +1,127 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio de BI - Ronaldo Paranhos Carvalho</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="icon" type="image/x-icon" href="img/roneIcon.ico">
-    <style>
-        /* Adicionando estilo para o menu de navegação */
-        .navbar {
-            background-color: #333;
-            overflow: hidden;
-            display: flex;
-            justify-content: space-around;
-            padding: 10px 0;
-        }
-
-        .navbar a {
-            color: #fff;
-            text-decoration: none;
-            padding: 10px 20px;
-            font-weight: bold;
-            font-size: 16px;
-        }
-
-        .navbar a:hover {
-            background-color: #555;
-            color: #fff;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101713">
+  <meta name="description" content="Portfólio de Ronaldo Paranhos Carvalho — Business Intelligence, análise e gestão de dados, Power BI e desenvolvimento.">
+  <title>Ronaldo Paranhos | BI & Gestão de Dados</title>
+  <link rel="icon" type="image/x-icon" href="img/roneIcon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
-    <!-- Logo antes do menu de navegação -->
-    <div style="text-align: center; margin: 20px 0;">
-        <img src="img/logo.png" alt="Logo" style="max-height: 80px;">
-    </div>
-    <!-- Menu de navegação -->
-    <nav class="navbar">
-        <a href="index.html">Portfolio</a>
-        <a href="omega-shopee.html">&Ocirc;mega Achados</a>
-        <a href="links.html">Meus Links</a>
-    </nav><!-- Header -->
-    <header class="header">
-        <h1>Ronaldo Paranhos Carvalho</h1>
-        <p>Profissional de BI | Gest&atilde;o de Dados | Power BI</p>
-    </header>
-    
-    <!-- Introdução -->
-    <section class="introduction">
-        <h2>Bem-vindo</h2>
-        <p>Transformando dados em decis&otilde;es estrat&eacute;gicas. Conhe&ccedil;a meus projetos e habilidades.</p>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Página inicial de Ronaldo Paranhos">
+      <img src="img/logo.png" alt="Ronaldo Paranhos">
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainNav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+      <a class="nav-link active" href="#inicio">Portfólio</a>
+      <a class="nav-link" href="omega-shopee.html">Ômega Achados</a>
+      <a class="nav-link" href="links.html">Meus links</a>
+      <a class="nav-contact" href="#contato">Vamos conversar <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy reveal">
+        <span class="eyebrow"><span class="status-dot"></span> PORTFÓLIO PROFISSIONAL</span>
+        <h1>Olá, eu sou<br><span>Ronaldo Paranhos.</span></h1>
+        <p class="hero-role">BI • Gestão de Dados • Power BI</p>
+        <p class="hero-description">Transformo dados em informação clara para apoiar decisões melhores. Aqui você encontra projetos de análise, dashboards e soluções que desenvolvo.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projetos">Explorar projetos <span>↓</span></a>
+          <a class="button button-ghost" href="https://github.com/ronaldoparanhos1929" target="_blank" rel="noopener noreferrer">Meu GitHub <span>↗</span></a>
+        </div>
+        <div class="hero-note"><span class="note-line"></span> Curiosidade, organização e dados com propósito.</div>
+      </div>
+      <div class="hero-visual reveal" aria-label="Identidade visual de Ronaldo Paranhos">
+        <div class="visual-orbit orbit-one"></div>
+        <div class="visual-orbit orbit-two"></div>
+        <div class="visual-glow"></div>
+        <img src="img/logo.png" alt="Logotipo de Ronaldo Paranhos" class="hero-logo">
+        <div class="floating-tag tag-top"><span class="tag-icon">▥</span> Data & Analytics</div>
+        <div class="floating-tag tag-bottom"><span class="tag-icon">↗</span> Insights que geram valor</div>
+      </div>
+      <a class="scroll-cue" href="#projetos"><span></span> ROLE PARA EXPLORAR</a>
     </section>
 
-  <!-- Projetos -->
-  <section class="projects">
-      
-    <h2>Projetos</h2>
-    <div class="gallery">
-        
-            <div class="thumbnail" onclick="window.open('https://sites.google.com/view/ronaldoparanhos/fluxo-de-caixa', '_blank')">
-              <img src="img/imgdashboard1.png" alt="Dashboard de Fluxo de Caixa">
-              <p>Dashboard de Fluxo de Caixa</p>
-            </div>
-        
-            <div class="thumbnail" onclick="window.open('https://sites.google.com/view/ronaldoparanhos/DRE', '_blank')">
-              <img src="img/imgdashboard2.png" alt="Dashboard de DRE Contábil">
-              <p>Dashboard de DRE Contábil</p>
-            </div>
-        
-            <div class="thumbnail" onclick="window.open('https://sites.google.com/view/ronaldoparanhos/faturamento', '_blank')">
-              <img src="img/imgdashboard3.png" alt="Dashboard de Faturamento">
-              <p>Dashboard de Faturamento</p>
-            </div>
-            <div class="thumbnail" onclick="window.open('gestorHoras/gestorHora.html', '_blank')">
-              <img src="img/gestorHoras.png" alt="Gestor de Horas">
-              <p>Gestor de Horas</p>
-            </div>
-            <div class="thumbnail" onclick="window.open('jogo_tank/index.html', '_blank')">
-              <img src="img/tank.png" alt="Jogo de Tan">
-              <p>Jogo de Tank</p>
-            </div>
-        
-    </div>
-             
+    <section class="projects section-wrap" id="projetos">
+      <div class="section-heading reveal">
+        <div><span class="eyebrow">TRABALHOS SELECIONADOS</span><h2>Projetos em <span>destaque.</span></h2></div>
+        <p>Uma seleção de dashboards e aplicações que conectam tecnologia, organização e análise.</p>
+      </div>
+      <div class="project-toolbar reveal">
+        <label class="search-box" for="projectSearch"><span aria-hidden="true">⌕</span><input id="projectSearch" type="search" placeholder="Buscar projeto ou tecnologia..." autocomplete="off"></label>
+        <div class="filters" id="projectFilters" aria-label="Filtrar projetos">
+          <button class="filter-chip selected" data-filter="Todos">Todos</button>
+          <button class="filter-chip" data-filter="BI">Business Intelligence</button>
+          <button class="filter-chip" data-filter="Aplicações">Aplicações</button>
+          <button class="filter-chip" data-filter="Experimentos">Experimentos</button>
+        </div>
+      </div>
+      <div class="project-grid" id="projectGrid" aria-live="polite"></div>
+      <p class="empty-state" id="emptyState" hidden>Nenhum projeto encontrado. Tente outro termo ou categoria.</p>
+      <div class="projects-footnote"><span class="status-dot"></span> Novos projetos são adicionados continuamente.</div>
     </section>
-    
-    <!-- Habilidades -->
-    <section class="skills">
-        <h2>Habilidades</h2>
-        <ul>
-            <li>Power BI</li>
-            <li>SQL</li>
-            <li>ETL</li>
-            <li>Excel Avan&ccedil;ado</li>
-            <li>Python para an&aacute;lise de dados</li>
-        </ul>
+
+    <section class="about-section section-wrap" id="sobre">
+      <div class="about-panel reveal">
+        <div class="about-intro"><span class="eyebrow">O QUE EU FAÇO</span><h2>Dados organizados.<br><span>Decisões melhores.</span></h2></div>
+        <p>Meu foco é transformar informações em ferramentas úteis para o dia a dia: desde a preparação e organização dos dados até a construção de indicadores e painéis que facilitam a compreensão dos resultados.</p>
+        <div class="about-stats">
+          <div><strong>BI</strong><span>Inteligência de negócios</span></div>
+          <div><strong>ETL</strong><span>Preparação de dados</span></div>
+          <div><strong>DEV</strong><span>Soluções e automações</span></div>
+        </div>
+      </div>
     </section>
-    
-<!-- Contato -->
-<section class="contact">
-    <h2>Contato</h2>
-    <form action="https://formspree.io/f/mgvelvwb" method="POST">
-        <label for="name">Nome</label>
-        <input type="text" id="name" name="name" required="">
-        
-        <label for="email">Email</label>
-        <input type="email" id="email" name="email" required="">
-        
-        <label for="message">Mensagem</label>
-        <textarea id="message" name="message" rows="4" required=""></textarea>
-        
-        <button type="submit">Enviar</button>
-    </form>
-    <div class="social-links">
-        <a href="#">LinkedIn</a>
-        <a href="#">GitHub</a>
-    </div>
-</section>
-    
-    <script src="js/main.js"></script>
+
+    <section class="skills section-wrap" id="habilidades">
+      <div class="section-heading reveal">
+        <div><span class="eyebrow">CAIXA DE FERRAMENTAS</span><h2>Habilidades & <span>tecnologias.</span></h2></div>
+        <p>Ferramentas que utilizo em projetos de análise, tratamento e visualização de dados.</p>
+      </div>
+      <div class="skills-grid">
+        <article class="skill-card reveal"><span class="skill-symbol">▥</span><h3>Business Intelligence</h3><p>Power BI · Modelagem · DAX</p></article>
+        <article class="skill-card reveal"><span class="skill-symbol">⌘</span><h3>Dados & Consultas</h3><p>SQL · ETL · Tratamento de dados</p></article>
+        <article class="skill-card reveal"><span class="skill-symbol">▦</span><h3>Produtividade</h3><p>Excel avançado · Relatórios</p></article>
+        <article class="skill-card reveal"><span class="skill-symbol">{ }</span><h3>Desenvolvimento</h3><p>Python · Automação · Aplicações</p></article>
+      </div>
+    </section>
+
+    <section class="contact-section section-wrap" id="contato">
+      <div class="contact-panel reveal">
+        <div class="contact-copy"><span class="eyebrow">CONTATO</span><h2>Tem um projeto<br>em <span>mente?</span></h2><p>Vamos conversar sobre dados, tecnologia e possibilidades.</p>
+          <a class="github-link" href="https://github.com/ronaldoparanhos1929" target="_blank" rel="noopener noreferrer">Acompanhe meus projetos no GitHub <span>↗</span></a>
+        </div>
+        <form class="contact-form" action="https://formspree.io/f/mgvelvwb" method="POST">
+          <label for="name">Seu nome</label><input type="text" id="name" name="name" placeholder="Como posso te chamar?" required>
+          <label for="email">Seu e-mail</label><input type="email" id="email" name="email" placeholder="voce@exemplo.com" required>
+          <label for="message">Mensagem</label><textarea id="message" name="message" rows="4" placeholder="Conte um pouco sobre o que você precisa..." required></textarea>
+          <button class="button button-primary submit-button" type="submit">Enviar mensagem <span>↗</span></button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a href="#inicio" class="footer-brand">R<span>P</span>.</a><p>© <span id="currentYear"></span> Ronaldo Paranhos Carvalho. Feito com propósito.</p><a href="#inicio" class="back-top">Voltar ao topo ↑</a></footer>
+
+  <dialog class="project-dialog" id="projectDialog" aria-labelledby="dialogTitle">
+    <button class="dialog-close" id="dialogClose" aria-label="Fechar detalhes">×</button>
+    <img class="dialog-image" id="dialogImage" src="" alt="">
+    <div class="dialog-content"><span class="eyebrow" id="dialogCategory"></span><h2 id="dialogTitle"></h2><p id="dialogDescription"></p><div class="dialog-tags" id="dialogTags"></div><a class="button button-primary dialog-link" id="dialogLink" href="#" target="_blank" rel="noopener noreferrer">Ver projeto <span>↗</span></a></div>
+  </dialog>
+  <script src="js/projects.js"></script>
+  <script src="js/main.js"></script>
 </body>
-
 </html>

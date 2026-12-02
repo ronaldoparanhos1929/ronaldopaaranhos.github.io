@@ -1,0 +1,29 @@
+COMO ADICIONAR UM NOVO PROJETO
+
+1. Coloque a imagem de capa na pasta img/ (ex.: img/meu-projeto.png).
+2. Abra js/projects.js.
+3. Copie um dos objetos já cadastrados e cole como novo item dentro da lista window.portfolioProjects.
+4. Altere title, category, description, image, link e technologies.
+5. Salve e publique os arquivos no GitHub Pages.
+
+CATEGORIAS DISPONÍVEIS
+- BI
+- Aplicações
+- Experimentos
+
+EXEMPLO
+{
+  title: "Meu novo dashboard",
+  category: "BI",
+  description: "Descrição breve do problema que o projeto resolve.",
+  image: "img/meu-dashboard.png",
+  link: "https://seu-link-do-projeto.com",
+  technologies: ["Power BI", "DAX", "SQL"]
+}
+
+OBSERVAÇÕES
+- Use caminhos relativos para arquivos que estejam dentro do repositório.
+- Confirme se a imagem e o endereço do projeto foram publicados no GitHub.
+- O formulário de contato continua usando o endpoint Formspree que já existia no seu HTML.
+- Os links omega-shopee.html e links.html foram preservados, mas esses arquivos não estavam no ZIP recebido.
+- Os destinos locais gestorHoras/, jogo_tank/ e financeiro/ foram preservados; essas pastas também não estavam no ZIP recebido. Se não estiverem no repositório, será preciso adicioná-las ou atualizar os links.

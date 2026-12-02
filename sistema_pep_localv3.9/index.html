@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gestão de PEP</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar" aria-label="Menu principal">
+    <div class="marca">
+      <span class="marca-tag" aria-hidden="true">PEP</span>
+      <div>
+        <strong>Gestão de PEP</strong>
+        <span>Ativo imobilizado</span>
+      </div>
+    </div>
+    <nav class="nav" aria-label="Seções">
+      <a href="#painel" id="nav-painel" aria-current="page"><span class="ic" aria-hidden="true">🗂️</span><span>Painel</span></a>
+      <a href="#tratamento" id="nav-trat" hidden><span class="ic" aria-hidden="true">✏️</span><span>Tratamento</span></a>
+      <a href="#chamados" id="nav-cham"><span class="ic" aria-hidden="true">🎫</span><span>Chamados</span><b class="badge" id="badge-cham" hidden>0</b></a>
+      <a href="#equipe" id="nav-eq"><span class="ic" aria-hidden="true">👥</span><span>Equipe</span><b class="badge badge-alerta" id="badge-eq" hidden>!</b></a>
+      <a href="#cadastros" id="nav-cad"><span class="ic" aria-hidden="true">🗃️</span><span>Cadastros</span></a>
+      <a href="#formularios" id="nav-form"><span class="ic" aria-hidden="true">📄</span><span>Formulários</span><b class="badge" id="badge-form" hidden>0</b></a>
+    </nav>
+    <div class="side-status">
+      <span class="dot" id="side-dot" aria-hidden="true"></span>
+      <div><strong id="side-base">Sem base</strong><span id="side-sub">Carregue os arquivos do mês</span><span id="side-eq" class="side-eq">Equipe: não conectada</span></div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div>
+        <h1 id="pagina-titulo">Painel de imobilizados</h1>
+        <p id="pagina-sub">Imobilizados em andamento liberados para tratamento</p>
+      </div>
+      <div class="chips" id="chips" hidden>
+        <span class="chip"><b id="chip-imobs">0</b> imobilizados</span>
+        <span class="chip"><b id="chip-trat">0</b> em tratamento</span>
+      </div>
+    </header>
+
+  <main class="conteudo">
+    <!-- ============================ PAINEL ============================ -->
+    <section id="view-painel" aria-label="Painel de PEPs">
+      <div class="card carga">
+        <div class="carga-topo">
+          <h2>Base mensal</h2>
+          <button type="button" id="btn-esquecer" class="link">Esquecer dados salvos</button>
+        </div>
+        <div class="drops">
+          <label class="drop">
+            <input type="file" id="f-ativo" accept=".xlsx,.xlsm">
+            <span class="drop-t">ativo_fixo.xlsx</span>
+            <span class="drop-s" id="nome-ativo">Escolha ou solte o arquivo (lê a aba Planilha1)</span>
+          </label>
+          <label class="drop">
+            <input type="file" id="f-andamento" accept=".xlsx,.xlsm">
+            <span class="drop-t">andamento_controle_fisico.xlsx</span>
+            <span class="drop-s" id="nome-andamento">Escolha ou solte o arquivo (lê a aba Andamento)</span>
+          </label>
+        </div>
+        <div class="carga-acoes">
+          <button type="button" id="btn-carregar" class="btn" disabled><span aria-hidden="true">📥</span> Carregar base</button>
+          <p id="carga-status" role="status" aria-live="polite">Escolha os dois arquivos para montar o painel. Eles são lidos aqui no navegador e não são enviados a lugar nenhum.</p>
+        </div>
+        <p class="regra">Entram os imobilizados com <b>Tipo de Classe = ANDAMENTO</b> e <b>Status (2) = LIBERADO</b> no ativo fixo. As linhas LIBERADO do andamento são ligadas pelo número do imobilizado.</p>
+      </div>
+
+      <div id="painel-vazio" class="card vazio">
+        <h2>Nenhuma base carregada</h2>
+        <p>Carregue os dois arquivos acima. O painel mostra uma linha por imobilizado, com o objeto (PEP ou ordem interna), a quantidade de lançamentos, o saldo e a data do último lançamento.</p>
+      </div>
+
+      <div id="painel-corpo" hidden>
+        <dl class="resumo">
+          <div><dt>Imobilizados</dt><dd id="resumo-imobs">0</dd></div>
+          <div><dt>Linhas do andamento</dt><dd id="resumo-linhas">0</dd></div>
+          <div><dt>Não encontrados no andamento</dt><dd id="resumo-falt">0</dd></div>
+          <div><dt>Saldo total</dt><dd id="resumo-saldo" class="mono">0,00</dd></div>
+          <div class="fonte"><dt>Fonte</dt><dd id="resumo-fonte"></dd></div>
+        </dl>
+
+        <div class="toolbar">
+          <input type="search" id="filtro" class="busca" placeholder="Filtrar por objeto, imobilizado ou classe" aria-label="Filtrar painel">
+          <div class="grupo" role="group" aria-label="Ordenar">
+            <button type="button" class="btn btn-claro" data-sort="data"><span aria-hidden="true">📅</span> Data</button>
+            <button type="button" class="btn btn-claro" data-sort="saldo"><span aria-hidden="true">💰</span> Saldo</button>
+            <button type="button" class="btn btn-claro" data-sort="objeto"><span aria-hidden="true">🔤</span> Objeto</button>
+          </div>
+          <select id="filtro-sit" class="sel-filtro" aria-label="Situação">
+            <option value="">Todas as situações</option>
+            <option value="pendente">Pendente (ninguém tratou)</option>
+            <option value="tratando">Em tratamento</option>
+            <option value="formulario">Formulário gerado</option>
+            <option value="chamado">Chamado em aberto</option>
+            <option value="concluido">Chamado concluído</option>
+          </select>
+          <select id="filtro-pessoa" class="sel-filtro" aria-label="Responsável"><option value="">Todas as pessoas</option></select>
+          <button type="button" id="btn-abrir" class="btn" disabled><span aria-hidden="true">📂</span> Abrir selecionado</button>
+        </div>
+
+        <div class="tabela-wrap painel-wrap">
+          <table class="grid grid-painel">
+            <thead>
+              <tr>
+                <th class="th-n">Nº</th>
+                <th data-ord="objeto" aria-sort="none">OBJETO (ELEMENTO PEP / ORDEM INTERNA)</th>
+                <th data-ord="qtd" aria-sort="none">QTD</th>
+                <th data-ord="saldo" aria-sort="none">SALDO</th>
+                <th data-ord="data" aria-sort="descending">DATA DO ÚLTIMO LANÇAMENTO</th>
+                <th>STATUS</th>
+                <th data-ord="classe" aria-sort="none">CLASSE</th>
+                <th data-ord="imob" aria-sort="none">IMOBILIZADO</th>
+                <th data-ord="denom" aria-sort="none">DENOMINAÇÃO</th>
+                <th>CHAMADO</th>
+              </tr>
+            </thead>
+            <tbody id="tb-painel"></tbody>
+          </table>
+        </div>
+        <p class="rodape"><span id="painel-contagem"></span> · clique para selecionar, duplo clique para abrir.</p>
+      </div>
+    </section>
+
+    <!-- ============================ TRATAMENTO ============================ -->
+    <section id="view-trat" hidden aria-label="Tratamento de itens">
+      <div class="card info-card">
+        <div class="info-grid">
+          <div class="info info-objeto"><span class="rot">Objeto em tratamento</span><strong id="t-objeto" class="mono"></strong><span class="sub" id="t-objeto-tipo"></span></div>
+          <div class="info"><span class="rot">Imobilizado</span><strong id="t-imob" class="mono"></strong></div>
+          <div class="info"><span class="rot">Saldo oficial</span><strong id="t-oficial" class="mono"></strong></div>
+          <div class="info"><span class="rot">Soma itens tabela</span><strong id="t-soma" class="mono"></strong><span class="sub"><span id="t-qtd">0</span> item(ns)</span></div>
+          <div class="info"><span class="rot" id="t-dif-rotulo"></span><strong id="t-dif" class="mono"></strong></div>
+        </div>
+        <div class="gerais">
+          <label><span>Classe geral</span><input id="g-classe" list="dl-classes" autocomplete="off"></label>
+          <label><span>Ativo andamento</span><input id="g-ativo" autocomplete="off"></label>
+          <label><span>CC deprec.</span><input id="g-ccdep" list="dl-ccdep" autocomplete="off"></label>
+          <label><span>Tipo do CC deprec.</span><select id="g-tipocc"><option value="CUSTO">Custo</option><option value="DESPESA">Despesa</option></select></label>
+          <label><span>CC resp.</span><input id="g-ccresp" list="dl-ccresp" autocomplete="off"></label>
+          <label><span>Local sigla</span><input id="g-local" list="dl-locais" autocomplete="off"></label>
+        </div>
+      </div>
+      <p id="t-aviso" class="aviso" hidden></p>
+
+      <div class="toolbar toolbar-trat">
+        <button type="button" id="btn-voltar" class="btn"><span aria-hidden="true">⬅️</span> Voltar ao Painel</button>
+        <button type="button" id="btn-add" class="btn"><span aria-hidden="true">➕</span> Adicionar Linha</button>
+        <button type="button" id="btn-dup" class="btn"><span aria-hidden="true">📑</span> Duplicar Selecionadas</button>
+        <button type="button" id="btn-desmembrar" class="btn"><span aria-hidden="true">✂️</span> Desmembrar Qtd &gt; 1</button>
+        <button type="button" id="btn-preencher" class="btn"><span aria-hidden="true">✨</span> Preencher Vazios (Geral)</button>
+        <button type="button" id="btn-massa" class="btn"><span aria-hidden="true">🔁</span> Substituir em Massa</button>
+        <button type="button" id="btn-val" class="btn"><span aria-hidden="true">⚖️</span> Aplicar VAL</button>
+        <button type="button" id="btn-excluir" class="btn"><span aria-hidden="true">🗑️</span> Excluir Linha Selecionada</button>
+        <button type="button" id="btn-nf" class="btn"><span aria-hidden="true">🧾</span> Ajustar Descrição da NF</button>
+        <button type="button" id="btn-gerar" class="btn btn-destaque"><span aria-hidden="true">📄</span> Gerar Formulário</button>
+        <button type="button" id="btn-exportar" class="btn"><span aria-hidden="true">📤</span> Exportar Pré-Preenchimento</button>
+        <button type="button" id="btn-importar" class="btn"><span aria-hidden="true">📥</span> Importar Pré-Preenchimento</button>
+      </div>
+
+      <details class="opcoes">
+        <summary>Opções</summary>
+        <div class="opcoes-corpo">
+          <label class="check"><input type="checkbox" id="cfg-vamodulo"> Aplicar VAL em módulo (um VAL negativo também acrescenta)</label>
+          <label class="campo"><span>Termos extras a ignorar ao montar os itens (separe por |)</span><input id="cfg-termos" placeholder="ex.: ATIVO ESPELHO|ESTORNO" autocomplete="off"></label>
+          <button type="button" id="btn-recarregar" class="btn btn-claro"><span aria-hidden="true">🔄</span> Recarregar do andamento</button>
+        </div>
+      </details>
+
+      <div class="toolbar toolbar-filtro">
+        <input type="search" id="t-filtro" class="busca" placeholder="Filtrar itens (ORD, denominação, NF, pedido, valor...)" aria-label="Filtrar itens do tratamento">
+        <select id="t-filtro-tipo" class="sel-filtro" aria-label="Tipo de linha">
+          <option value="">Todas as linhas</option>
+          <option value="X">Só principais (X)</option>
+          <option value="INC">Só incorporados</option>
+          <option value="VAL">Só ajustes VAL</option>
+          <option value="neg">Valores negativos</option>
+          <option value="pend">Com pendências</option>
+          <option value="solto">Sem vínculo com principal</option>
+        </select>
+        <button type="button" id="t-filtro-limpar" class="btn btn-claro btn-mini" hidden>Limpar filtro</button>
+        <span id="t-filtro-info" class="filtro-info"></span>
+      </div>
+
+      <div class="tabela-wrap trat-wrap">
+        <table class="grid grid-trat">
+          <thead><tr id="th-trat"></tr></thead>
+          <tbody id="tb-trat"></tbody>
+          <tfoot>
+            <tr class="tr-total">
+              <td class="tf-rot" colspan="5">TOTAL</td>
+              <td class="tf-num" id="tf-qtd">0</td>
+              <td class="tf-num mono" id="tf-valor">0,00</td>
+              <td colspan="13"></td>
+            </tr>
+            <tr class="tr-sub" id="tr-sub" hidden>
+              <td class="tf-rot" colspan="5" id="tf-sub-rot">SUBTOTAL (FILTRO)</td>
+              <td class="tf-num" id="tf-sub-qtd">0</td>
+              <td class="tf-num mono" id="tf-sub-valor">0,00</td>
+              <td colspan="13" id="tf-sub-info"></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="rodape"><span id="t-sel">Nenhuma linha selecionada</span> · clique no número do ORD para selecionar (Ctrl ou Shift para várias) · <span id="trat-origem"></span> <span id="trat-salvo"></span></p>
+    </section>
+
+    <!-- ============================ CADASTROS ============================ -->
+    <section id="view-cad" hidden aria-label="Cadastros auxiliares">
+      <div class="toolbar">
+        <input type="search" id="cad-filtro" class="busca" placeholder="Filtrar cadastros por código ou descrição" aria-label="Filtrar cadastros">
+        <span class="rodape" id="cad-contagem"></span>
+        <button type="button" id="btn-cad-exportar" class="btn btn-claro"><span aria-hidden="true">📤</span> Exportar cadastros</button>
+        <button type="button" id="btn-cad-importar" class="btn btn-claro"><span aria-hidden="true">📥</span> Importar cadastros</button>
+        <button type="button" id="btn-cad-restaurar" class="btn btn-claro"><span aria-hidden="true">↩️</span> Restaurar padrão</button>
+        <input type="file" id="f-cad-import" accept=".json" hidden>
+      </div>
+      <div class="cad-grid">
+        <div class="card"><div class="cad-topo"><h2>Classes de imobilizado</h2><span class="rodape" data-cad-cont="classes"></span><button type="button" class="btn btn-mini" data-cad-add="classes">➕ Novo</button></div><div class="tabela-wrap cad-wrap"><table class="grid grid-cad"><thead><tr><th>CÓDIGO</th><th>DESCRIÇÃO</th><th>DÍGITO</th><th></th></tr></thead><tbody id="cad-classes"></tbody></table></div></div>
+        <div class="card"><div class="cad-topo"><h2>Locais (siglas)</h2><span class="rodape" data-cad-cont="locais"></span><button type="button" class="btn btn-mini" data-cad-add="locais">➕ Novo</button></div><div class="tabela-wrap cad-wrap"><table class="grid grid-cad"><thead><tr><th>SIGLA</th><th>NOME</th><th></th></tr></thead><tbody id="cad-locais"></tbody></table></div></div>
+        <div class="card"><div class="cad-topo"><h2>Centros de depreciação</h2><span class="rodape" data-cad-cont="centrosDeprec"></span><button type="button" class="btn btn-mini" data-cad-add="centrosDeprec">➕ Novo</button></div><div class="tabela-wrap cad-wrap"><table class="grid grid-cad"><thead><tr><th>CÓDIGO</th><th>TIPO</th><th>TEXTO BREVE</th><th></th></tr></thead><tbody id="cad-dep"></tbody></table></div></div>
+        <div class="card"><div class="cad-topo"><h2>Centros de responsabilidade</h2><span class="rodape" data-cad-cont="centrosResp"></span><button type="button" class="btn btn-mini" data-cad-add="centrosResp">➕ Novo</button></div><div class="tabela-wrap cad-wrap"><table class="grid grid-cad"><thead><tr><th>CÓDIGO</th><th>DESCRIÇÃO</th><th>ÁREA</th><th></th></tr></thead><tbody id="cad-resp"></tbody></table></div></div>
+      </div>
+      <p class="rodape">Edite direto nas células; cada alteração é salva neste navegador na hora e atualiza as listas de sugestão. Para compartilhar com a equipe, use Exportar e Importar cadastros (arquivo .json).</p>
+    </section>
+
+
+
+    <!-- ============================ EQUIPE ============================ -->
+    <section id="view-equipe" hidden aria-label="Equipe e pasta compartilhada">
+      <div class="card carga">
+        <div class="carga-topo"><h2>Pasta compartilhada</h2><span id="eq-estado" class="pill pill-warn">Não conectada</span></div>
+        <p id="eq-texto" class="regra"></p>
+        <div class="form-cfg">
+          <label class="campo"><span>Seu nome</span><input id="eq-nome" autocomplete="off" placeholder="ex.: Ana"></label>
+        </div>
+        <div class="carga-acoes">
+          <button type="button" id="btn-eq-conectar" class="btn btn-destaque"><span aria-hidden="true">🔗</span> Conectar pasta compartilhada</button>
+          <button type="button" id="btn-eq-sync" class="btn btn-claro"><span aria-hidden="true">🔄</span> Sincronizar agora</button>
+          <button type="button" id="btn-eq-desconectar" class="btn btn-claro"><span aria-hidden="true">⏏️</span> Desconectar</button>
+          <span id="eq-sync" class="rodape"></span>
+        </div>
+      </div>
+      <h2 class="sec-titulo">Quem está fazendo o quê</h2>
+      <div id="eq-vazio" class="card vazio"><p>Quando você e sua colega conectarem a mesma pasta, o andamento de cada uma aparece aqui.</p></div>
+      <div class="tabela-wrap" id="eq-wrap" hidden>
+        <table class="grid grid-cham"><thead><tr><th>PESSOA</th><th>EM TRATAMENTO</th><th>FORMULÁRIOS GERADOS</th><th>CHAMADOS EM ABERTO</th><th>CHAMADOS CONCLUÍDOS</th><th>ÚLTIMA ATIVIDADE</th></tr></thead><tbody id="tb-eq"></tbody></table>
+      </div>
+      <h2 class="sec-titulo">Atividade recente <button type="button" id="btn-ativ-limpar" class="btn btn-claro">🧹 Limpar atividades</button></h2>
+      <div class="tabela-wrap cham-wrap" id="ativ-wrap" hidden>
+        <table class="grid grid-cham"><thead><tr><th>DATA / HORA</th><th>PESSOA</th><th>AÇÃO</th><th>IMOBILIZADO</th><th>OBJETO (PEP / OI)</th><th>VALOR</th></tr></thead><tbody id="tb-ativ"></tbody></table>
+      </div>
+    </section>
+
+    <!-- ============================ CHAMADOS ============================ -->
+    <section id="view-cham" hidden aria-label="Controle de chamados">
+      <dl class="resumo">
+        <div><dt>Abertos</dt><dd id="ch-abertos">0</dd></div>
+        <div><dt>Em andamento</dt><dd id="ch-andamento">0</dd></div>
+        <div><dt>Concluídos</dt><dd id="ch-concluidos">0</dd></div>
+        <div><dt>Valor em aberto</dt><dd id="ch-valor" class="mono">0,00</dd></div>
+      </dl>
+      <div class="toolbar">
+        <input type="search" id="ch-filtro" class="busca" placeholder="Filtrar por nº do chamado, imobilizado, PEP/OI, responsável..." aria-label="Filtrar chamados">
+        <select id="ch-status" class="sel-filtro" aria-label="Status">
+          <option value="">Todos os status</option>
+          <option value="ativos">Em aberto (aberto + andamento)</option>
+          <option>Aberto</option><option>Em andamento</option><option>Concluído</option><option>Cancelado</option>
+        </select>
+        <button type="button" id="btn-ch-novo" class="btn btn-destaque"><span aria-hidden="true">➕</span> Novo chamado</button>
+        <button type="button" id="btn-ch-xlsx" class="btn btn-claro"><span aria-hidden="true">📊</span> Exportar histórico (.xlsx)</button>
+        <button type="button" id="btn-ch-json" class="btn btn-claro"><span aria-hidden="true">📤</span> Exportar JSON</button>
+        <button type="button" id="btn-ch-import" class="btn btn-claro"><span aria-hidden="true">📥</span> Importar JSON</button>
+        <button type="button" id="btn-ch-lixo" class="btn btn-claro"><span aria-hidden="true">🗑️</span> Lixeira <b id="ch-lixo-n">0</b></button>
+        <input type="file" id="f-ch-import" accept=".json" hidden>
+      </div>
+      <div id="ch-vazio" class="card vazio">
+        <h2>Nenhum chamado registrado</h2>
+        <p>Ao gerar um formulário, o sistema oferece registrar o chamado já com os imobilizados, objetos (PEP/OI) e o valor. Você também pode criar um chamado manualmente.</p>
+      </div>
+      <div class="tabela-wrap cham-wrap" id="ch-wrap" hidden>
+        <table class="grid grid-cham">
+          <thead><tr><th>Nº CHAMADO</th><th>TIPO</th><th>STATUS</th><th>ABERTURA</th><th>IMOBILIZADOS</th><th>OBJETOS (PEP / OI)</th><th>VALOR</th><th>RESPONSÁVEL</th></tr></thead>
+          <tbody id="tb-cham"></tbody>
+        </table>
+      </div>
+      <p class="rodape" id="ch-rodape" hidden>Clique em um chamado para ver o histórico, mudar o status ou anotar andamentos. Os chamados ficam salvos neste navegador; para compartilhar com a equipe, use Exportar e Importar JSON.</p>
+      <div id="ch-lixeira" class="card" hidden>
+        <h2>Lixeira de chamados</h2>
+        <p class="regra">Chamados excluídos ficam aqui e podem ser restaurados com todo o histórico. A lixeira é compartilhada com a equipe.</p>
+        <table class="grid grid-cham"><thead><tr><th>Nº CHAMADO</th><th>STATUS</th><th>IMOBILIZADOS</th><th>VALOR</th><th>EXCLUÍDO EM</th><th>POR</th><th></th></tr></thead><tbody id="tb-lixo"></tbody></table>
+      </div>
+    </section>
+
+    <!-- ============================ FORMULÁRIOS ============================ -->
+    <section id="view-form" hidden aria-label="Formulários de movimentação">
+      <div class="card carga">
+        <div class="carga-topo"><h2>Configuração do formulário</h2></div>
+        <div class="form-cfg">
+          <label class="campo"><span>Empresa</span><input id="f-empresa" value="2800" autocomplete="off"></label>
+          <label class="campo"><span>Linhas por planilha</span><input id="f-max" type="number" min="1" max="400" value="400"></label>
+          <p class="form-nota">Layout do formulário oficial: 20 colunas (A:T), cabeçalho #C00000, dados a partir da linha 3 e total do VALOR no rodapé. Cada arquivo leva o nome do pedido.</p>
+        </div>
+      </div>
+
+      <dl class="resumo">
+        <div><dt>Tratamentos salvos</dt><dd id="form-n">0</dd></div>
+        <div><dt>Selecionados</dt><dd id="form-sel">0</dd></div>
+        <div><dt>Linhas</dt><dd id="form-linhas">0</dd></div>
+        <div><dt>Planilhas previstas</dt><dd id="form-lotes">0</dd></div>
+      </dl>
+
+      <div class="toolbar">
+        <button type="button" id="btn-form-todos" class="btn btn-claro"><span aria-hidden="true">☑️</span> Marcar / desmarcar todos</button>
+        <button type="button" id="btn-form-chamado" class="btn btn-claro" disabled><span aria-hidden="true">🎫</span> Registrar chamado</button>
+        <button type="button" id="btn-form-excluir" class="btn btn-claro" disabled><span aria-hidden="true">🗑️</span> Excluir selecionados</button>
+        <button type="button" id="btn-form-gerar" class="btn btn-destaque" disabled><span aria-hidden="true">📄</span> Gerar formulários selecionados</button>
+      </div>
+
+      <div id="form-vazio" class="card vazio">
+        <h2>Nenhum tratamento salvo</h2>
+        <p>Abra um imobilizado no Painel e trate os itens. Os tratamentos ficam salvos neste navegador e aparecem aqui para gerar o formulário. Com mais de 400 linhas, o sistema divide em várias planilhas e entrega um ZIP.</p>
+      </div>
+      <div class="tabela-wrap form-wrap" id="form-wrap" hidden>
+        <table class="grid grid-form">
+          <thead><tr>
+            <th class="th-n">✔</th><th>OBJETO</th><th>IMOBILIZADO</th><th>ITENS</th><th>SOMA DOS ITENS</th><th>SALDO OFICIAL</th><th>DIFERENÇA</th><th>PENDÊNCIAS</th><th>CHAMADO</th><th></th>
+          </tr></thead>
+          <tbody id="tb-form"></tbody>
+        </table>
+      </div>
+      <p class="rodape" id="form-rodape" hidden>Pendência = item sem ativo, classe, C.C. deprec., C.C. resp., localização ou denominação. Você pode gerar mesmo assim; o sistema pede confirmação.</p>
+    </section>
+  </main>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+  <div class="modal-caixa">
+    <h2 id="modal-titulo"></h2>
+    <p id="modal-texto"></p>
+    <div class="modal-acoes">
+      <button type="button" id="modal-cancelar" class="btn btn-claro">Cancelar</button>
+      <button type="button" id="modal-ok" class="btn">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+
+<div id="dlg-cham" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="dc-titulo">
+  <div class="modal-caixa dc-caixa">
+    <h2 id="dc-titulo">Chamado</h2>
+    <div class="dc-grid">
+      <label class="campo"><span>Nº do chamado *</span><input id="dc-numero" autocomplete="off" placeholder="ex.: 2026123456"></label>
+      <label class="campo"><span>Tipo</span><select id="dc-tipo" class="sel-filtro"><option>Transferência</option><option>Reclassificação</option><option>Outro</option></select></label>
+      <label class="campo"><span>Status</span><select id="dc-status" class="sel-filtro"><option>Aberto</option><option>Em andamento</option><option>Concluído</option><option>Cancelado</option></select></label>
+      <label class="campo"><span>Data de abertura</span><input id="dc-abertura" type="date"></label>
+      <label class="campo"><span>Data de conclusão</span><input id="dc-conclusao" type="date"></label>
+      <label class="campo"><span>Responsável</span><input id="dc-resp" autocomplete="off"></label>
+    </div>
+    <label class="campo dc-largo"><span>Observação</span><textarea id="dc-obs" rows="2"></textarea></label>
+    <div class="dc-sec">
+      <div class="dc-sec-topo"><strong>Imobilizados do chamado</strong><span id="dc-total" class="mono"></span></div>
+      <div class="tabela-wrap dc-itens"><table class="grid grid-cad"><thead><tr><th>IMOBILIZADO</th><th>OBJETO (PEP / OI)</th><th>VALOR</th><th></th></tr></thead><tbody id="dc-tb"></tbody></table></div>
+      <div class="dc-add"><input id="dc-imob" list="dl-imobs" placeholder="Adicionar imobilizado (número)" autocomplete="off"><button type="button" id="dc-add" class="btn btn-claro btn-mini">➕ Adicionar</button></div>
+      <p class="rodape" id="dc-arquivos"></p>
+    </div>
+    <div class="dc-sec">
+      <strong>Histórico</strong>
+      <ul id="dc-hist" class="dc-hist"></ul>
+      <div class="dc-add"><input id="dc-nota" placeholder="Anotar andamento (ex.: enviado à contabilidade, retornou com pendência...)" autocomplete="off"><button type="button" id="dc-nota-add" class="btn btn-claro btn-mini">Anotar</button></div>
+    </div>
+    <div class="modal-acoes">
+      <button type="button" id="dc-excluir" class="btn btn-claro btn-perigo">🗑️ Excluir</button>
+      <span class="dc-espaco"></span>
+      <button type="button" id="dc-cancelar" class="btn btn-claro">Fechar</button>
+      <button type="button" id="dc-salvar" class="btn btn-destaque">Salvar chamado</button>
+    </div>
+  </div>
+</div>
+<datalist id="dl-imobs"></datalist>
+
+
+<div id="dlg-massa" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="dm-titulo">
+  <div class="modal-caixa">
+    <h2 id="dm-titulo">Substituir em massa</h2>
+    <label class="campo"><span>Campo</span><select id="dm-campo"></select></label>
+    <label class="campo"><span>Novo valor (deixe vazio para limpar o campo)</span><input id="dm-valor" autocomplete="off"></label>
+    <label class="campo"><span>Aplicar em</span>
+      <select id="dm-escopo"><option value="todas">Todas as linhas</option><option value="filtro">Só as linhas visíveis (filtro atual)</option><option value="sel">Só as linhas selecionadas</option></select></label>
+    <label class="campo"><span>Somente onde o valor atual for (opcional)</span><input id="dm-atual" autocomplete="off" placeholder="ex.: 12345678 — deixe vazio para ignorar"></label>
+    <label class="check"><input type="checkbox" id="dm-vazios"> Só preencher os que estão vazios (não sobrescrever)</label>
+    <p id="dm-previa" class="regra"></p>
+    <div class="modal-acoes"><button type="button" id="dm-cancelar" class="btn btn-claro">Cancelar</button><button type="button" id="dm-ok" class="btn btn-destaque">Aplicar</button></div>
+  </div>
+</div>
+<div id="dlg-user" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="du-titulo">
+  <div class="modal-caixa">
+    <h2 id="du-titulo">Qual é o seu nome?</h2>
+    <p>Ele identifica o que você trata e os chamados que registra, para a equipe ver no sistema.</p>
+    <label class="campo"><span>Nome</span><input id="du-nome" autocomplete="off" placeholder="ex.: Ana"></label>
+    <div class="modal-acoes"><button type="button" id="du-cancelar" class="btn btn-claro">Cancelar</button><button type="button" id="du-ok" class="btn">Continuar</button></div>
+  </div>
+</div>
+<datalist id="dl-classes"></datalist>
+<datalist id="dl-ccdep"></datalist>
+<datalist id="dl-ccresp"></datalist>
+<datalist id="dl-locais"></datalist>
+<datalist id="dl-princ"></datalist>
+<input type="file" id="f-importar" accept=".xlsx,.xlsm,.xls" hidden>
+
+<script src="vendor/xlsx.full.min.js"></script>
+<script src="vendor/exceljs.min.js"></script>
+<script src="vendor/jszip.min.js"></script>
+<script src="auxiliar_data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

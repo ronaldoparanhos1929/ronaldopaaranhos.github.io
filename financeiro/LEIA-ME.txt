@@ -1,0 +1,36 @@
+========================================================================
+CONTROLE FINANCEIRO AVANÇADO - VERSÃO 100% LOCAL & OFFLINE
+========================================================================
+
+Este sistema roda inteiramente no seu computador, sem depender de
+internet ou planilhas externas.
+
+COMO USAR (2 FORMAS):
+
+1) MODO DIRETO (ZERO INSTALAÇÃO):
+   - Dê dois cliques no arquivo "index.html".
+   - O sistema salva automaticamente no banco interno do navegador
+     (IndexedDB + LocalStorage).
+
+2) MODO SERVIDOR LOCAL COM ARQUIVO JSON (RECOMENDADO SE TIVER NODE.JS):
+   - No Windows: dê dois cliques em "iniciar-windows.bat".
+   - No Mac/Linux: execute "./iniciar-mac-linux.sh".
+   - Os dados serão gravados diretamente no arquivo "banco_de_dados.json"
+     dentro desta pasta, com backup automático em "banco_de_dados.backup.json".
+
+FUNCIONALIDADES INCLUÍDAS:
+- Alternância entre Tema Claro e Tema Escuro (salvo automaticamente)
+- Registro de Receitas e Despesas com Entrada (sinal) e Parcelamento:
+  * Dividir o valor total pelo número de parcelas
+  * Multiplicar o valor da parcela pelo número de meses
+- Multa, Juros, Acréscimo e Desconto (no lançamento e na baixa)
+- Dar Baixa Inteligente: normal, com ajustes ou pagamento parcial
+  (cria automaticamente o restante pendente) e pagamento por outra conta/cartão
+- Pontualidade automática (quantos dias antes/depois do vencimento pagou)
+- Gestão de Contas Bancárias, Carteiras e Cartões com Limites
+- Controle de Limites, Projeção Mensal (Cartões x Meses) e Resumo Anual
+- Faturas de Cartão por ciclo de fechamento/vencimento
+- Fluxo de Caixa com Saldo Acumulado
+- Relatórios & DRE Simplificado (pronto para impressão A4)
+- Exportação para Excel (CSV) e Backup/Restauração em JSON
+========================================================================

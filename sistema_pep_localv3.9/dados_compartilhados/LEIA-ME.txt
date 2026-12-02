@@ -1,0 +1,2 @@
+Esta pasta guarda o andamento de cada pessoa (pep_<nome>.json).
+Na tela Equipe do sistema, todos devem escolher ESTA pasta. Nao apague os arquivos pep_*.json.
