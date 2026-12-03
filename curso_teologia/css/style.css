@@ -1,0 +1,276 @@
+/* 
+ * Estilos personalizados do Sistema Teológico Acadêmico
+ * Variáveis CSS para tematização dinâmica e estilos precisos de impressão
+ */
+
+:root {
+  --primary-color: #1e3a8a; /* Azul Marinho Real */
+  --primary-hover: #1e40af;
+  --secondary-color: #b45309; /* Ouro Nobre / Âmbar */
+  --accent-gold: #d97706;
+  --bg-app: #f8fafc;
+  --card-bg: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+}
+
+/* Temas Visuais */
+[data-theme="navy-gold"] {
+  --primary-color: #1e3a8a;
+  --primary-hover: #1e40af;
+  --secondary-color: #b45309;
+  --accent-gold: #d97706;
+}
+
+[data-theme="wine-gold"] {
+  --primary-color: #831843; /* Vinho / Borgonha */
+  --primary-hover: #9d174d;
+  --secondary-color: #d97706;
+  --accent-gold: #f59e0b;
+}
+
+[data-theme="emerald-gold"] {
+  --primary-color: #064e3b; /* Verde Esmeralda Imperial */
+  --primary-hover: #047857;
+  --secondary-color: #b45309;
+  --accent-gold: #d97706;
+}
+
+[data-theme="onyx-gold"] {
+  --primary-color: #0f172a; /* Preto Ônix Elegante */
+  --primary-hover: #1e293b;
+  --secondary-color: #b45309;
+  --accent-gold: #d97706;
+}
+
+body {
+  font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Tipografias personalizadas */
+.font-cinzel { font-family: 'Cinzel', serif; }
+.font-playfair { font-family: 'Playfair Display', serif; }
+.font-cormorant { font-family: 'Cormorant Garamond', serif; }
+.font-greatvibes { font-family: 'Great Vibes', cursive; }
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Dimensões da Carteirinha CR-80 na Tela */
+.cr80-card {
+  width: 340px;
+  height: 215px;
+  box-sizing: border-box;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cr80-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25), 0 10px 10px -5px rgba(0, 0, 0, 0.1);
+}
+
+/* Área do Certificado na Tela com Escala Responsiva */
+.certificate-preview-container {
+  width: 100%;
+  max-width: 960px;
+  aspect-ratio: 1.414; /* Proporção A4 Paisagem (297 / 210) */
+  margin: 0 auto;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Animações e Transições */
+.fade-in {
+  animation: fadeIn 0.25s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Botões de chamada no diário de classe */
+.att-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  cursor: pointer;
+  user-select: none;
+}
+.att-btn.present {
+  background-color: #dcfce7;
+  color: #15803d;
+  border: 1px solid #86efac;
+}
+.att-btn.absent {
+  background-color: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fca5a5;
+}
+.att-btn.justified {
+  background-color: #fef3c7;
+  color: #b45309;
+  border: 1px solid #fde68a;
+}
+
+/* ==========================================
+   ESTILOS ESPECÍFICOS DE IMPRESSÃO (@media print)
+   ========================================== */
+@media print {
+  /* Oculta toda a aplicação normal durante a impressão */
+  #sidebar, header, main, #modal-student, #app-toast, .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  /* ------------------------------------------
+     1. MODO IMPRESSÃO DE CARTEIRINHA ESTUDANTIL
+     ------------------------------------------ */
+  @page card-page {
+    size: auto;
+    margin: 10mm;
+  }
+
+  body.printing-cards {
+    display: block !important;
+  }
+
+  body.printing-cards #print-card-host {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 100vh !important;
+    margin: 0 auto !important;
+    page: card-page;
+  }
+
+  body.printing-cards .student-card-wrapper {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 12mm !important;
+    justify-content: center !important;
+    align-items: center !important;
+    padding: 0 !important;
+  }
+
+  body.printing-cards .cr80-card {
+    width: 85.6mm !important;
+    height: 53.98mm !important;
+    page-break-inside: avoid !important;
+    box-shadow: none !important;
+    border: 1px solid #94a3b8 !important;
+    border-radius: 4mm !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* ------------------------------------------
+     2. MODO IMPRESSÃO DE CERTIFICADO (A4 PAISAGEM)
+     ------------------------------------------ */
+  @page certificate-page {
+    size: A4 landscape;
+    margin: 0;
+  }
+
+  body.printing-certificate {
+    width: 297mm !important;
+    height: 210mm !important;
+  }
+
+  body.printing-certificate #print-certificate-host {
+    display: block !important;
+    page: certificate-page;
+    width: 297mm !important;
+    height: 210mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body.printing-certificate .certificate-sheet-front,
+  body.printing-certificate .certificate-sheet-back {
+    width: 297mm !important;
+    height: 210mm !important;
+    box-sizing: border-box !important;
+    page-break-after: always !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* ------------------------------------------
+     3. MODO IMPRESSÃO DE HISTÓRICO / BOLETIM (A4 RETRATO)
+     ------------------------------------------ */
+  @page transcript-page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  body.printing-transcript #modal-transcript {
+    display: block !important;
+    position: static !important;
+    background: transparent !important;
+    padding: 0 !important;
+  }
+
+  body.printing-transcript #modal-transcript > div {
+    max-width: 100% !important;
+    max-height: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+  }
+
+  body.printing-transcript #modal-transcript .p-5.border-b {
+    display: none !important; /* Oculta a barra de título e botões do modal */
+  }
+
+  body.printing-transcript .transcript-print-area {
+    display: block !important;
+    page: transcript-page;
+    width: 100% !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+

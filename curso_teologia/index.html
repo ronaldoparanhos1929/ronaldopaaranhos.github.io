@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema Acadêmico - Curso Avançado de Teologia</title>
+  
+  <!-- Fontes do Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Montserrat', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+            cinzel: ['Cinzel', 'serif'],
+            cormorant: ['Cormorant Garamond', 'serif'],
+            greatvibes: ['Great Vibes', 'cursive']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Estilos Customizados e de Impressão -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-100 text-slate-800 flex h-screen overflow-hidden antialiased select-none" data-theme="navy-gold">
+
+  <!-- ====================================================
+       BARRA LATERAL / SIDEBAR DE NAVEGAÇÃO
+       ==================================================== -->
+  <aside id="sidebar" class="w-64 bg-slate-900 text-slate-200 flex flex-col justify-between flex-shrink-0 z-30 shadow-xl border-r border-slate-800">
+    <!-- Cabeçalho da Sidebar -->
+    <div>
+      <div class="p-5 border-b border-slate-800 flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 font-serif font-black text-xl shadow-inner">
+          ✝
+        </div>
+        <div>
+          <h1 class="font-serif font-black text-sm tracking-wider text-amber-400 leading-tight">TEOLOGIA</h1>
+          <p class="text-[10px] text-slate-400 uppercase tracking-widest font-semibold">Sistema Acadêmico</p>
+        </div>
+      </div>
+
+      <!-- Links do Menu -->
+      <nav class="p-3 space-y-1.5 mt-2">
+        <button data-nav-tab="dashboard" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition text-left">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          <span>Painel Geral</span>
+        </button>
+
+        <button data-nav-tab="students" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition text-left">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <span>Alunos & Matrículas</span>
+        </button>
+
+        <button data-nav-tab="grades" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition text-left">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+          <span>Diário de Presença & Notas</span>
+        </button>
+
+        <button data-nav-tab="curriculum" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition text-left">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          <span>Grade & Ementas</span>
+        </button>
+
+        <button data-nav-tab="cards" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition text-left">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2"/></svg>
+          <span>Carteirinhas com QR</span>
+        </button>
+
+        <button data-nav-tab="certificates" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition text-left">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>
+          <span>Certificados & Verso</span>
+        </button>
+
+        <button data-nav-tab="settings" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition text-left">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span>Configurações & Backup</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Rodapé da Sidebar -->
+    <div class="p-4 border-t border-slate-800 text-[11px] text-slate-400 space-y-1">
+      <div class="flex items-center justify-between">
+        <span class="text-emerald-400 font-semibold flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Sistema Local Ativo
+        </span>
+        <span class="font-mono text-slate-500">v1.0</span>
+      </div>
+      <p class="text-[10px] text-slate-500">Persistência segura em IndexedDB</p>
+    </div>
+  </aside>
+
+  <!-- ====================================================
+       CONTEÚDO PRINCIPAL (ÁREA DE TRABALHO)
+       ==================================================== -->
+  <main class="flex-1 flex flex-col overflow-y-auto bg-slate-50">
+    
+    <!-- Topo da Aplicação -->
+    <header class="h-16 bg-white border-b border-slate-200 px-8 flex items-center justify-between shadow-sm flex-shrink-0">
+      <div>
+        <h2 class="text-lg font-bold text-slate-800 font-serif">Curso Livre de Desenvolvimento Avançado em Teologia</h2>
+        <p class="text-xs text-slate-500">Dois Níveis: Expert e Master • 4 Módulos Rotativos • Ingresso no Módulo I e III</p>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button id="btn-new-student" class="flex items-center gap-2 px-4 py-2 bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold text-xs rounded-xl shadow-md transition transform active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+          <span>Matricular Novo Aluno</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- CONTAINER DAS ABAS -->
+    <div class="p-8 flex-1 overflow-y-auto">
+
+      <!-- ====================================================
+           ABA 1: DASHBOARD / PAINEL GERAL
+           ==================================================== -->
+      <section id="tab-dashboard" class="tab-content space-y-6">
+        <!-- Banner Informativo das Regras do Curso -->
+        <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white rounded-2xl p-6 shadow-xl border border-amber-500/30 flex flex-col md:flex-row justify-between items-center gap-6">
+          <div class="space-y-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-500 text-slate-950">Estrutura Acadêmica</span>
+              <span class="text-xs text-amber-300 font-medium">Ciclo Bienal de Formação</span>
+            </div>
+            <h3 class="text-xl font-bold font-serif text-white">Regras de Ingresso e Progressão</h3>
+            <p class="text-xs text-slate-300 max-w-2xl leading-relaxed">
+              O curso é estruturado em <strong>Nível Expert</strong> e <strong>Nível Master</strong>. O Expert deve ser cursado e integralmente aprovado antes do ingresso no Master. Graças aos <strong>módulos rotativos</strong>, novos alunos podem ingressar tanto no <strong>Módulo I</strong> quanto no <strong>Módulo III</strong> sem prejuízo pedagógico.
+            </p>
+          </div>
+          <div class="flex gap-3">
+            <button class="px-4 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs rounded-xl shadow-md transition" onclick="app.switchTab('grades')">
+              Fazer Chamada Hoje
+            </button>
+            <button class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs rounded-xl border border-slate-700 transition" onclick="app.switchTab('curriculum')">
+              Ver Grade Completa
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Cards de Métricas Principais -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+            <div>
+              <p class="text-xs font-semibold text-slate-500 uppercase">Total de Alunos</p>
+              <h3 id="dash-total-students" class="text-3xl font-black text-slate-800 font-mono mt-1">0</h3>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+            </div>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+            <div>
+              <p class="text-xs font-semibold text-slate-500 uppercase">Nível Expert</p>
+              <h3 id="dash-expert-students" class="text-3xl font-black text-blue-700 font-mono mt-1">0</h3>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center font-bold text-lg">
+              EXP
+            </div>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+            <div>
+              <p class="text-xs font-semibold text-slate-500 uppercase">Nível Master</p>
+              <h3 id="dash-master-students" class="text-3xl font-black text-amber-700 font-mono mt-1">0</h3>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center font-bold text-lg">
+              MST
+            </div>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+            <div>
+              <p class="text-xs font-semibold text-slate-500 uppercase">Aptos para o Master</p>
+              <h3 id="dash-eligible-master" class="text-3xl font-black text-emerald-600 font-mono mt-1">0</h3>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Seção Inferior: Últimos Alunos Cadastrados e Acesso Rápido -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-bold text-base text-slate-800 font-serif">Alunos Recentes</h3>
+              <button class="text-xs text-amber-600 hover:text-amber-700 font-bold" onclick="app.switchTab('students')">Ver todos →</button>
+            </div>
+            <div id="dash-recent-students" class="space-y-3">
+              <!-- Renderizado via JS -->
+            </div>
+          </div>
+
+          <!-- Card de Destaque / Atalhos -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+            <div>
+              <h3 class="font-bold text-base text-slate-800 font-serif mb-2">Ações Rápidas</h3>
+              <p class="text-xs text-slate-500 mb-4">Gerencie as principais atividades acadêmicas com um clique:</p>
+              <div class="space-y-2.5">
+                <button class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-amber-400 bg-slate-50 hover:bg-amber-50/50 transition flex items-center justify-between" onclick="app.openStudentModal()">
+                  <div class="flex items-center gap-3">
+                    <span class="text-amber-600 font-bold">+</span>
+                    <span class="text-xs font-semibold text-slate-800">Cadastrar Novo Aluno</span>
+                  </div>
+                  <span class="text-xs text-slate-400">→</span>
+                </button>
+                <button class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-amber-400 bg-slate-50 hover:bg-amber-50/50 transition flex items-center justify-between" onclick="app.switchTab('grades')">
+                  <div class="flex items-center gap-3">
+                    <span class="text-blue-600 font-bold">✎</span>
+                    <span class="text-xs font-semibold text-slate-800">Lançar Presenças e Notas</span>
+                  </div>
+                  <span class="text-xs text-slate-400">→</span>
+                </button>
+                <button class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-amber-400 bg-slate-50 hover:bg-amber-50/50 transition flex items-center justify-between" onclick="app.switchTab('cards')">
+                  <div class="flex items-center gap-3">
+                    <span class="text-indigo-600 font-bold">🪪</span>
+                    <span class="text-xs font-semibold text-slate-800">Gerar Carteirinha Estudantil</span>
+                  </div>
+                  <span class="text-xs text-slate-400">→</span>
+                </button>
+                <button class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-amber-400 bg-slate-50 hover:bg-amber-50/50 transition flex items-center justify-between" onclick="app.switchTab('certificates')">
+                  <div class="flex items-center gap-3">
+                    <span class="text-emerald-600 font-bold">📜</span>
+                    <span class="text-xs font-semibold text-slate-800">Emitir Certificado com Histórico</span>
+                  </div>
+                  <span class="text-xs text-slate-400">→</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-200 text-[11px] text-slate-500">
+              💡 <em>Dica: Todos os dados ficam salvos no seu computador. Lembre-se de exportar um backup periodicamente na aba de Configurações.</em>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================
+           ABA 2: ALUNOS & MATRÍCULAS
+           ==================================================== -->
+      <section id="tab-students" class="tab-content hidden space-y-6">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+          <!-- Filtros de Busca -->
+          <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="relative w-full sm:w-80">
+              <input type="text" id="search-students" placeholder="Buscar por nome, matrícula ou CPF..." class="w-full pl-9 pr-4 py-2 border border-slate-300 rounded-xl text-xs focus:outline-none focus:border-amber-500">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </div>
+
+            <div class="flex items-center gap-3 w-full sm:w-auto">
+              <select id="filter-student-level" class="px-3 py-2 border border-slate-300 rounded-xl text-xs bg-white text-slate-700 focus:outline-none focus:border-amber-500">
+                <option value="all">Todos os Níveis</option>
+                <option value="expert">Nível Expert</option>
+                <option value="master">Nível Master</option>
+              </select>
+
+              <button class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold text-xs rounded-xl shadow-sm transition" onclick="app.openStudentModal()">
+                + Cadastrar Aluno
+              </button>
+            </div>
+          </div>
+
+          <!-- Tabela de Alunos -->
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-900 text-white text-[11px] uppercase tracking-wider">
+                  <th class="py-3 px-4">Aluno</th>
+                  <th class="py-3 px-4">Matrícula</th>
+                  <th class="py-3 px-4">Nível</th>
+                  <th class="py-3 px-4">Módulo Atual</th>
+                  <th class="py-3 px-4">Status</th>
+                  <th class="py-3 px-4 w-44">Progresso Geral</th>
+                  <th class="py-3 px-4 text-right">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="students-table-body" class="divide-y divide-slate-200">
+                <!-- Renderizado via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================
+           ABA 3: DIÁRIO DE CLASSE (FREQUÊNCIA & NOTAS)
+           ==================================================== -->
+      <section id="tab-grades" class="tab-content hidden space-y-6">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
+          <!-- Filtros do Diário: Nível -> Módulo -> Disciplina -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">1. Selecione o Nível</label>
+              <select id="diary-level" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-semibold bg-white focus:outline-none focus:border-amber-500">
+                <option value="expert">NÍVEL EXPERT</option>
+                <option value="master">NÍVEL MASTER</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">2. Selecione o Módulo Rotativo</label>
+              <select id="diary-module" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-semibold bg-white focus:outline-none focus:border-amber-500">
+                <!-- Preenchido via JS -->
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">3. Selecione a Disciplina</label>
+              <select id="diary-subject" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-semibold bg-white focus:outline-none focus:border-amber-500">
+                <!-- Preenchido via JS -->
+              </select>
+            </div>
+          </div>
+
+          <!-- Cabeçalho Informativo da Matéria Selecionada -->
+          <div class="border-b border-slate-200 pb-3 flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+            <div>
+              <div class="flex items-center gap-3">
+                <h3 id="diary-subject-title" class="text-base font-bold text-slate-900 font-serif">Bibliologia</h3>
+                <span id="diary-lessons-count" class="px-2.5 py-0.5 rounded text-[11px] font-semibold bg-blue-100 text-blue-900 border border-blue-300">4 Aulas</span>
+              </div>
+              <p id="diary-subject-desc" class="text-xs text-slate-600 max-w-4xl mt-1 leading-relaxed"></p>
+            </div>
+
+            <!-- Botões de Ação do Diário -->
+            <div class="flex items-center gap-2 flex-shrink-0">
+              <button id="btn-mark-all-present" class="px-3 py-1.5 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg border border-slate-300 transition">
+                ✓ Todos Presentes
+              </button>
+              <button id="btn-save-diary" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-md transition flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                <span>Salvar Diário de Notas</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Legenda Rápida -->
+          <div class="flex items-center gap-4 text-xs text-slate-500">
+            <span class="font-bold text-slate-700">Legenda de Chamada:</span>
+            <span class="flex items-center gap-1"><span class="w-4 h-4 rounded bg-emerald-100 border border-emerald-300 text-emerald-800 font-bold text-[10px] flex items-center justify-center">P</span> Presente</span>
+            <span class="flex items-center gap-1"><span class="w-4 h-4 rounded bg-red-100 border border-red-300 text-red-800 font-bold text-[10px] flex items-center justify-center">F</span> Falta</span>
+            <span class="flex items-center gap-1"><span class="w-4 h-4 rounded bg-amber-100 border border-amber-300 text-amber-800 font-bold text-[10px] flex items-center justify-center">J</span> Justificada</span>
+            <span class="ml-4 font-bold text-slate-700">Exercícios:</span> <span>Nota de 0 a 10 referente às 5 questões da aula.</span>
+          </div>
+
+          <!-- Grade Matricial do Diário -->
+          <div class="overflow-x-auto rounded-xl border border-slate-300">
+            <table class="w-full text-left border-collapse">
+              <thead id="diary-table-head">
+                <!-- Montado dinamicamente via JS -->
+              </thead>
+              <tbody id="diary-table-body" class="divide-y divide-slate-200 text-xs">
+                <!-- Montado dinamicamente via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================
+           ABA 4: GRADE CURRICULAR & EMENTAS
+           ==================================================== -->
+      <section id="tab-curriculum" class="tab-content hidden space-y-6">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="border-b border-slate-200 pb-4 mb-6">
+            <h3 class="text-xl font-bold font-serif text-slate-900">Grade Curricular Oficial do Curso</h3>
+            <p class="text-xs text-slate-500 mt-1">Estrutura completa dos 4 módulos rotativos do Nível Expert e dos 4 módulos do Nível Master com suas ementas.</p>
+          </div>
+          <div id="curriculum-container">
+            <!-- Renderizado dinamicamente via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================
+           ABA 5: CARTEIRINHAS DE ESTUDANTE COM QR CODE
+           ==================================================== -->
+      <section id="tab-cards" class="tab-content hidden space-y-6">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-200 pb-4">
+            <div>
+              <h3 class="text-lg font-bold font-serif text-slate-900">Carteira de Identificação Estudantil</h3>
+              <p class="text-xs text-slate-500">Documento padrão de identificação (Frente e Verso com QR Code de autenticidade).</p>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <select id="select-card-student" class="px-3 py-2 border border-slate-300 rounded-xl text-xs font-semibold bg-white text-slate-800 focus:outline-none focus:border-amber-500">
+                <!-- Preenchido via JS -->
+              </select>
+
+              <button class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs rounded-xl shadow-md transition flex items-center gap-2" onclick="app.printStudentCard()">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                <span>Imprimir Carteirinha</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Área de Preview da Carteirinha -->
+          <div id="card-preview-area" class="flex justify-center p-6 bg-slate-100 rounded-2xl border border-slate-200 shadow-inner">
+            <!-- Renderizado via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================
+           ABA 6: CERTIFICADOS & HISTÓRICO NO VERSO
+           ==================================================== -->
+      <section id="tab-certificates" class="tab-content hidden space-y-6">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+          
+          <!-- Barra de Seleção e Alternador de Frente/Verso -->
+          <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 border-b border-slate-200 pb-4">
+            <div>
+              <div class="flex items-center gap-3">
+                <h3 class="text-lg font-bold font-serif text-slate-900">Emissão e Editor de Certificados</h3>
+                <div id="cert-student-status-badge"></div>
+              </div>
+              <p class="text-xs text-slate-500">Certificado oficial A4 Paisagem (Frente ornamental personalizável + Verso com Histórico Escolar das Matérias).</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <select id="select-cert-student" class="px-3 py-2 border border-slate-300 rounded-xl text-xs font-semibold bg-white text-slate-800 focus:outline-none focus:border-amber-500">
+                <!-- Preenchido via JS -->
+              </select>
+
+              <select id="select-cert-level" class="px-3 py-2 border border-slate-300 rounded-xl text-xs font-semibold bg-white text-slate-800 focus:outline-none focus:border-amber-500">
+                <option value="expert">Certificado Nível Expert</option>
+                <option value="master">Certificado Nível Master</option>
+              </select>
+
+              <!-- Alternador Frente e Verso -->
+              <div class="flex rounded-xl bg-slate-200 p-1 border border-slate-300">
+                <button id="btn-cert-view-front" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-amber-500 text-slate-900 shadow-sm">
+                  Frente (Certificado)
+                </button>
+                <button id="btn-cert-view-back" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-white text-slate-700 hover:text-slate-900">
+                  Verso (Histórico das Matérias)
+                </button>
+              </div>
+
+              <button class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-md transition flex items-center gap-2" onclick="app.printCertificate()">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                <span>Imprimir Certificado</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Painel de Controles do Editor (Posição da assinatura, fontes, upload de fundo) -->
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-4">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">Controles de Personalização da Frente do Certificado</h4>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs">
+              <!-- Upload de Imagem de Fundo -->
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Imagem de Fundo (Moldura/Timbrado)</label>
+                <div class="flex items-center gap-2">
+                  <input type="file" id="cert-bg-input" accept="image/*" class="text-[11px] file:mr-2 file:py-1 file:px-2 file:rounded-md file:border-0 file:text-[10px] file:bg-amber-500 file:text-slate-900 file:font-bold">
+                  <button id="btn-remove-cert-bg" title="Restaurar Moldura Clássica" class="p-1.5 text-slate-500 hover:text-red-600 bg-white border border-slate-300 rounded">
+                    ✕
+                  </button>
+                </div>
+              </div>
+
+              <!-- Slider Posição Vertical Assinatura -->
+              <div>
+                <div class="flex justify-between font-semibold text-slate-700 mb-1">
+                  <span>Posição Vertical da Assinatura (Y):</span>
+                  <span id="cert-sig-pos-y-val" class="font-mono text-amber-700">78%</span>
+                </div>
+                <input type="range" id="cert-sig-pos-y" min="50" max="95" value="78" class="w-full accent-amber-500">
+              </div>
+
+              <!-- Slider Espaçamento entre Assinaturas -->
+              <div>
+                <div class="flex justify-between font-semibold text-slate-700 mb-1">
+                  <span>Espaçamento Assinaturas:</span>
+                  <span id="cert-sig-spacing-val" class="font-mono text-amber-700">60px</span>
+                </div>
+                <input type="range" id="cert-sig-spacing" min="20" max="120" value="60" class="w-full accent-amber-500">
+              </div>
+
+              <!-- Seletor de Fontes -->
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Fonte do Título & Nome</label>
+                <div class="grid grid-cols-2 gap-2">
+                  <select id="cert-font-title" class="w-full p-1.5 border border-slate-300 rounded text-xs bg-white">
+                    <option value="Cinzel">Cinzel (Solene)</option>
+                    <option value="Playfair Display">Playfair</option>
+                    <option value="Cormorant Garamond">Cormorant</option>
+                  </select>
+                  <select id="cert-font-student" class="w-full p-1.5 border border-slate-300 rounded text-xs bg-white">
+                    <option value="Playfair Display">Playfair</option>
+                    <option value="Cinzel">Cinzel</option>
+                    <option value="Great Vibes">Great Vibes (Cursiva)</option>
+                    <option value="Montserrat">Montserrat</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Checkbox dos Signatários -->
+            <div class="flex items-center gap-6 pt-2 border-t border-slate-200 text-xs">
+              <span class="font-bold text-slate-700">Assinaturas Ativas:</span>
+              <label class="flex items-center gap-1.5 cursor-pointer">
+                <input type="checkbox" id="cert-chk-showDirector" checked class="accent-amber-500">
+                <span>Diretor Geral</span>
+              </label>
+              <label class="flex items-center gap-1.5 cursor-pointer">
+                <input type="checkbox" id="cert-chk-showCoordinator" checked class="accent-amber-500">
+                <span>Coordenador Pedagógico</span>
+              </label>
+              <label class="flex items-center gap-1.5 cursor-pointer">
+                <input type="checkbox" id="cert-chk-showPastor" checked class="accent-amber-500">
+                <span>Pastor Presidente</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Preview da Folha A4 Paisagem do Certificado -->
+          <div class="bg-slate-200 p-6 rounded-2xl flex justify-center items-center overflow-x-auto shadow-inner">
+            <div id="certificate-preview-box" class="certificate-preview-container bg-white">
+              <!-- Renderizado via JS -->
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ====================================================
+           ABA 7: CONFIGURAÇÕES, TEMAS & BACKUP
+           ==================================================== -->
+      <section id="tab-settings" class="tab-content hidden space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+          <!-- Configurações da Instituição -->
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+            <h3 class="font-bold text-base font-serif text-slate-900 border-b border-slate-200 pb-2">Identidade da Instituição</h3>
+            
+            <div class="space-y-3 text-xs">
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Nome da Instituição / Seminário</label>
+                <input type="text" id="cfg-inst-name" class="w-full p-2 border border-slate-300 rounded-lg">
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Subtítulo / Descrição do Curso</label>
+                <input type="text" id="cfg-inst-subtitle" class="w-full p-2 border border-slate-300 rounded-lg">
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block font-semibold text-slate-700 mb-1">Nome do Diretor</label>
+                  <input type="text" id="cfg-director-name" class="w-full p-2 border border-slate-300 rounded-lg">
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-700 mb-1">Cargo do Diretor</label>
+                  <input type="text" id="cfg-director-role" class="w-full p-2 border border-slate-300 rounded-lg">
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block font-semibold text-slate-700 mb-1">Nome do Coordenador</label>
+                  <input type="text" id="cfg-coord-name" class="w-full p-2 border border-slate-300 rounded-lg">
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-700 mb-1">Cargo do Coordenador</label>
+                  <input type="text" id="cfg-coord-role" class="w-full p-2 border border-slate-300 rounded-lg">
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block font-semibold text-slate-700 mb-1">Nome do Pastor Presidente</label>
+                  <input type="text" id="cfg-pastor-name" class="w-full p-2 border border-slate-300 rounded-lg">
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-700 mb-1">Cargo</label>
+                  <input type="text" id="cfg-pastor-role" class="w-full p-2 border border-slate-300 rounded-lg">
+                </div>
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Cidade / Estado (para Certificados)</label>
+                <input type="text" id="cfg-city" class="w-full p-2 border border-slate-300 rounded-lg">
+              </div>
+            </div>
+          </div>
+
+          <!-- Configurações Acadêmicas e Tema Visual -->
+          <div class="space-y-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+              <h3 class="font-bold text-base font-serif text-slate-900 border-b border-slate-200 pb-2">Tema Visual do Sistema</h3>
+              <div class="text-xs space-y-3">
+                <div>
+                  <label class="block font-semibold text-slate-700 mb-1">Paleta de Cores</label>
+                  <select id="cfg-theme" class="w-full p-2 border border-slate-300 rounded-lg bg-white">
+                    <option value="navy-gold">Azul Marinho Real & Ouro Nobre</option>
+                    <option value="wine-gold">Vinho Borgonha & Ouro Antigo</option>
+                    <option value="emerald-gold">Verde Esmeralda Imperial & Ouro</option>
+                    <option value="onyx-gold">Preto Ônix Minimalista & Ouro</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+              <h3 class="font-bold text-base font-serif text-slate-900 border-b border-slate-200 pb-2">Regras Acadêmicas de Aprovação</h3>
+              <div class="grid grid-cols-2 gap-3 text-xs">
+                <div>
+                  <label class="block font-semibold text-slate-700 mb-1">Média Mínima para Aprovação</label>
+                  <input type="number" id="cfg-min-grade" step="0.5" min="0" max="10" class="w-full p-2 border border-slate-300 rounded-lg">
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-700 mb-1">% Mínimo de Presença</label>
+                  <input type="number" id="cfg-min-attendance" min="0" max="100" class="w-full p-2 border border-slate-300 rounded-lg">
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-700 mb-1">Peso Exercícios (%)</label>
+                  <input type="number" id="cfg-weight-ex" min="0" max="100" class="w-full p-2 border border-slate-300 rounded-lg">
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-700 mb-1">Peso Prova Final (%)</label>
+                  <input type="number" id="cfg-weight-exam" min="0" max="100" class="w-full p-2 border border-slate-300 rounded-lg">
+                </div>
+              </div>
+
+              <button class="w-full py-2 bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold text-xs rounded-xl shadow transition" onclick="app.saveSettings()">
+                Salvar Configurações
+              </button>
+            </div>
+
+            <!-- Backup & Restauração -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+              <h3 class="font-bold text-base font-serif text-slate-900 border-b border-slate-200 pb-2">Backup & Segurança Local</h3>
+              <p class="text-xs text-slate-500">Exporte todos os dados, notas, fotos e configurações em um único arquivo JSON para guardar no seu computador ou pen drive.</p>
+              
+              <div class="flex items-center gap-3 pt-2">
+                <button id="btn-export-backup" class="flex-1 py-2 bg-blue-900 hover:bg-blue-800 text-white font-bold text-xs rounded-xl shadow transition">
+                  Exportar Backup Completo
+                </button>
+
+                <label class="flex-1 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs rounded-xl border border-slate-300 text-center cursor-pointer transition">
+                  <span>Importar Backup</span>
+                  <input type="file" id="input-import-backup" accept=".json" class="hidden">
+                </label>
+              </div>
+
+              <div class="pt-2 text-right">
+                <button id="btn-reset-demo" class="text-[11px] text-slate-400 hover:text-amber-600 underline">
+                  Recarregar Alunos de Demonstração
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ====================================================
+       MODAL DE CADASTRO / EDIÇÃO DE ALUNO
+       ==================================================== -->
+  <div id="modal-student" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <div class="p-6 border-b border-slate-200 flex justify-between items-center bg-slate-50 rounded-t-3xl">
+        <h3 id="modal-student-title" class="font-bold text-lg font-serif text-slate-800">Cadastrar Novo Aluno</h3>
+        <button onclick="app.closeStudentModal()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">✕</button>
+      </div>
+
+      <form id="form-student" class="p-6 space-y-4">
+        <input type="hidden" id="student-id">
+        <input type="hidden" id="student-photo-base64">
+
+        <!-- Foto do Aluno -->
+        <div class="flex items-center gap-5 p-4 bg-slate-50 rounded-2xl border border-slate-200">
+          <div class="w-20 h-24 rounded-xl border-2 border-dashed border-slate-300 bg-white flex items-center justify-center overflow-hidden flex-shrink-0 relative shadow-sm">
+            <img id="student-photo-preview" src="" class="w-full h-full object-cover hidden" alt="Foto">
+            <span id="student-photo-placeholder" class="text-xs text-slate-400 text-center px-1">Sem Foto</span>
+          </div>
+
+          <div class="space-y-2">
+            <label class="block text-xs font-bold text-slate-700">Foto do Aluno (3x4 ou Retrato)</label>
+            <div class="flex items-center gap-2">
+              <input type="file" id="student-photo-input" accept="image/*" class="text-xs file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:bg-amber-500 file:text-slate-900 file:font-bold cursor-pointer">
+              <button type="button" id="btn-remove-photo" class="text-xs text-red-600 hover:underline">Remover</button>
+            </div>
+            <p class="text-[10px] text-slate-500">A foto aparecerá na carteirinha e na ficha do aluno.</p>
+          </div>
+        </div>
+
+        <!-- Alerta de Regra Expert -> Master -->
+        <div id="student-warning-master" class="hidden"></div>
+
+        <!-- Dados Pessoais -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+          <div class="sm:col-span-2">
+            <label class="block font-semibold text-slate-700 mb-1">Nome Completo *</label>
+            <input type="text" id="student-name" required placeholder="Ex: João da Silva Santos" class="w-full p-2.5 border border-slate-300 rounded-xl focus:outline-none focus:border-amber-500">
+          </div>
+
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Nº de Matrícula *</label>
+            <div class="flex gap-2">
+              <input type="text" id="student-enrollment" required class="w-full p-2.5 border border-slate-300 rounded-xl font-mono focus:outline-none focus:border-amber-500">
+              <button type="button" id="btn-generate-enrollment" title="Gerar Matrícula Automática" class="px-3 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded-xl text-xs font-bold">
+                Gerar
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">CPF</label>
+            <input type="text" id="student-cpf" placeholder="000.000.000-00" class="w-full p-2.5 border border-slate-300 rounded-xl focus:outline-none focus:border-amber-500">
+          </div>
+
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">RG</label>
+            <input type="text" id="student-rg" placeholder="00.000.000-0" class="w-full p-2.5 border border-slate-300 rounded-xl focus:outline-none focus:border-amber-500">
+          </div>
+
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Data de Nascimento</label>
+            <input type="date" id="student-birthdate" class="w-full p-2.5 border border-slate-300 rounded-xl focus:outline-none focus:border-amber-500">
+          </div>
+
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Telefone / WhatsApp</label>
+            <input type="text" id="student-phone" placeholder="(11) 90000-0000" class="w-full p-2.5 border border-slate-300 rounded-xl focus:outline-none focus:border-amber-500">
+          </div>
+
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">E-mail</label>
+            <input type="email" id="student-email" placeholder="aluno@email.com" class="w-full p-2.5 border border-slate-300 rounded-xl focus:outline-none focus:border-amber-500">
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block font-semibold text-slate-700 mb-1">Endereço Residencial</label>
+            <input type="text" id="student-address" placeholder="Rua, Número, Bairro, Cidade - UF" class="w-full p-2.5 border border-slate-300 rounded-xl focus:outline-none focus:border-amber-500">
+          </div>
+        </div>
+
+        <!-- Dados Acadêmicos -->
+        <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Nível de Ingresso *</label>
+            <select id="student-level" class="w-full p-2 border border-slate-300 rounded-lg bg-white font-semibold">
+              <option value="expert">NÍVEL EXPERT</option>
+              <option value="master">NÍVEL MASTER</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Módulo de Entrada *</label>
+            <select id="student-entry-module" class="w-full p-2 border border-slate-300 rounded-lg bg-white font-semibold">
+              <option value="modulo1">Módulo I (Entrada Permitida)</option>
+              <option value="modulo3">Módulo III (Entrada Permitida)</option>
+              <option value="modulo2">Módulo II (Excepcional)</option>
+              <option value="modulo4">Módulo IV (Excepcional)</option>
+            </select>
+            <span class="text-[9px] text-emerald-700">Módulos rotativos oficiais: I ou III.</span>
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Módulo Atual *</label>
+            <select id="student-current-module" class="w-full p-2 border border-slate-300 rounded-lg bg-white font-semibold">
+              <option value="modulo1">Módulo I</option>
+              <option value="modulo2">Módulo II</option>
+              <option value="modulo3">Módulo III</option>
+              <option value="modulo4">Módulo IV</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Botões do Modal -->
+        <div class="pt-4 border-t border-slate-200 flex justify-end gap-3">
+          <button type="button" onclick="app.closeStudentModal()" class="px-5 py-2.5 border border-slate-300 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-50">
+            Cancelar
+          </button>
+          <button type="submit" class="px-6 py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold text-xs rounded-xl shadow-md transition">
+            Salvar Aluno
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ====================================================
+       MODAL DE HISTÓRICO ESCOLAR / BOLETIM INDIVIDUAL
+       ==================================================== -->
+  <div id="modal-transcript" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200 flex flex-col">
+      <div class="p-5 border-b border-slate-200 flex justify-between items-center bg-slate-50 rounded-t-3xl">
+        <h3 class="font-bold text-base font-serif text-slate-800">Boletim Escolar & Histórico do Aluno</h3>
+        <div class="flex items-center gap-3">
+          <button onclick="app.printTranscript()" class="px-3 py-1.5 bg-blue-900 hover:bg-blue-800 text-white font-bold text-xs rounded-lg shadow flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+            <span>Imprimir Histórico</span>
+          </button>
+          <button onclick="app.closeTranscriptModal()" class="text-slate-400 hover:text-slate-600 p-1">✕</button>
+        </div>
+      </div>
+
+      <div id="transcript-content" class="transcript-print-area flex-1 overflow-y-auto">
+        <!-- Renderizado dinamicamente via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================
+       ÁREAS EXCLUSIVAS DE IMPRESSÃO (@media print)
+       ==================================================== -->
+  <div id="print-card-host" class="hidden"></div>
+  <div id="print-certificate-host" class="certificate-print-area hidden"></div>
+
+
+  <!-- ====================================================
+       TOAST DE NOTIFICAÇÃO DO SISTEMA
+       ==================================================== -->
+  <div id="app-toast" class="fixed bottom-5 right-5 z-50 hidden flex items-center gap-3 px-5 py-3 rounded-xl shadow-2xl text-white text-sm font-medium transition-all duration-300">
+    <span id="toast-message">Operação realizada com sucesso!</span>
+  </div>
+
+  <!-- SCRIPTS DA APLICAÇÃO -->
+  <script src="js/curriculum.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/card-generator.js"></script>
+  <script src="js/certificate-editor.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
