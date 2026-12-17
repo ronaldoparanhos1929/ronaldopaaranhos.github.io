@@ -70,5 +70,45 @@ window.portfolioProjects = [
     image: "img/GestaodePEPbk.png",
     link: "sistema_pep_localv3.10combkup/index.html",
     technologies: ["Aplicação web", "Finanças"]
+  },
+  {
+    title: "Meu Guardador",
+    category: "Aplicações",
+    description: "Sistema de gestão de estudo.",
+    image: "img/MeuGuardador.png",
+    link: "meu_guardador_de_estudos/index.html",
+    technologies: ["Aplicação web", "Estudo"]
+  },
+  {
+    title: "Nihongo",
+    category: "Aplicações",
+    description: "Sistema de estudo do JAPONÊS.",
+    image: "img/Nihongo.png",
+    link: "nihongo_study/index.html",
+    technologies: ["Aplicação web", "Estudo"]
+  },
+  {
+    title: "Biblioteca Bíblicar",
+    category: "Aplicações",
+    description: "Sistema de gestão de estudo Biblioteca Bíblica.",
+    image: "img/BibliotecaBiblica.png",
+    link: "biblioteca_biblica/index.html",
+    technologies: ["Aplicação web", "Estudo"]
+  },
+  {
+    title: "VBA Studio",
+    category: "Aplicações",
+    description: "Sistema de VBA Studio.",
+    image: "img/VBAStudio.png",
+    link: "vba-tools-suite/index.html",
+    technologies: ["Aplicação web", "Estudo"]
+  },
+  {
+    title: "Linha do tempo viva: da Bíblia à história",
+    category: "Aplicações",
+    description: "Linha do tempo viva: da Bíblia à história.",
+    image: "img/linhadotempo.png",
+    link: "biblioteca_biblica/linha-do-tempo-viva.html",
+    technologies: ["Aplicação web", "Estudo"]
   }
 ];
