@@ -1,0 +1,15 @@
+BIBLIOTECA BÍBLICA — ESTUDOS DE HEBRAICO, GREGO E TEOLOGIA
+
+COMO ABRIR
+1. Extraia a pasta biblioteca_biblica do arquivo ZIP.
+2. Abra index.html no Chrome ou Edge.
+3. Seus registros ficam salvos no armazenamento local desse navegador e dispositivo.
+
+AMPLIAÇÃO DOS IDIOMAS ORIGINAIS
+Na seção Palavras bíblicas, use o controle “Tamanho das letras originais” para ampliar hebraico, aramaico e grego. O tamanho escolhido fica salvo no navegador. A ampliação também se adapta a telas menores.
+
+BACKUP
+Use “Exportar backup” para baixar seus registros em JSON. Para recuperar, use “Restaurar backup”. Faça backups periódicos.
+
+OBSERVAÇÕES
+O sistema é um caderno pessoal de estudos. Confira definições, morfologia e interpretações em léxicos, gramáticas e comentários acadêmicos. Os exemplos iniciais são ilustrativos.

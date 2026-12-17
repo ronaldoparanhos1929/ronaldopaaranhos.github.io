@@ -1,0 +1,34 @@
+MEU GUARDADOR DE ESTUDOS
+========================
+
+COMO ABRIR
+1. Extraia o ZIP para uma pasta do seu computador.
+2. Abra o arquivo index.html com Chrome ou Edge.
+3. Comece em "Nova anotação".
+
+RECURSOS
+- Categorias para Git/GitHub, Python, JavaScript, HTML/CSS, SQL, Power BI,
+  Excel, automação, sistemas e estudos gerais.
+- Anotações com título, resumo, explicação, código/comandos, etiquetas,
+  favoritos e imagens.
+- Busca, filtros por tipo e ordenação.
+- Salvamento automático no armazenamento local do navegador (IndexedDB).
+- Backup completo em JSON, incluindo imagens anexadas.
+- Restauração de backup com mesclagem: novas anotações são adicionadas e
+  anotações existentes são atualizadas quando a cópia importada é mais recente.
+
+IMPORTANTE SOBRE SEUS DADOS
+Os estudos ficam salvos neste navegador e neste perfil do computador.
+Não é um serviço em nuvem e não sincroniza automaticamente entre dispositivos.
+Faça backup regularmente pelo botão "Fazer backup" e guarde o JSON em outro
+local (pendrive, HD externo ou nuvem). Para migrar, abra o app no outro
+computador e use "Restaurar backup".
+
+DICA
+Não apague os dados do navegador antes de exportar um backup.
+O arquivo JSON contém suas anotações e imagens; mantenha-o privado se tiver
+informações pessoais ou dados de trabalho.
+
+O app funciona sem servidor e sem instalação. A fonte visual do Google Fonts
+pode depender de conexão com a internet; sem internet, usa fontes locais
+alternativas.

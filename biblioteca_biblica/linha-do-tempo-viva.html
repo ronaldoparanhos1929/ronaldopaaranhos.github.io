@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Linha do tempo viva: da Bíblia à história</title>
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light dark;
+  --bg:#F6F3EE; --surface:#FFFFFF; --ink:#221D1B; --muted:#675E5A; --line:#DDD5CC; --hi:#EFE9E1;
+  --bib:#8A2D2D; --ori:#A66B00; --gre:#2B4BA0; --igr:#7B3F95; --bra:#2F7A47; --mun:#4F6670; --rel:#B0306F;
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#171312; --surface:#211C1B; --ink:#F0E9E4; --muted:#B2A69F; --line:#392F2C; --hi:#2C2523;
+    --bib:#E8847C; --ori:#DDAA45; --gre:#8FA8F0; --igr:#C99BE0; --bra:#7FCB93; --mun:#8FB3C1; --rel:#E88FBE;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#171312; --surface:#211C1B; --ink:#F0E9E4; --muted:#B2A69F; --line:#392F2C; --hi:#2C2523;
+  --bib:#E8847C; --ori:#DDAA45; --gre:#8FA8F0; --igr:#C99BE0; --bra:#7FCB93; --mun:#8FB3C1; --rel:#E88FBE;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gre);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:26px 16px 70px}
+h1{font-family:var(--serif);font-size:clamp(1.7rem,4.6vw,2.5rem);line-height:1.15;margin:0 0 8px;letter-spacing:-.01em}
+.sub{margin:0;color:var(--muted);max-width:68ch}
+
+/* barra de ferramentas */
+.tools{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:12px 0 10px;margin-top:14px;border-bottom:1px solid var(--line)}
+.trow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.trow+.trow{margin-top:8px}
+.search{flex:1 1 220px;min-width:160px;border:1.5px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 11px}
+.btn{border:1.5px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 12px;cursor:pointer;font-size:.92rem}
+.btn:hover:not(:disabled){background:var(--hi)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.btn.primary:hover{background:var(--ink);opacity:.9}
+.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 11px;cursor:pointer;font-size:.88rem;display:inline-flex;align-items:center;gap:7px}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--c);display:inline-block}
+.chip[aria-pressed="true"]{border-color:var(--c);background:var(--hi);font-weight:600}
+.chip[aria-pressed="false"]{opacity:.65}
+.chip.fixed{cursor:default;border-color:var(--c);font-weight:600}
+.chip .x{margin-left:2px;border:0;background:none;cursor:pointer;color:var(--muted);padding:0 2px;font-size:1rem;line-height:1}
+.status{color:var(--muted);font-size:.85rem;margin-left:auto}
+.count{color:var(--muted);font-size:.88rem;margin:10px 0 0}
+
+/* linha do tempo */
+.era{margin:42px 0 12px}
+.era h2{font-family:var(--serif);font-size:1.5rem;margin:0;line-height:1.2}
+.era p{margin:3px 0 0;color:var(--muted);font-size:.93rem}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 34px;margin:0 0 4px}
+.bcol{position:relative;padding:8px 0}
+.bcol::after{content:'';position:absolute;right:-19px;top:0;bottom:-4px;width:4px;background:var(--bib);border-radius:2px}
+.bcol.empty::after{background:var(--line)}
+.bcol .dot{position:absolute;right:-26px;top:24px;width:18px;height:18px;border-radius:50%;background:var(--bib);border:4px solid var(--bg);z-index:1}
+.pcol{padding:8px 0 8px 0;display:flex;flex-direction:column;gap:10px;position:relative}
+.card{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:8px;padding:11px 13px;transition:opacity .15s}
+.card.main{border-left-width:8px;padding:13px 15px}
+.card.dim{opacity:.28}
+.card.flash{animation:flash 1.6s ease-out}
+@keyframes flash{0%,35%{box-shadow:0 0 0 4px var(--c)}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){.card.flash{animation:none;outline:3px solid var(--c)}}
+.when{font-family:var(--serif);font-weight:700;font-size:1.02rem;line-height:1.25}
+.card h3{margin:2px 0 4px;font-size:1.04rem;line-height:1.3}
+.card.main h3{font-size:1.15rem;font-family:var(--serif)}
+.card p{margin:0;font-size:.93rem;max-width:64ch}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;align-items:center}
+.pill{font-size:.76rem;border:1px solid var(--line);border-radius:4px;padding:1px 7px;color:var(--muted);display:inline-flex;gap:5px;align-items:center}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--c);display:inline-block}
+.pill.dt0{border-style:dashed}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.lk{border:1px solid var(--line);background:var(--hi);border-radius:999px;padding:2px 10px;font-size:.8rem;cursor:pointer;text-align:left}
+.lk:hover{border-color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.act{border:0;background:none;color:var(--muted);cursor:pointer;font-size:.8rem;padding:2px 6px;border-radius:4px;text-decoration:underline;text-underline-offset:2px}
+.act:hover{color:var(--ink);background:var(--hi)}
+.lead{color:var(--muted);font-size:.85rem;padding:2px 2px 0}
+@media (max-width:760px){
+  .row{grid-template-columns:minmax(0,1fr);gap:0}
+  .bcol{padding-bottom:0;padding-left:22px}
+  .bcol::after{right:auto;left:0;top:0;bottom:0}
+  .bcol .dot{right:auto;left:-7px;top:22px}
+  .pcol{margin-left:22px;padding-left:16px;border-left:3px dashed var(--line);margin-bottom:12px}
+  .pcol:empty{display:none}
+}
+
+/* formulário */
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:0;width:min(580px,94vw);max-height:92vh}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+#frm,#frmL{padding:18px 20px;display:flex;flex-direction:column;gap:12px;overflow:auto;max-height:90vh}
+#frm h2,#frmL h2{margin:0;font-family:var(--serif);font-size:1.3rem}
+#frm label,#frmL label{display:flex;flex-direction:column;gap:3px;font-size:.88rem;color:var(--muted)}
+#frm input,#frm select,#frm textarea,#frmL input,#frmL select,#frmL textarea{border:1.5px solid var(--line);background:var(--bg);border-radius:6px;padding:7px 9px;color:var(--ink);font-size:.95rem}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+fieldset{border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;margin:0}
+legend{font-size:.88rem;color:var(--muted);padding:0 4px}
+.lkl{max-height:170px;overflow:auto;margin-top:6px;display:flex;flex-direction:column;gap:2px}
+.lkl label{flex-direction:row;align-items:flex-start;gap:8px;color:var(--ink);font-size:.86rem;padding:3px 2px}
+.lkl label[hidden]{display:none}
+.lkl input{margin-top:4px}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw button{width:30px;height:30px;border-radius:50%;border:3px solid transparent;cursor:pointer;background:var(--c)}
+.sw button[aria-checked="true"]{border-color:var(--ink)}
+.btns{display:flex;gap:8px;justify-content:flex-end}
+.err{color:#B3261E;font-size:.88rem;min-height:1.2em}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .err{color:#FF9A91}}
+
+.ph{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ph button{border:1px solid var(--line);background:var(--hi);border-radius:6px;padding:0;cursor:zoom-in;overflow:hidden;width:92px;height:70px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.72rem}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph.one button{width:min(100%,260px);height:auto;max-height:200px}
+.ph.one img{height:auto;max-height:200px;object-fit:contain}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.th{position:relative;width:84px;height:66px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--hi)}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th button{position:absolute;top:2px;right:2px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;cursor:pointer;line-height:1;font-size:1rem}
+.hintp{font-size:.8rem;color:var(--muted);margin:6px 0 0}
+#lb{width:min(920px,96vw);padding:12px}
+#lb img{display:block;max-width:100%;max-height:78vh;margin:0 auto;border-radius:6px}
+#lb p{margin:8px 0;text-align:center;font-size:.9rem;color:var(--muted)}
+.notes{margin-top:46px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+.notes h2{font-size:1rem;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0 0 14px;padding-left:18px}
+.notes li{margin:3px 0}
+
+[hidden]{display:none!important}
+.tabs{display:flex;gap:6px;margin-top:16px;flex-wrap:wrap}
+.tab{border:1.5px solid var(--line);background:var(--surface);border-radius:8px 8px 0 0;padding:8px 14px;cursor:pointer;font-size:.95rem}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--surface);padding:7px 12px;cursor:pointer;font-size:.9rem}
+.seg button+button{border-left:1.5px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);font-weight:600}
+.lbl{color:var(--muted);font-size:.88rem}
+.hint{color:var(--muted);font-size:.85rem;margin:14px 0 4px}
+/* modo lista */
+.lst{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.lst .era{margin:30px 0 4px}
+/* modo linha horizontal */
+.hscroll{overflow-x:auto;margin:0 -16px;padding:0 16px 16px}
+.hgrid{display:grid;grid-auto-flow:column;grid-auto-columns:min(300px,84vw);grid-template-rows:auto 28px auto;width:max-content}
+.htop{align-self:end;padding:8px 8px 6px;min-width:0}
+.htop.hera{padding:8px 16px 6px 8px}
+.hera h2{font-family:var(--serif);font-size:1.25rem;margin:0;line-height:1.2}
+.hera p{margin:3px 0 0;color:var(--muted);font-size:.88rem}
+.hmid{position:relative}
+.hmid::before{content:'';position:absolute;left:0;right:0;top:12px;height:4px;background:var(--bib)}
+.hmid.empty::before{background:var(--line)}
+.hdot{position:absolute;left:14px;top:5px;width:18px;height:18px;border-radius:50%;background:var(--bib);border:4px solid var(--bg);z-index:1}
+.hbot{padding:6px 8px 8px;display:flex;flex-direction:column;gap:10px;min-width:0}
+/* linhagem */
+.lin-h{font-family:var(--serif);font-size:1.5rem;margin:26px 0 6px}
+.lbox{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin-top:12px}
+.linner{position:relative}
+.lr{display:flex;align-items:center;background:var(--surface)}
+.lr.alt{background:var(--hi)}
+.ln{position:sticky;left:0;z-index:3;flex:0 0 150px;width:150px;background:inherit;padding:4px 8px;font-size:.84rem;line-height:1.2;border-right:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;align-self:stretch;display:flex;align-items:center}
+.lt{position:relative;flex:0 0 auto;height:30px;background-repeat:repeat-x}
+.lh .lt{height:66px}
+.lh2 .lt{height:38px}
+.tk{position:absolute;top:0;bottom:0;border-left:1px solid var(--line);font-size:.72rem;color:var(--muted);padding-left:3px;white-space:nowrap;line-height:1.25;padding-top:2px}
+.lbar{position:absolute;top:5px;height:20px;border:0;border-radius:4px;background:var(--bib);color:var(--bg);font-size:.72rem;padding:0 5px;cursor:pointer;overflow:hidden;white-space:nowrap;text-align:left;min-width:5px;line-height:20px}
+.lbar.pt{background:var(--ori);border-radius:50%;width:12px;min-width:12px;padding:0;top:9px;height:12px}
+.lev{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed var(--ori);z-index:2;pointer-events:none}
+.lel{position:absolute;border:0;background:var(--ori);color:var(--bg);font-size:.74rem;padding:1px 6px;border-radius:3px;white-space:nowrap;cursor:pointer;z-index:2}
+.linlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;margin-top:16px}
+.linlist details{margin-top:6px;font-size:.86rem;color:var(--muted)}
+.linlist summary{cursor:pointer}
+.small{font-size:.85rem;color:var(--muted)}
+.numin{width:130px;border:1.5px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 9px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Linha do tempo viva: da Bíblia à história</h1>
+<p class="sub">A Bíblia é a linha principal (à esquerda, ou em cima na linha horizontal). Ao lado de cada passagem aparecem os acontecimentos históricos da mesma época. Você pode ligar eventos, abrir ramificações novas e escrever o que quiser: tudo fica salvo.</p>
+
+<div class="tabs" role="tablist" aria-label="Escolha a linha do tempo">
+  <button class="tab" role="tab" id="tabTl" type="button" aria-selected="true">Linha do tempo viva</button>
+  <button class="tab" role="tab" id="tabLin" type="button" aria-selected="false">Linhagem: Adão a Jesus</button>
+</div>
+
+<div class="tools">
+  <div class="trow" id="rowSearch">
+    <input class="search" id="q" type="search" placeholder="Buscar (ex.: Ciro, dilúvio, Lutero)" aria-label="Buscar nos acontecimentos">
+    <button class="btn primary" id="bAdd" type="button">+ Novo acontecimento</button>
+  </div>
+  <div class="trow" id="chips" role="group" aria-label="Faixas visíveis"></div>
+  <div class="trow" id="rowView">
+    <span class="lbl">Ver como:</span>
+    <div class="seg" id="seg" role="group" aria-label="Forma de ver a linha do tempo">
+      <button type="button" data-m="col" aria-pressed="true">Duas colunas</button>
+      <button type="button" data-m="h" aria-pressed="false">Linha horizontal</button>
+      <button type="button" data-m="list" aria-pressed="false">Lista</button>
+    </div>
+  </div>
+  <div class="trow">
+    <button class="btn" id="bExp" type="button" title="Baixa um arquivo com tudo o que você criou ou mudou, fotos incluídas">Exportar (backup)</button>
+    <button class="btn" id="bImp" type="button" title="Restaura um arquivo de backup feito com Exportar">Importar (restaurar)</button>
+    <button class="btn" id="bRes" type="button">Restaurar ocultos</button>
+    <input id="fileIn" type="file" accept=".json,application/json" hidden>
+    <span class="status" id="status" role="status" aria-live="polite"></span>
+  </div>
+</div>
+<p class="count" id="count" aria-live="polite"></p>
+
+<div id="tl"></div>
+
+<section id="vLin" hidden aria-label="Linhagem de Adão a Jesus">
+  <h2 class="lin-h">Linhagem: de Adão a Jesus</h2>
+  <p class="sub">Registre o ano em que cada pessoa nasceu e o ano em que morreu, como está escrito na Bíblia, e marque acontecimentos como o Dilúvio. Cada pessoa vira uma barra: o tamanho da barra é o tempo que viveu, e você vê quem viveu ao mesmo tempo. Os anos são contados desde Adão (Adão = ano 0).</p>
+  <div class="trow" style="margin-top:12px">
+    <button class="btn primary" id="lAddP" type="button">+ Pessoa</button>
+    <button class="btn primary" id="lAddE" type="button">+ Acontecimento (ex.: Dilúvio)</button>
+    <button class="btn" id="lGn" type="button" title="Adiciona Adão até José com os números de Gênesis 5 e 11">Preencher com Gênesis 5 e 11</button>
+    <button class="btn" id="lClr" type="button">Limpar tudo</button>
+  </div>
+  <div class="trow">
+    <span class="lbl">Zoom:</span>
+    <div class="seg"><button type="button" id="zOut" aria-label="Diminuir o zoom">−</button><button type="button" id="zIn" aria-label="Aumentar o zoom">+</button></div>
+    <label class="small">Adão = ano <input class="numin" id="linBase" type="number" step="1" inputmode="numeric" placeholder="ex.: 4004"> a.C. (opcional: mostra o ano a.C. ao lado)</label>
+  </div>
+  <div id="linChart"></div>
+  <div class="linlist" id="linList"></div>
+</section>
+
+<aside class="notes">
+  <h2>Como usar</h2>
+  <ul>
+    <li><b>Ramificar</b> em qualquer cartão abre um novo acontecimento já ligado a ele. Ao salvar, ele entra na época certa pelo ano que você informar.</li>
+    <li>Os botões <b>↔</b> levam ao acontecimento ligado. A ligação vale nos dois sentidos.</li>
+    <li>Em <b>+ Novo acontecimento</b> você pode criar uma faixa nova (por exemplo, "Minha família" ou "Igreja ortodoxa") escolhendo nome e cor.</li>
+    <li><b>Ver como:</b> a mesma linha do tempo pode ser vista em <b>duas colunas</b> (Bíblia à esquerda e a história ao lado), em <b>linha horizontal</b> (você desliza para os lados, com a Bíblia em cima da linha e a história embaixo) ou em <b>lista</b> (tudo em uma coluna só, por ordem de data). A escolha fica guardada neste aparelho.</li>
+    <li><b>Linhagem: Adão a Jesus</b> é uma segunda linha do tempo, só de pessoas: você coloca o ano em que nasceu e o ano em que morreu, e acontecimentos como o Dilúvio. O botão "Preencher com Gênesis 5 e 11" faz as contas com as idades do texto, e você pode mudar tudo. Do Êxodo a Jesus o texto não dá uma sequência única de idades, então essa parte fica para você preencher com a contagem que usa. Ela entra no backup junto com o resto.</li>
+    <li><b>Fotos:</b> em Editar ou Ramificar há o campo "Fotos". Toque na miniatura para ampliar. As fotos são reduzidas (cerca de 1000 pixels) para caber.</li>
+    <li><b>Backup:</b> <b>Exportar</b> baixa um arquivo com tudo o que você mudou ou criou, fotos incluídas. <b>Importar</b> restaura esse arquivo e substitui o que está na tela. Faça um backup de vez em quando e guarde o arquivo fora do navegador.</li>
+  </ul>
+  <h2>Sobre as datas e as relações</h2>
+  <ul>
+    <li>Os relatos de Gênesis 1–11 (Adão a Babel) não têm datação histórica confirmada. As tradições calculam datas diferentes (por exemplo, 4004 a.C. em Ussher e 3761 a.C. no calendário judaico), e a maioria dos historiadores não data esses relatos. Por isso aparecem em uma seção própria.</li>
+    <li>Patriarcas, Êxodo e conquista de Canaã têm datas estimadas e discutidas. A partir do século VIII a.C. há fontes externas (assírias, babilônicas, persas) que confirmam vários eventos, e isso está marcado em cada cartão.</li>
+    <li>Cada acontecimento histórico aparece ao lado do evento bíblico que o precede no tempo. Estar na mesma época não prova ligação entre eles. Quando há ligação sugerida (botão ↔), ela pode ser uma comparação feita por estudiosos, e não uma relação aceita por todos.</li>
+    <li>Na faixa <b>Novas igrejas e religiões</b>, as datas de fundação variam entre as fontes (por exemplo, a Universal é de 9 de julho de 1977 para a maioria, mas há quem cite 1º de novembro). O espiritismo está ali por pedido, mas não é igreja evangélica nem protestante. Quando uma data é pouco segura, o cartão avisa.</li>
+    <li>Depois do Novo Testamento, a linha principal passa a contar a história da própria Bíblia: lista dos livros, manuscritos, traduções e impressão.</li>
+    <li>Conteúdo feito com conhecimento geral de História e de estudos bíblicos, sem consulta a fontes agora. Confirme em obras acadêmicas antes de citar.</li>
+  </ul>
+</aside>
+</div>
+
+<dialog id="lb" aria-label="Foto ampliada"><img id="lbImg" alt=""><p id="lbCap"></p><div class="btns"><button class="btn" type="button" id="lbClose">Fechar</button></div></dialog>
+
+<dialog id="dlgL" aria-labelledby="dlgLT">
+  <form id="frmL" novalidate>
+    <h2 id="dlgLT">Pessoa</h2>
+    <label>Tipo<select id="lK"><option value="p">Pessoa (nasceu e morreu)</option><option value="e">Acontecimento (um ano só, ex.: Dilúvio)</option></select></label>
+    <label>Nome<input id="lName" maxlength="60" placeholder="ex.: Matusalém"></label>
+    <div class="r2" id="lPer">
+      <label>Ano do nascimento<input id="lB" type="number" step="1" inputmode="numeric"></label>
+      <label>Ano da morte<input id="lD" type="number" step="1" inputmode="numeric"></label>
+    </div>
+    <div id="lEv" hidden><label>Ano do acontecimento<input id="lY" type="number" step="1" inputmode="numeric"></label></div>
+    <label>Referência bíblica (opcional)<input id="lRef" maxlength="60" placeholder="ex.: Gn 5:21-24"></label>
+    <label>Observação (opcional)<textarea id="lNote" rows="3" maxlength="600"></textarea></label>
+    <p class="hintp">Os anos são contados desde Adão (Adão = ano 0). Use a mesma contagem em tudo. Você pode deixar os anos em branco e preencher depois.</p>
+    <div class="err" id="lErr" role="alert"></div>
+    <div class="btns">
+      <button class="btn" type="button" id="lCancel">Cancelar</button>
+      <button class="btn primary" type="submit">Salvar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg" aria-labelledby="dlgT">
+  <form id="frm" novalidate>
+    <h2 id="dlgT">Novo acontecimento</h2>
+    <label>Faixa<select id="fLane"></select></label>
+    <div id="newLane" hidden>
+      <label>Nome da nova ramificação<input id="fLaneName" maxlength="40" placeholder="ex.: Igreja ortodoxa"></label>
+      <div class="sw" id="fSw" role="radiogroup" aria-label="Cor da faixa"></div>
+    </div>
+    <div class="r2">
+      <label>Ano<input id="fYear" type="number" min="1" step="1" inputmode="numeric"></label>
+      <label>Era<select id="fEra"><option value="bc">a.C.</option><option value="dc">d.C.</option></select></label>
+    </div>
+    <label>Rótulo da data (opcional)<input id="fLabel" maxlength="60" placeholder="ex.: c. 1200–1150 a.C."></label>
+    <label>Título<input id="fTitle" maxlength="120" required></label>
+    <label>Descrição<textarea id="fText" rows="4" maxlength="1500"></textarea></label>
+    <label>Referência bíblica (opcional)<input id="fRef" maxlength="60" placeholder="ex.: Gn 12–25"></label>
+    <label>Datação<select id="fDt">
+      <option value="2">Bem documentada (há fontes externas)</option>
+      <option value="1" selected>Estimada ou debatida</option>
+      <option value="0">Sem data histórica</option>
+    </select></label>
+    <fieldset>
+      <legend>Fotos</legend>
+      <input id="fPhoto" type="file" accept="image/*" multiple aria-label="Adicionar fotos">
+      <div class="thumbs" id="fThumbs"></div>
+      <p class="hintp" id="fPhotoHint">Até 4 fotos por acontecimento. Elas são reduzidas automaticamente.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Ligar a outros acontecimentos</legend>
+      <input id="fFilter" type="search" placeholder="Filtrar a lista" aria-label="Filtrar a lista de acontecimentos" style="width:100%">
+      <div class="lkl" id="fLinks"></div>
+    </fieldset>
+    <div class="err" id="fErr" role="alert"></div>
+    <div class="btns">
+      <button class="btn" type="button" id="fCancel">Cancelar</button>
+      <button class="btn primary" type="submit">Salvar</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- dados de base ---------- */
+var LANES0 = [
+  {id:'bib',name:'Bíblia (linha principal)',cv:'--bib'},
+  {id:'ori',name:'Oriente Próximo',cv:'--ori'},
+  {id:'gre',name:'Grécia e Roma',cv:'--gre'},
+  {id:'igr',name:'Igreja cristã',cv:'--igr'},
+  {id:'bra',name:'Brasil',cv:'--bra'},
+  {id:'rel',name:'Novas igrejas e religiões',cv:'--rel'},
+  {id:'mun',name:'Outros mundos',cv:'--mun'}
+];
+var PALETTE = ['#C2410C','#0E7490','#6D28D9','#B91C1C','#15803D','#A16207','#BE185D','#334155'];
+var ERAS = [
+  {max:-2300,t:'Origens',s:'Gênesis 1–11: relatos de origem sem datação histórica, com paralelos na Mesopotâmia'},
+  {max:-1030,t:'Patriarcas, Êxodo e Juízes',s:'c. 2000–1050 a.C.: datas estimadas e debatidas'},
+  {max:-585,t:'Monarquia unida e dividida',s:'c. 1030–586 a.C.: de Saul à queda de Jerusalém; a partir do séc. VIII a.C. há fontes externas'},
+  {max:-6,t:'Exílio, volta e tempo entre os Testamentos',s:'586 a.C. até pouco antes de Jesus'},
+  {max:101,t:'Jesus e a Igreja primitiva',s:'c. 6 a.C. – ano 100: o Novo Testamento'},
+  {max:1440,t:'A formação da lista dos livros e os manuscritos',s:'Séc. II–XV: a Bíblia é reunida, copiada e traduzida'},
+  {max:99999,t:'Imprensa, Reforma e Bíblia moderna',s:'1455 até hoje'}
+];
+
+function S(id,lane,key,label,dt,title,text,ref,links){return {id:id,lane:lane,key:key,label:label,dt:dt,title:title,text:text,ref:ref||'',links:links||[],seed:true};}
+var SEED = [
+/* ===== BÍBLIA ===== */
+S('b01','bib',-5000,'Origens · sem data histórica',0,'Criação, Adão e Eva','Deus cria o mundo e o primeiro casal, e acontece a Queda. É uma narrativa de origem, sem data confirmada por fontes históricas. A tradição de Ussher (1650) chegou a 4004 a.C.; o calendário judaico conta a partir de 3761 a.C.; a maioria dos estudiosos não data esse relato.','Gn 1–3'),
+S('b02','bib',-4990,'Origens · sem data histórica',0,'Caim e Abel e as primeiras gerações','O primeiro assassinato, a linhagem de Caim e a de Sete. As genealogias de Gênesis 5 e 11 ligam Adão a Noé e a Abraão.','Gn 4–5'),
+S('b03','bib',-4980,'Origens · sem data histórica',0,'Noé e o Dilúvio','Deus envia um dilúvio, e Noé sobrevive na arca com a família e os animais. Há relatos mesopotâmicos de dilúvio, e os estudiosos discutem a relação entre eles e Gênesis.','Gn 6–9',['o07']),
+S('b04','bib',-4970,'Origens · sem data histórica',0,'Torre de Babel','A humanidade tenta construir uma torre até o céu, e as línguas se confundem. O relato lembra os zigurates das cidades mesopotâmicas e o nome de Babilônia.','Gn 11',['o01','o05']),
+S('b05','bib',-1900,'c. 2000–1800 a.C.',1,'Abraão: o chamado','Deus chama Abraão, de Ur, para uma terra que lhe mostraria, com a promessa de uma grande descendência. É ponto de partida de judeus, cristãos e muçulmanos. Não há fontes externas sobre Abraão; a época é uma estimativa tradicional.','Gn 12–25',['o05']),
+S('b06','bib',-1750,'c. 1800–1700 a.C.',1,'Isaque e Jacó (Israel)','Jacó recebe o nome Israel, e seus doze filhos dão origem às doze tribos.','Gn 25–36'),
+S('b07','bib',-1650,'c. 1700–1600 a.C.',1,'José no Egito','Vendido pelos irmãos, José sobe na corte egípcia e leva a família para o Egito. Alguns ligam a história ao período em que povos semitas (hicsos) dominaram o delta do Nilo, mas isso é hipótese.','Gn 37–50',['o08']),
+S('b08','bib',-1500,'c. 1500–1300 a.C.',1,'Escravidão e chamado de Moisés','Os hebreus são oprimidos no Egito. Moisés é salvo das águas, foge para Midiã e recebe o chamado diante da sarça ardente.','Êx 1–4'),
+S('b09','bib',-1446,'c. 1446 ou c. 1260 a.C. (debatido)',1,'O Êxodo','A saída do Egito, as pragas e a travessia do mar. A data alta (c. 1446) se apoia em 1 Reis 6,1; a data baixa (c. 1260) liga o relato ao reinado de Ramsés II. Não há registro egípcio direto do Êxodo.','Êx 5–15',['o09','o10']),
+S('b10','bib',-1445,'c. 1446 ou c. 1260 a.C.',1,'Sinai: Aliança e Dez Mandamentos','No monte Sinai, Israel recebe a Lei e a Aliança e constrói o Tabernáculo. Estudiosos comparam a estrutura da Aliança com tratados do Oriente Próximo e a Lei com códigos como o de Hamurabi.','Êx 19–40',['o06','o09']),
+S('b11','bib',-1440,'c. 1446–1406 a.C.',1,'Quarenta anos no deserto','Anos de peregrinação, de rebeliões e a morte de Moisés diante da terra prometida.','Nm; Dt'),
+S('b12','bib',-1406,'c. 1406 ou c. 1220 a.C.',1,'Josué e a entrada em Canaã','Israel atravessa o Jordão e se estabelece em Canaã. A arqueologia discute se foi conquista, infiltração gradual ou surgimento de Israel dentro da própria região.','Js',['o11']),
+S('b13','bib',-1200,'c. 1200–1050 a.C.',1,'Período dos Juízes','Líderes como Débora, Gideão e Sansão em um tempo de ciclos de infidelidade e libertação, sem rei. Os filisteus, que chegam no fim da Idade do Bronze, são a grande ameaça.','Jz; Rt',['o11','o12']),
+S('b14','bib',-1050,'c. 1050 a.C.',1,'Samuel e o pedido de um rei','Último dos juízes, Samuel unge Saul, o primeiro rei de Israel.','1 Sm 1–10'),
+S('b15','bib',-1030,'c. 1030–1010 a.C.',1,'Saul, primeiro rei','Reina sobre as tribos em luta com os filisteus e morre em Gilboa.','1 Sm 9–31'),
+S('b16','bib',-1000,'c. 1010–970 a.C.',1,'Davi e Jerusalém','Davi vence Golias, torna-se rei, conquista Jerusalém e a faz capital. A expressão "Casa de Davi" aparece na inscrição de Tel Dan, de cerca de 840 a.C., a única referência externa antiga.','1–2 Sm; Sl',['o13']),
+S('b17','bib',-960,'c. 970–931 a.C.',1,'Salomão e o Primeiro Templo','Salomão constrói o Templo em Jerusalém e é lembrado pela sabedoria. Não se achou prova arqueológica direta do Templo, que ficaria no atual Monte do Templo.','1 Rs 1–11'),
+S('b18','bib',-931,'c. 931 a.C.',1,'Reino dividido','Depois de Salomão, o reino se divide: Israel, ao norte, com capital em Samaria, e Judá, ao sul, com Jerusalém.','1 Rs 12'),
+S('b19','bib',-860,'c. 870–800 a.C.',1,'Elias e Eliseu','Profetas que enfrentam o rei Acabe, Jezabel e o culto a Baal. Acabe é citado nos registros assírios da batalha de Qarqar (853 a.C.).','1 Rs 17 – 2 Rs 13',['o14']),
+S('b20','bib',-760,'c. 760–700 a.C.',1,'Amós, Oseias, Isaías e Miqueias','Profetas que cobram justiça social e fidelidade a Deus e anunciam julgamento diante da ameaça assíria.','Am; Os; Is; Mq',['o16']),
+S('b21','bib',-722,'722 a.C.',2,'Queda de Samaria e fim do Reino do Norte','A Assíria conquista Samaria, e parte da população é deportada. A queda é confirmada por fontes assírias.','2 Rs 17',['o17']),
+S('b22','bib',-701,'701 a.C.',2,'Senaqueribe cerca Jerusalém','O exército assírio cerca Jerusalém no reinado de Ezequias, e a cidade não cai. O episódio aparece na Bíblia e nos anais de Senaqueribe, com versões diferentes.','2 Rs 18–19; Is 36–37',['o18']),
+S('b23','bib',-627,'c. 627–580 a.C.',1,'Jeremias','O profeta que anuncia a ruína de Jerusalém diante da ascensão da Babilônia e promete uma "nova aliança".','Jr',['o20','o21']),
+S('b24','bib',-622,'622 a.C.',1,'Reforma de Josias','Achado do "Livro da Lei" no Templo e reforma religiosa que centraliza o culto em Jerusalém. Muitos estudiosos ligam o episódio à formação do Deuteronômio.','2 Rs 22–23'),
+S('b25','bib',-586,'586 a.C.',2,'Queda de Jerusalém e destruição do Templo','Nabucodonosor II destrói Jerusalém e o Templo. A primeira deportação (597 a.C.) consta da Crônica Babilônica; a destruição, datada de 587 ou 586, é aceita pelos historiadores.','2 Rs 25; Lm',['o22']),
+S('b26','bib',-580,'586–539 a.C.',2,'Exílio na Babilônia','Os deportados vivem na Babilônia. Ezequiel e, segundo a tradição, Daniel falam a esse povo. Tábuas de ração babilônicas citam o rei Joaquim de Judá. Muitos estudiosos veem aqui o período em que a Torá toma forma final.','Ez; Dn; Sl 137',['o24','m02']),
+S('b27','bib',-538,'538 a.C.',2,'Édito de Ciro e volta a Jerusalém','Ciro, da Pérsia, conquista a Babilônia (539) e permite que os judeus voltem. O Cilindro de Ciro mostra a mesma política com outros povos deportados, embora não cite Israel.','Esd 1; Is 44–45',['o25']),
+S('b28','bib',-516,'c. 516 a.C.',1,'Segundo Templo','O Templo é reconstruído e dedicado com o incentivo dos profetas Ageu e Zacarias, ainda sob domínio persa.','Esd 3–6; Ag; Zc',['o26']),
+S('b29','bib',-475,'c. 480–470 a.C.',1,'Ester','História de uma rainha judia na corte persa do rei Assuero, geralmente identificado com Xerxes I. Os estudiosos discutem o caráter histórico do livro.','Et',['g05']),
+S('b30','bib',-458,'c. 458–430 a.C.',1,'Esdras e Neemias','Esdras ensina a Lei e Neemias reconstrói as muralhas. É o período de reorganização da comunidade judaica.','Esd 7–10; Ne',['g06']),
+S('b31','bib',-400,'c. 450–400 a.C.',1,'Malaquias, último livro profético','Fim dos livros proféticos do Antigo Testamento hebraico, seguido de um período sem novos profetas na tradição judaica.','Ml'),
+S('b32','bib',-250,'séc. III–II a.C.',1,'Septuaginta: a Bíblia em grego','Em Alexandria, judeus de língua grega traduzem as Escrituras hebraicas. Será a Bíblia de grande parte dos primeiros cristãos.','',['g08','o29']),
+S('b33','bib',-167,'167–164 a.C.',2,'Revolta dos Macabeus','Antíoco IV profana o Templo; os Macabeus vencem e o consagram de novo em 164 a.C., origem da Hanucá. Muitos estudiosos leem o livro de Daniel nesse contexto.','1–2 Mc; Dn',['g08','o29']),
+S('b34','bib',-63,'63 a.C.',2,'Pompeu toma Jerusalém','Roma passa a dominar a Judeia.','',['g11']),
+S('b35','bib',-37,'37–4 a.C.',2,'Herodes, o Grande','Rei da Judeia sob Roma. Reconstrói o Templo (a partir de c. 20 a.C.) e aparece nos Evangelhos no relato do nascimento de Jesus.','Mt 2',['g12']),
+S('b36','bib',-5,'c. 6–4 a.C.',1,'Nascimento de Jesus','Em Belém. O ano é aproximado: Herodes morreu em 4 a.C., e o calendário atual foi calculado depois, com erro. Lucas cita um censo de Quirino, de data discutida.','Mt 1–2; Lc 1–2',['g14','g12']),
+S('b37','bib',28,'c. 27–30',1,'Batismo e ministério de Jesus','Lucas situa o início da pregação de João Batista no 15º ano de Tibério (c. 28–29).','Mc 1; Lc 3',['g15']),
+S('b38','bib',30,'c. 30–33',2,'Crucificação e ressurreição','Jesus é crucificado sob Pôncio Pilatos. Os historiadores aceitam que ele existiu e foi crucificado sob Pilatos, com apoio de Tácito e Josefo. A ressurreição é afirmação de fé.','Mt 26–28; Jo 18–21',['g16']),
+S('b39','bib',33,'c. 30–33',1,'Pentecostes e a Igreja em Jerusalém','Os seguidores recebem o Espírito e começam a pregar.','At 1–2'),
+S('b40','bib',35,'c. 34–36',1,'Conversão de Paulo','Perseguidor, Paulo passa a anunciar Jesus aos não judeus.','At 9; Gl 1'),
+S('b41','bib',49,'c. 49',1,'Concílio de Jerusalém','Decide que os não judeus não precisam ser circuncidados para entrar na comunidade.','At 15; Gl 2'),
+S('b42','bib',52,'c. 46–62',2,'Viagens de Paulo e suas cartas','Paulo funda comunidades e escreve cartas, os textos cristãos mais antigos (1 Tessalonicenses, c. 50). A passagem por Corinto coincide com o governo de Gálio (51–52), data confirmada por uma inscrição, que ajuda a ancorar a cronologia de Paulo.','At 13–28; Rm; 1 Co; Gl',['g17','g18']),
+S('b43','bib',68,'c. 65–70',1,'Evangelho de Marcos','Considerado por muitos o primeiro Evangelho escrito. Pela hipótese mais aceita, Mateus e Lucas o usaram como fonte.','Mc',['g20','g21']),
+S('b44','bib',85,'c. 80–90',1,'Mateus e Lucas–Atos','Os Evangelhos de Mateus e de Lucas e o livro dos Atos são redigidos.','Mt; Lc; At'),
+S('b45','bib',95,'c. 90–100',1,'João e Apocalipse','O Evangelho de João, as cartas joaninas e o Apocalipse, escrito, segundo a tradição, em Patmos no tempo de Domiciano.','Jo; 1–3 Jo; Ap',['g24']),
+S('b46','bib',180,'c. 170–200',1,'Primeiras listas do Novo Testamento','O Cânon de Muratori (data discutida) é uma lista antiga de livros aceitos. Já circulam coleções das cartas de Paulo e dos quatro Evangelhos. Marcião (c. 144) tinha montado uma lista própria, o que estimulou a discussão.',''),
+S('b47','bib',240,'c. 230–245',1,'Orígenes e a Héxapla','Orígenes compara o texto hebraico e várias versões gregas do Antigo Testamento em colunas, um marco da crítica textual.',''),
+S('b48','bib',350,'séc. IV (c. 330–360)',1,'Códices Vaticano e Sinaítico','Os manuscritos bíblicos gregos completos mais antigos que chegaram até nós, copiados depois que o cristianismo ficou legal.','',['c02']),
+S('b49','bib',367,'367',2,'Carta pascal de Atanásio','Primeiro texto conhecido a listar exatamente os 27 livros do Novo Testamento atual.',''),
+S('b50','bib',390,'382–405',2,'Vulgata de Jerônimo','Jerônimo traduz a Bíblia para o latim, a pedido do papa Dâmaso. Será a Bíblia usada pela Igreja do Ocidente por mais de mil anos.','',['c04']),
+S('b51','bib',397,'393 e 397',2,'Concílios de Hipona e Cartago','Confirmam a lista dos livros do Novo Testamento. Ao contrário do que se costuma dizer, o Concílio de Niceia (325) não definiu a lista da Bíblia.','',['c03']),
+S('b52','bib',930,'c. 930',1,'Códice de Aleppo e texto massorético','Os massoretas fixam o texto e as vogais do Antigo Testamento hebraico. O Códice de Aleppo é o manuscrito massorético mais importante.',''),
+S('b53','bib',1382,'c. 1382',1,'Bíblia de Wycliffe em inglês','Primeira tradução da Bíblia inteira para o inglês, feita a partir da Vulgata. Foi proibida pelas autoridades da Igreja.','',['c06']),
+S('b54','bib',1455,'c. 1455',2,'Bíblia de Gutenberg','A Bíblia (Vulgata) é o primeiro grande livro impresso na Europa com tipos móveis. Livros mais baratos vão ajudar a espalhar a leitura da Bíblia.',''),
+S('b55','bib',1516,'1516',2,'Novo Testamento grego de Erasmo','Primeira edição impressa do texto grego do Novo Testamento, usada em novas traduções, inclusive a de Lutero.',''),
+S('b56','bib',1522,'1522 e 1534',2,'Lutero traduz a Bíblia para o alemão','Novo Testamento em 1522 e Bíblia completa em 1534. A Bíblia na língua do povo vira bandeira da Reforma.','',['c07']),
+S('b57','bib',1546,'1546',2,'Trento fixa a lista católica','O Concílio de Trento declara a lista católica de livros, com os deuterocanônicos no Antigo Testamento (Tobias, Judite, Sabedoria, Eclesiástico, Baruque, 1–2 Macabeus). Os protestantes ficaram com a lista hebraica.','',['c09']),
+S('b58','bib',1611,'1560 e 1611',2,'Bíblias de Genebra e King James','A Bíblia de Genebra (1560) é a dos puritanos; a King James (1611) é a tradução inglesa de maior influência até hoje.',''),
+S('b59','bib',1681,'1681 e 1753',2,'Primeira Bíblia em português','João Ferreira de Almeida, protestante, publica o Novo Testamento em 1681; a Bíblia completa sai em 1753. A versão católica é a de Antônio Pereira de Figueiredo (1778–1790). Ambas aparecem no PDF da disciplina de religiões no Brasil.','',['br11']),
+S('b60','bib',1804,'1804 e 1816',2,'Sociedades bíblicas','Surgem a Sociedade Bíblica Britânica e Estrangeira (1804) e a Americana (1816), para distribuir Bíblias a baixo preço. Seus vendedores (colportores) chegam ao Brasil no século XIX.','',['br07','br11']),
+S('b61','bib',1878,'1878',1,'Crítica histórica da Bíblia','No século XIX, estudiosos passam a analisar a Bíblia como texto histórico: autoria, fontes e datas. A hipótese documentária de Wellhausen (1878) é a mais famosa e continua debatida.','',['m14']),
+S('b62','bib',1947,'1947–1956',2,'Manuscritos do Mar Morto','Achados em Qumran. Incluem cópias de livros do Antigo Testamento cerca de mil anos mais antigas que as conhecidas até então, e mostram que o texto foi bem preservado, com variantes.','',['o32','o35']),
+S('b63','bib',1965,'1965',2,'Dei Verbum (Vaticano II)','O documento do Concílio Vaticano II incentiva os católicos a ler a Bíblia e a estudá-la. Hoje há traduções e edições ecumênicas.','',['c11']),
+S('b67','bib',1909,'1909',2,'Bíblia de Scofield','Bíblia com notas explicativas, publicada nos Estados Unidos, que populariza entre muitos evangélicos uma leitura profética do texto (o dispensacionalismo).',''),
+S('b65','bib',1844,'1844–1862',2,'Tischendorf e o Códice Sinaítico','O estudioso alemão Constantin von Tischendorf encontra, no mosteiro de Santa Catarina (Sinai), folhas do manuscrito bíblico grego mais antigo e completo do Novo Testamento (1844 e 1859). A edição sai em 1862.','',['n04']),
+S('b66','bib',1952,'1952',2,'Revised Standard Version','Tradução inglesa que incorpora os manuscritos novos, entre eles os do Mar Morto. Abre uma onda de revisões e traduções modernas da Bíblia.',''),
+S('b64','bib',2025,'Hoje',1,'A Bíblia em milhares de línguas','Segundo as sociedades bíblicas, a Bíblia completa existe em mais de 700 línguas, e uma parte dela em mais de 3 mil. Os números mudam a cada ano.',''),
+
+/* ===== ORIENTE PRÓXIMO ===== */
+S('o01','ori',-3500,'c. 3500–3000 a.C.',2,'Primeiras cidades sumérias e escrita cuneiforme','Uruk e outras cidades surgem na Mesopotâmia, e a escrita nasce para registrar produtos e contas. A região é o cenário de boa parte de Gênesis 1–11.','',['b04']),
+S('o02','ori',-3100,'c. 3100 a.C.',2,'Unificação do Egito','O Alto e o Baixo Egito se unem, pela tradição sob Narmer ou Menés.',''),
+S('o03','ori',-2600,'c. 2600 a.C.',2,'Grande Pirâmide de Gizé','Construída para o faraó Quéops, é o monumento mais famoso do Egito antigo.',''),
+S('o04','ori',-2334,'c. 2334 a.C.',1,'Sargão de Acádia','Funda um dos primeiros impérios do mundo na Mesopotâmia.',''),
+S('o05','ori',-2100,'c. 2100 a.C.',2,'Ur e os zigurates','Ur é centro de um Estado forte e do culto ao deus-lua Nanna em um grande zigurate. Gênesis 11 diz que Abraão saiu de Ur.','',['b04','b05']),
+S('o06','ori',-1792,'c. 1792–1750 a.C.',2,'Hamurabi e seu Código','O rei da Babilônia reúne leis numa estela. Há semelhanças e diferenças com a Lei de Moisés, e estudiosos as comparam.','',['b10']),
+S('o07','ori',-1750,'c. 1800–1700 a.C.',2,'Atrahasis e Gilgamesh: dilúvio na Mesopotâmia','Poemas mesopotâmicos contam um grande dilúvio, um barco e um sobrevivente. As cópias mais antigas são de cerca de 1700 a.C. Estudiosos comparam esses textos com Gênesis 6–9.','',['b03']),
+S('o08','ori',-1650,'c. 1650–1550 a.C.',1,'Hicsos no delta do Nilo','Povos de origem semita governam parte do Egito. Alguns pesquisadores ligam o período à chegada de José e dos hebreus.','',['b07']),
+S('o09','ori',-1350,'c. 1350 a.C.',2,'Akhenaton e o culto a Aton','O faraó impõe o culto ao disco solar. Alguns veem relação com o monoteísmo bíblico; a maioria vê pouca ligação direta.','',['b09','b10']),
+S('o10','ori',-1274,'c. 1274 a.C.',2,'Batalha de Cades e Ramsés II','Egito e hititas disputam a Síria. Ramsés II (1279–1213) é o faraó mais citado para o Êxodo pela data baixa.','',['b09']),
+S('o11','ori',-1207,'c. 1207 a.C.',2,'Estela de Merneptá','Traz a mais antiga menção a "Israel" fora da Bíblia, entre povos de Canaã.','',['b12','b13']),
+S('o12','ori',-1177,'c. 1200–1150 a.C.',2,'Colapso da Idade do Bronze e Povos do Mar','Muitos reinos caem, e os filisteus se instalam na costa de Canaã.','',['b13']),
+S('o13','ori',-840,'c. 840 a.C.',2,'Estelas de Tel Dan e de Mesa','A de Tel Dan fala da "Casa de Davi". A de Mesa, rei de Moabe, cita Israel e o nome divino YHWH.','',['b16']),
+S('o14','ori',-853,'853 a.C.',2,'Batalha de Qarqar','Salmaneser III, da Assíria, luta contra uma coalizão que incluía Acabe, de Israel, segundo registros assírios.','',['b19']),
+S('o16','ori',-745,'745–727 a.C.',2,'Tiglate-Pileser III reergue a Assíria','Faz da Assíria uma potência e ataca os reinos de Israel e de Judá.','',['b20']),
+S('o17','ori',-722,'722 a.C.',2,'Anais de Sargão II','O rei assírio registra a conquista de Samaria e a deportação de milhares de pessoas.','',['b21']),
+S('o18','ori',-701,'701 a.C.',2,'Anais de Senaqueribe (Prisma de Taylor)','O rei assírio diz ter prendido Ezequias em Jerusalém e conta suas conquistas em Judá.','',['b22']),
+S('o20','ori',-612,'612 a.C.',2,'Queda de Nínive','Babilônios e medos destroem a capital assíria.','',['b23']),
+S('o21','ori',-605,'605 a.C.',2,'Batalha de Carquemis','Nabucodonosor II vence o Egito e a Babilônia domina o Oriente Próximo.','',['b23']),
+S('o22','ori',-597,'597 a.C.',2,'Crônica Babilônica: Jerusalém tomada','A crônica registra a captura da cidade e a troca do rei de Judá.','',['b25']),
+S('o24','ori',-562,'c. 562 a.C.',2,'Tábuas de ração da Babilônia','Citam Joaquim, rei de Judá, e seus filhos na corte babilônica.','',['b26']),
+S('o25','ori',-539,'539 a.C.',2,'Ciro conquista a Babilônia','O Cilindro de Ciro descreve a política persa de devolver povos deportados e seus deuses.','',['b27']),
+S('o26','ori',-522,'522–486 a.C.',2,'Dario I organiza o Império Persa','Divide o Império em províncias; a religião persa, ligada ao zoroastrismo, tem grande influência na região.','',['b28']),
+S('o29','ori',-300,'c. 300 a.C.',2,'Ptolomeus e Selêucidas','Depois de Alexandre, o Egito (Alexandria) e a Síria ficam com dinastias gregas, e a Judeia é disputada entre elas.','',['b32','b33']),
+S('o32','ori',-150,'c. 150 a.C.–68 d.C.',1,'Comunidade de Qumran','Grupo judeu do deserto que copiou e guardou os manuscritos do Mar Morto.','',['b62']),
+S('o35','ori',1948,'1948',2,'Estado de Israel','Proclamado em 14 de maio de 1948, depois do fim do mandato britânico e do Holocausto.','',['b62']),
+
+/* ===== GRÉCIA E ROMA ===== */
+S('g01','gre',-750,'c. 750 a.C.',1,'Alfabeto grego e Homero','A Grécia adota o alfabeto fenício, e as epopeias atribuídas a Homero são fixadas por escrito.',''),
+S('g02','gre',-753,'753 a.C. (tradição)',0,'Fundação de Roma','Data lendária, ligada a Rômulo e Remo. A cidade cresce a partir do século VIII a.C.',''),
+S('g03','gre',-509,'509 a.C.',1,'Roma vira República','Os romanos expulsam o último rei e criam um governo com magistrados e senado.',''),
+S('g04','gre',-508,'508 a.C.',2,'Democracia ateniense','As reformas de Clístenes criam as bases da democracia em Atenas.',''),
+S('g05','gre',-490,'490–479 a.C.',2,'Guerras Médicas','Gregos resistem à Pérsia, nos reinados de Dario I e de Xerxes I. Xerxes é identificado com o Assuero de Ester.','',['b29']),
+S('g06','gre',-447,'447–432 a.C.',2,'Péricles e o Partenon','Auge de Atenas, no tempo em que Esdras e Neemias reorganizam a comunidade judaica sob a Pérsia.','',['b30']),
+S('g07','gre',-399,'399 a.C.',2,'Morte de Sócrates; Platão e Aristóteles','Sócrates é condenado em Atenas. Seus herdeiros intelectuais, Platão e Aristóteles, moldam a filosofia que depois influenciará a teologia cristã.',''),
+S('g08','gre',-334,'334–323 a.C.',2,'Alexandre Magno','Conquista a Pérsia, a Judeia e o Egito. A cultura grega (helenismo) se espalha, e o grego vira língua comum.','',['b32','b33']),
+S('g09','gre',-264,'264–146 a.C.',2,'Guerras Púnicas','Roma vence Cartago e domina o Mediterrâneo ocidental.',''),
+S('g11','gre',-44,'44 a.C.',2,'Júlio César é assassinado','A República entra em guerras civis que levam ao Império.','',['b34']),
+S('g12','gre',-27,'27 a.C.',2,'Otaviano recebe o título de Augusto','Começa o Império Romano. É o imperador do tempo do nascimento de Jesus.','',['b35','b36']),
+S('g14','gre',6,'c. 6 d.C.',2,'Censo de Quirino; Judeia vira província','Roma assume o governo direto da Judeia. Lucas 2,2 cita um censo de Quirino, e os estudiosos discutem como conciliar essa data com o nascimento de Jesus.','',['b36']),
+S('g15','gre',14,'14–37',2,'Tibério, imperador','Lucas 3,1 situa o início da pregação de João Batista no 15º ano de seu reinado.','',['b37']),
+S('g16','gre',26,'26–36',2,'Pôncio Pilatos, prefeito da Judeia','Uma inscrição achada em Cesareia (1961) e o historiador Tácito confirmam Pilatos.','',['b38']),
+S('g17','gre',49,'c. 49',2,'Cláudio expulsa judeus de Roma','Segundo Suetônio, por tumultos em torno de "Cresto". Atos 18,2 cita Áquila e Priscila, expulsos de Roma.','',['b42']),
+S('g18','gre',51,'51–52',2,'Inscrição de Delfos: Gálio','Registra Gálio como procônsul da Acaia, o que fixa a época da passagem de Paulo por Corinto.','',['b42']),
+S('g19','gre',64,'64',2,'Incêndio de Roma e perseguição de Nero','Nero culpa os cristãos (Tácito). Pela tradição, Pedro e Paulo morrem em Roma por volta dessa época.',''),
+S('g20','gre',66,'66–73',2,'Primeira Guerra Judaico-Romana','Revolta judaica contra Roma, contada por Josefo. Termina com Masada.','',['b43']),
+S('g21','gre',70,'70',2,'Roma destrói o Templo de Jerusalém','Tito conquista Jerusalém. O Templo nunca foi reconstruído, e o centro do judaísmo passa a ser o estudo da Torá nas sinagogas.','',['b43']),
+S('g24','gre',81,'81–96',2,'Domiciano, imperador','Pela tradição, o Apocalipse foi escrito no tempo de sua perseguição aos cristãos.','',['b45']),
+S('g26','gre',132,'132–135',2,'Revolta de Bar Kochba','Segunda grande revolta judaica. Jerusalém passa a ser a cidade romana Aelia Capitolina, proibida aos judeus.',''),
+S('g28','gre',330,'330',2,'Constantinopla vira capital','Constantino funda a "Nova Roma", no Oriente.','',['c02']),
+S('g29','gre',476,'476',2,'Queda do Império Romano do Ocidente','O último imperador do Ocidente é deposto. Na Europa ocidental, a Igreja de Roma ocupa o vazio de poder.',''),
+S('g30','gre',1453,'1453',2,'Queda de Constantinopla','Os otomanos tomam a capital bizantina. Estudiosos gregos migram para a Itália e animam o Renascimento.',''),
+
+/* ===== IGREJA CRISTÃ ===== */
+S('c01','igr',107,'c. 107',1,'Inácio usa a expressão "Igreja católica"','Em carta aos cristãos de Esmirna. "Católica" vem do grego katholikos, "universal".',''),
+S('c02','igr',313,'313',2,'Edito de Milão','Constantino e Licínio dão liberdade ao cristianismo. Pouco depois surgem os grandes manuscritos bíblicos.','',['b48']),
+S('c03','igr',325,'325',2,'Concílio de Niceia','Define a natureza de Cristo contra Ário e fixa a base do Credo. Não decidiu a lista dos livros da Bíblia.','',['b51']),
+S('c04','igr',380,'380',2,'Edito de Tessalônica','Teodósio chama de "cristãos católicos" quem segue a fé de Niceia. Na década seguinte, Jerônimo traduz a Vulgata.','',['b50']),
+S('c05','igr',1054,'1054',2,'Grande Cisma do Oriente','Católicos romanos e ortodoxos se separam.',''),
+S('c06','igr',1415,'1415',2,'Jan Hus é queimado em Constança','Hus, seguidor das ideias de Wycliffe, é condenado à morte pelo Concílio de Constança.','',['b53']),
+S('c07','igr',1517,'1517',2,'As 95 teses de Lutero','Começa a Reforma Protestante. Lutero traduz a Bíblia para o alemão.','',['b56']),
+S('c08','igr',1534,'1534',2,'Companhia de Jesus','Inácio de Loyola funda a ordem dos jesuítas, que chegará ao Brasil em 1549.','',['br03']),
+S('c09','igr',1545,'1545–1563',2,'Concílio de Trento','Resposta católica à Reforma, que define a lista católica dos livros da Bíblia.','',['b57']),
+S('c10','igr',1906,'1906',2,'Avivamento da Rua Azusa','Em Los Angeles, nasce o pentecostalismo moderno, que chegará ao Brasil em 1910–1911.','',['br10','n12','n13']),
+S('c11','igr',1962,'1962–1965',2,'Concílio Vaticano II','Grande reforma da Igreja Católica no século XX, que reaproxima os católicos da leitura da Bíblia.','',['b63']),
+S('c12','igr',1948,'1948',2,'Conselho Mundial de Igrejas','Fundado em Amsterdã, reúne igrejas protestantes e ortodoxas na busca por unidade (ecumenismo).',''),
+
+/* ===== BRASIL ===== */
+S('br01','bra',-400,'c. 400 a.C.–1300 d.C.',2,'Cultura Marajoara','Povos da Ilha de Marajó produzem cerâmica sofisticada e vivem em sociedades complexas, séculos antes da chegada dos europeus.',''),
+S('br02','bra',1500,'1500',2,'Cabral chega ao Brasil','A frota portuguesa avista o Monte Pascoal, e a primeira missa é celebrada. A terra já era habitada por milhões de indígenas.',''),
+S('br03','bra',1549,'1549',2,'Jesuítas chegam ao Brasil','Com Manoel da Nóbrega e o governador-geral Tomé de Sousa. Criam aldeamentos e colégios.','',['c08']),
+S('br04','bra',1557,'1557',2,'Primeiro culto protestante nas Américas','Realizado por franceses calvinistas na baía de Guanabara.',''),
+S('br05','bra',1630,'1630–1654',2,'Holandeses calvinistas em Pernambuco','Constroem igrejas reformadas e promovem a liberdade religiosa por algum tempo.',''),
+S('br06','bra',1759,'1759',2,'Pombal expulsa os jesuítas','As escolas e missões da Companhia de Jesus são fechadas.',''),
+S('br07','bra',1855,'1855',2,'Protestantismo missionário e colportores','Chegam missionários e vendedores de Bíblias, como o escocês Robert Kalley.','',['b60','n22']),
+S('br08','bra',1872,'1872–1874',2,'Questão Religiosa','Conflito entre bispos católicos e o Império em torno da maçonaria.',''),
+S('br09','bra',1890,'1890',2,'Separação entre Igreja e Estado','O Decreto 119-A termina o Padroado e garante a liberdade de culto.',''),
+S('br10','bra',1910,'1910–1911',2,'Pentecostais chegam ao Brasil','Chegam a Congregação Cristã no Brasil (1910) e a Assembleia de Deus (1911).','',['c10','n12','n13']),
+S('br11','bra',1948,'1948',1,'Sociedade Bíblica do Brasil','Criada para traduzir, publicar e distribuir a Bíblia no país.','',['b59','b60']),
+S('br12','bra',1952,'1952',2,'CNBB','Os bispos católicos criam a Conferência Nacional dos Bispos do Brasil.',''),
+S('br13','bra',1988,'1988',2,'Constituição atual','Garante a liberdade de crença e de culto e mantém o Estado laico.',''),
+S('br14','bra',2007,'2007',2,'Dia de Combate à Intolerância Religiosa','A Lei 11.635 cria a data (21 de janeiro), em memória de Mãe Gilda.',''),
+
+
+/* ===== NOVAS IGREJAS E RELIGIÕES (origem e chegada ao Brasil) ===== */
+S('n21','rel',1824,'25 jul 1824',2,'Luteranos chegam a São Leopoldo (RS)','Imigrantes alemães desembarcam e o pastor Ehlers se torna o primeiro pastor deles. É a origem da Igreja Evangélica de Confissão Luterana no Brasil, o protestantismo de imigração.','',['br07']),
+S('n07','rel',1830,'6 abr 1830',2,'Mórmons: Igreja de Jesus Cristo dos Santos dos Últimos Dias','Organizada por Joseph Smith em Fayette, Nova York (EUA). Usa o Livro de Mórmon além da Bíblia e se vê como restauração da Igreja original. Costuma ser classificada à parte do protestantismo, como movimento restauracionista.','',['n08']),
+S('n04','rel',1844,'22 out 1844',2,'Grande Desapontamento: origem do adventismo','Seguidores do pregador William Miller esperavam a volta de Cristo nessa data, e ela não aconteceu. Desse grupo saem os futuros adventistas.','',['n05','b65']),
+S('n01','rel',1857,'18 abr 1857',2,'Espiritismo: O Livro dos Espíritos (Kardec)','Na França, Allan Kardec (Hippolyte Rivail) publica o livro que inicia a codificação do espiritismo. Não é igreja evangélica nem protestante: é uma doutrina que se apresenta como filosofia, ciência e religião.','',['n02']),
+S('n22','rel',1858,'1858',2,'Igreja Evangélica Fluminense (Kalley)','O escocês Robert Kalley organiza no Rio de Janeiro a primeira igreja congregacional do Brasil.','',['br07','b60']),
+S('n23','rel',1859,'1859 e 1862',2,'Presbiterianos','Ashbel Green Simonton chega ao Rio em 12 de agosto de 1859 e funda a primeira Igreja Presbiteriana do Brasil em 1862.','',['br07']),
+S('n05','rel',1863,'21 mai 1863',2,'Igreja Adventista do Sétimo Dia é organizada','Em Battle Creek, Michigan (EUA). Guarda o sábado e espera a volta de Jesus; Ellen White é sua principal referência.','',['n04','n06']),
+S('n02','rel',1865,'1865',2,'Espiritismo chega ao Brasil','Em Salvador, o jornalista Luís Olímpio Teles de Menezes funda o Grupo Familiar do Espiritismo, o primeiro grupo kardecista de conhecimento público no país.','',['n01','n03']),
+S('n24','rel',1871,'1871 e 1882',2,'Batistas','Imigrantes americanos fundam uma igreja batista em Santa Bárbara (SP) em 1871. A Convenção Batista adota como início oficial a igreja de Salvador, fundada em 15 de outubro de 1882 por Bagby e Taylor, a primeira para brasileiros.',''),
+S('n03','rel',1884,'1884',2,'Federação Espírita Brasileira','Fundada no Rio de Janeiro, une os grupos espíritas do país.','',['n02']),
+S('n06','rel',1893,'1893 e 1896',2,'Adventistas chegam ao Brasil','A literatura adventista chega por volta de 1880, e o colportor Albert Stauffer inicia o trabalho em 1893. A primeira igreja nasce em Gaspar (SC), em 1896, seguida das primeiras escolas.','',['n05']),
+S('n09','rel',1870,'1870–1879',2,'Origem das Testemunhas de Jeová','Em Pittsburgh e Allegheny (EUA), Charles Taze Russell e um grupo de estudo bíblico começam em 1870. Em 1879 ele passa a publicar a revista A Sentinela (Zion Watch Tower). Eram chamados Estudantes da Bíblia.','',['n10','n11']),
+S('n12','rel',1910,'mar–jun 1910',2,'Congregação Cristã no Brasil','O ítalo-americano Luigi (Louis) Francescon chega a São Paulo em março de 1910, começa a pregar em Santo Antônio da Platina (PR) em abril, e o grupo se organiza em junho. É considerada, com a Assembleia de Deus, uma das duas primeiras igrejas pentecostais do Brasil.','',['c10','br10','n13']),
+S('n13','rel',1911,'1910–1911',2,'Assembleia de Deus','Os suecos Gunnar Vingren e Daniel Berg chegam a Belém (PA) em 1910, e a igreja é fundada em 1911. Hoje é a maior igreja pentecostal do país.','',['c10','br10','n12']),
+S('n11','rel',1923,'1923',2,'Testemunhas de Jeová no Brasil','O grupo entra efetivamente no país em 1923, embora alguns estudos mencionem atividades desde 1920.','',['n09','n10']),
+S('n10','rel',1931,'26 jul 1931',2,'Nome "Testemunhas de Jeová"','Adotado em convenção em Columbus, Ohio, na gestão de J. F. Rutherford, o sucessor de Russell. Separa o grupo de outros Estudantes da Bíblia.','',['n09']),
+S('n08','rel',1928,'1928 e 1935',2,'Mórmons chegam ao Brasil','Os primeiros missionários começam em Joinville (SC), em 1928, entre imigrantes alemães; alguns estudos citam 1923. A Missão Brasileira é criada em 25 de maio de 1935, e o primeiro templo, em São Paulo, é de 1978.','',['n07']),
+S('n25','rel',1935,'1935',1,'Instituto Bíblico Betel (Betel Brasileiro)','Escola bíblica começada por missionárias em Patos (PB), em 1935, e transferida para João Pessoa em 1942. É a origem do movimento Betel Brasileiro. Há outros grupos com esse nome, como o Ministério Betel (Goiânia, 1991) e a Jesus Betel, antecessora do Brasil para Cristo; confirme qual você procura.',''),
+S('n14','rel',1951,'15 nov 1951',2,'Igreja do Evangelho Quadrangular no Brasil','Trazida pelo missionário americano Harold Williams. A igreja foi fundada nos EUA por Aimee Semple McPherson, na década de 1920.','',['n15']),
+S('n15','rel',1955,'1955–1956',2,'O Brasil para Cristo','Manoel de Mello, que saíra da Assembleia de Deus e passara pelo Quadrangular, funda a igreja em São Paulo. É registrada em 3 de março de 1956, com o lema "O Brasil para Cristo". Faz parte da "segunda onda" do pentecostalismo brasileiro.','',['n14','n13']),
+S('n16','rel',1962,'3 jun 1962',2,'Igreja Pentecostal Deus é Amor','O missionário David Martins Miranda funda a igreja em São Paulo. Conhecida pelo rigor de costumes e pelas rádios próprias.','',['n15']),
+S('n17','rel',1977,'9 jul 1977',2,'Igreja Universal do Reino de Deus','Edir Macedo e R. R. Soares abrem o primeiro templo numa antiga funerária, no bairro da Abolição (Rio de Janeiro). Antes houve a Cruzada do Caminho Eterno (1975). Algumas fontes citam 1º de novembro de 1977. É a principal igreja da "terceira onda" (neopentecostal).','',['n18','n20']),
+S('n18','rel',1980,'1980',2,'Igreja Internacional da Graça de Deus','R. R. Soares deixa a Universal e funda, no Rio de Janeiro, a sua própria igreja. Torna-se um dos principais pregadores de TV do país.','',['n17']),
+S('n19','rel',1986,'1986',2,'Igreja Renascer em Cristo','Fundada em São Paulo por Estevam e Sônia Hernandes. Popularizou o termo "gospel" no Brasil na década de 1990.',''),
+S('n20','rel',1998,'1998',2,'Igreja Mundial do Poder de Deus','Valdemiro Santiago, que saíra da Universal, funda a igreja em Sorocaba (SP). Cresce muito pela televisão.','',['n17']),
+
+/* ===== OUTROS MUNDOS ===== */
+S('m01','mun',-1200,'c. 1200–400 a.C.',2,'Olmecas na Mesoamérica','Primeira grande civilização da região, com templos e cabeças colossais de pedra.',''),
+S('m02','mun',-550,'c. 600–400 a.C.',1,'Era Axial: Buda, Confúcio, Lao-Tsé','Em várias regiões do mundo, surgem pensadores e religiões que marcam a história até hoje, na mesma época do Exílio e da volta dos judeus.','',['b26']),
+S('m03','mun',-221,'221 a.C.',2,'Qin Shi Huang unifica a China','Começa o primeiro império chinês.',''),
+S('m04','mun',-260,'c. 260 a.C.',2,'Ashoka e o budismo','O imperador indiano Ashoka apoia a expansão do budismo.',''),
+S('m05','mun',622,'622',2,'Hégira: começa o calendário islâmico','Maomé e seus seguidores migram de Meca para Medina.',''),
+S('m06','mun',650,'c. 650',1,'Edição oficial do Alcorão','O califa Otomão manda fixar um texto padrão do Alcorão.',''),
+S('m07','mun',711,'711',2,'Muçulmanos chegam à Península Ibérica','Governam grande parte da Espanha por séculos, até 1492.',''),
+S('m08','mun',1095,'1095–1099',2,'Primeira Cruzada','Urbano II convoca a expedição, e Jerusalém é tomada em 1099.',''),
+S('m09','mun',1347,'1347–1351',2,'Peste Negra','Mata uma parte enorme da população europeia.',''),
+S('m10','mun',1492,'1492',2,'Colombo chega à América','Começa a presença europeia permanente no continente.',''),
+S('m11','mun',1543,'1543',2,'Copérnico','Propõe que a Terra gira em torno do Sol e abre o debate entre ciência e leitura literal da Bíblia.',''),
+S('m12','mun',1618,'1618–1648',2,'Guerra dos Trinta Anos','Católicos e protestantes lutam na Europa. A Paz de Vestfália reconhece várias confissões.',''),
+S('m13','mun',1789,'1789',2,'Revolução Francesa','Questiona o poder da Igreja e dos reis e defende liberdades civis.',''),
+S('m14','mun',1859,'1859',2,'Darwin publica A Origem das Espécies','Acende o debate entre ciência e fé sobre a leitura dos relatos de Gênesis.','',['b61']),
+S('m15','mun',1914,'1914–1918',2,'Primeira Guerra Mundial',''),
+S('m16','mun',1939,'1939–1945',2,'Segunda Guerra Mundial e Holocausto','Seis milhões de judeus são mortos pelo regime nazista.',''),
+S('m17','mun',1948,'10 dez 1948',2,'Declaração Universal dos Direitos Humanos','O artigo 18 protege a liberdade de pensamento, consciência e religião.',''),
+S('m18','mun',1989,'1989',2,'Queda do Muro de Berlim','Fim da divisão da Europa na Guerra Fria.',''),
+S('m19','mun',2020,'2020',2,'Pandemia de covid-19','Cultos e celebrações passam a ser feitos pela internet em todo o mundo.','')
+];
+var SEEDMAP = {}; SEED.forEach(function(e){SEEDMAP[e.id]=e;});
+
+/* ---------- estado ---------- */
+var KEY = 'linha-viva-v1';
+var state = {lanes:[],events:[],edits:{},hidden:[],off:[],lin:{base:null,items:[]}};
+var dirty = false, dbRef = null, saveMode = 'local', saving = false, pending = false;
+
+function cleanState(s){
+  var r = {lanes:[],events:[],edits:{},hidden:[],off:[],lin:{base:null,items:[]}};
+  if(!s || typeof s!=='object') return r;
+  (Array.isArray(s.lanes)?s.lanes:[]).forEach(function(l){
+    if(l && typeof l.id==='string' && typeof l.name==='string' && /^#[0-9a-f]{6}$/i.test(l.color||'')) r.lanes.push({id:l.id.slice(0,30),name:l.name.slice(0,40),color:l.color});
+  });
+  function fix(e){
+    if(!e || typeof e!=='object') return null;
+    var o = {};
+    if(typeof e.id==='string') o.id=e.id.slice(0,30);
+    if(typeof e.lane==='string') o.lane=e.lane;
+    if(typeof e.key==='number' && isFinite(e.key)) o.key=e.key;
+    ['label','title','text','ref'].forEach(function(k){ if(typeof e[k]==='string') o[k]=e[k].slice(0,1500); });
+    if(e.dt===0||e.dt===1||e.dt===2) o.dt=e.dt;
+    if(Array.isArray(e.links)) o.links=e.links.filter(function(x){return typeof x==='string';}).slice(0,60);
+    if(Array.isArray(e.photos)) o.photos=e.photos.filter(function(x){return typeof x==='string' && /^p[a-z0-9]{4,30}$/.test(x);}).slice(0,4);
+    return o;
+  }
+  (Array.isArray(s.events)?s.events:[]).forEach(function(e){
+    var o=fix(e);
+    if(o && o.id && o.lane && typeof o.key==='number' && o.title){ o.label=o.label||''; o.text=o.text||''; o.ref=o.ref||''; if(o.dt===undefined) o.dt=1; o.links=o.links||[]; o.photos=o.photos||[]; r.events.push(o); }
+  });
+  if(s.edits && typeof s.edits==='object'){
+    Object.keys(s.edits).forEach(function(id){ if(SEEDMAP[id]){ var o=fix(s.edits[id]); if(o){ delete o.id; r.edits[id]=o; } } });
+  }
+  (Array.isArray(s.hidden)?s.hidden:[]).forEach(function(id){ if(typeof id==='string') r.hidden.push(id); });
+  (Array.isArray(s.off)?s.off:[]).forEach(function(id){ if(typeof id==='string') r.off.push(id); });
+  if(s.lin && typeof s.lin==='object'){
+    if(typeof s.lin.base==='number' && isFinite(s.lin.base)) r.lin.base = Math.round(s.lin.base);
+    var seen = {};
+    (Array.isArray(s.lin.items)?s.lin.items:[]).slice(0,500).forEach(function(i){
+      if(!i || typeof i!=='object' || typeof i.id!=='string' || typeof i.name!=='string' || !i.name.trim() || seen[i.id]) return;
+      seen[i.id]=1;
+      function n(v){ return (typeof v==='number' && isFinite(v)) ? Math.round(v) : null; }
+      r.lin.items.push({id:i.id.slice(0,30), k:(i.k==='e'?'e':'p'), name:i.name.slice(0,60), b:n(i.b), d:(i.k==='e'?null:n(i.d)),
+        ref:(typeof i.ref==='string'?i.ref.slice(0,60):''), note:(typeof i.note==='string'?i.note.slice(0,600):'')});
+    });
+  }
+  return r;
+}
+function isEmpty(s){ return !s.lanes.length && !s.events.length && !Object.keys(s.edits).length && !s.hidden.length && !s.off.length && !s.lin.items.length && s.lin.base===null; }
+
+function lanes(){
+  var a = LANES0.map(function(l){return {id:l.id,name:l.name,color:'var('+l.cv+')',seed:true};});
+  state.lanes.forEach(function(l){ a.push({id:l.id,name:l.name,color:l.color,seed:false}); });
+  return a;
+}
+function laneOf(id){ var a=lanes(); for(var i=0;i<a.length;i++){ if(a[i].id===id) return a[i]; } return a[1]; }
+
+function allEvents(){
+  var out=[];
+  SEED.forEach(function(e){
+    if(state.hidden.indexOf(e.id)>-1) return;
+    var ov = state.edits[e.id];
+    var m = {}; for(var k in e) m[k]=e[k];
+    if(ov) for(var j in ov) m[j]=ov[j];
+    out.push(m);
+  });
+  state.events.forEach(function(e){ var m={}; for(var k in e) m[k]=e[k]; out.push(m); });
+  var laneIds = lanes().map(function(l){return l.id;});
+  out.forEach(function(e){ if(laneIds.indexOf(e.lane)<0) e.lane='ori'; });
+  return out;
+}
+
+/* ---------- armazenamento ---------- */
+function setStatus(t){ document.getElementById('status').textContent = t; }
+function loadLocal(){
+  try{ var raw = window.localStorage.getItem(KEY); if(raw) return cleanState(JSON.parse(raw)); }catch(e){}
+  return null;
+}
+function saveLocal(){
+  try{ window.localStorage.setItem(KEY, JSON.stringify(state)); return true; }catch(e){ return false; }
+}
+function persist(){
+  dirty = true;
+  var okLocal = saveLocal();
+  if(dbRef){ queueDb(); }
+  else { setStatus(okLocal ? 'Salvo neste navegador' : 'Não foi possível salvar aqui. Use Exportar.'); }
+}
+function queueDb(){
+  if(saving){ pending = true; return; }
+  saving = true; setStatus('Salvando…');
+  dbRef.set({json: JSON.stringify(state), v:1}).then(function(){
+    saving = false; setStatus('Salvo na sua conta');
+    if(pending){ pending=false; queueDb(); }
+  }, function(){
+    saving = false; pending=false; dbRef = null;
+    setStatus(saveLocal() ? 'Salvo neste navegador' : 'Não foi possível salvar. Use Exportar.');
+  });
+}
+function initDb(){
+  if(!(window.claude && typeof window.claude.use==='function')) return;
+  Promise.all([window.claude.use('db'), window.claude.use('user')]).then(function(r){
+    var db=r[0], user=r[1];
+    if(!db || !user || typeof user.id!=='function') return null;
+    return user.id().then(function(id){
+      if(!id) return null;
+      photoDb = db.collection('data/users/'+id+'/fotos');
+      var ref = db.doc('data/users/'+id+'/linha-do-tempo');
+      return ref.get().then(function(snap){
+        if(snap.exists){
+          var d = snap.data();
+          if(d && typeof d.json==='string' && !dirty){
+            try{ state = cleanState(JSON.parse(d.json)); }catch(e){}
+            dbRef = ref; render(); setStatus('Salvo na sua conta');
+            return;
+          }
+        }
+        dbRef = ref;
+        if(!isEmpty(state)) queueDb(); else setStatus('Será salvo na sua conta');
+        render();
+      });
+    });
+  }).catch(function(){});
+}
+
+/* ---------- utilidades ---------- */
+function mk(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!==undefined) e.textContent=txt; return e; }
+function norm(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
+function uid(){ return 'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+function cmp(a,b){ return a.key-b.key; }
+function eraIdx(key){ for(var i=0;i<ERAS.length;i++){ if(key<ERAS[i].max) return i; } return ERAS.length-1; }
+function trunc(s,n){ return s.length>n ? s.slice(0,n-1)+'…' : s; }
+var DTN = {0:'sem data histórica',1:'data estimada ou debatida',2:'data bem documentada'};
+var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- renderização ---------- */
+var elTl = document.getElementById('tl'), elQ = document.getElementById('q');
+
+function renderChips(){
+  var box = document.getElementById('chips'); box.innerHTML='';
+  lanes().forEach(function(l){
+    var b = mk('button','chip'); b.type='button';
+    b.style.setProperty('--c',l.color);
+    b.appendChild(mk('i'));
+    b.appendChild(document.createTextNode(l.name));
+    if(l.id==='bib'){ b.className='chip fixed'; b.disabled=true; b.setAttribute('aria-pressed','true'); }
+    else {
+      var on = state.off.indexOf(l.id)<0;
+      b.setAttribute('aria-pressed', on);
+      b.addEventListener('click',function(){
+        var i=state.off.indexOf(l.id);
+        if(i<0) state.off.push(l.id); else state.off.splice(i,1);
+        persist(); render();
+      });
+    }
+    box.appendChild(b);
+    if(!l.seed){
+      var x = mk('button','chip'); x.type='button'; x.style.setProperty('--c',l.color);
+      x.textContent='×'; x.title='Remover a faixa "'+l.name+'"'; x.setAttribute('aria-label','Remover a faixa '+l.name);
+      x.style.padding='3px 9px';
+      x.addEventListener('click',function(){ removeLane(l.id); });
+      box.appendChild(x);
+    }
+  });
+}
+
+function card(e, ctx){
+  var l = laneOf(e.lane);
+  var main = e.lane==='bib';
+  var c = mk('article','card'+(main?' main':''));
+  c.id = 'ev-'+e.id; c.style.setProperty('--c', l.color);
+  if(ctx.q && !ctx.match(e)) c.classList.add('dim');
+  c.appendChild(mk('div','when',e.label || '—'));
+  c.appendChild(mk('h3','',e.title));
+  var meta = mk('div','meta');
+  var p1 = mk('span','pill'); p1.style.setProperty('--c',l.color); p1.appendChild(mk('i')); p1.appendChild(document.createTextNode(l.name)); meta.appendChild(p1);
+  if(e.ref){ meta.appendChild(mk('span','pill',e.ref)); }
+  meta.appendChild(mk('span','pill dt'+e.dt, DTN[e.dt]));
+  c.appendChild(meta);
+  if(e.text) c.appendChild(mk('p','',e.text));
+  var strip = photoStrip(e); if(strip) c.appendChild(strip);
+  var ids = (e.links||[]).slice();
+  (ctx.incoming[e.id]||[]).forEach(function(x){ if(ids.indexOf(x)<0) ids.push(x); });
+  var lk = mk('div','links');
+  ids.forEach(function(t){
+    var o = ctx.byId[t]; if(!o || t===e.id) return;
+    var b = mk('button','lk','↔ '+trunc(o.title,42)); b.type='button';
+    b.title = o.label+' · '+o.title;
+    b.addEventListener('click',function(){ jump(t); });
+    lk.appendChild(b);
+  });
+  if(lk.childNodes.length) c.appendChild(lk);
+  var acts = mk('div','acts');
+  function act(txt,fn){ var b=mk('button','act',txt); b.type='button'; b.addEventListener('click',fn); acts.appendChild(b); }
+  act('Ramificar',function(){ openForm(null,e); });
+  act('Editar',function(){ openForm(e); });
+  if(e.seed){
+    if(state.edits[e.id]) act('Restaurar original',function(){ (state.edits[e.id].photos||[]).forEach(photoDel); delete state.edits[e.id]; persist(); render(); });
+    act('Ocultar',function(){ if(confirm('Ocultar "'+e.title+'"? Você pode restaurar depois em "Restaurar ocultos".')){ state.hidden.push(e.id); persist(); render(); } });
+  } else {
+    act('Excluir',function(){ if(confirm('Excluir "'+e.title+'"?')){ removeCustom(e.id); } });
+  }
+  c.appendChild(acts);
+  return c;
+}
+
+function render(){
+  renderChips();
+  var evs = allEvents();
+  var byId = {}; evs.forEach(function(e){ byId[e.id]=e; });
+  var incoming = {};
+  evs.forEach(function(e){ (e.links||[]).forEach(function(t){ (incoming[t]=incoming[t]||[]).push(e.id); }); });
+  var qn = norm(elQ.value.trim());
+  var matches = 0;
+  var ctx = {byId:byId, incoming:incoming, q:qn, match:function(e){
+    var ok = norm([e.label,e.title,e.text,e.ref].join(' ')).indexOf(qn)>-1; if(ok) matches++; return ok;
+  }};
+  var bib = evs.filter(function(e){return e.lane==='bib';}).sort(cmp);
+  var oth = evs.filter(function(e){return e.lane!=='bib' && state.off.indexOf(e.lane)<0;}).sort(cmp);
+  var rows=[], oi=0;
+  if(!bib.length){ if(oth.length) rows.push({b:null,p:oth,key:oth[0].key}); }
+  else {
+    var lead=[]; while(oi<oth.length && oth[oi].key<bib[0].key) lead.push(oth[oi++]);
+    if(lead.length) rows.push({b:null,p:lead,key:lead[0].key});
+    bib.forEach(function(b,i){
+      var next=bib[i+1], p=[];
+      while(oi<oth.length && (!next || oth[oi].key<next.key)) p.push(oth[oi++]);
+      rows.push({b:b,p:p,key:b.key});
+    });
+  }
+  elTl.innerHTML=''; elTl.className = 'tl-'+mode;
+  renderModeBtns();
+  var lastEra=-1;
+  function eraHead(ei){ var h = mk('div','era'); h.appendChild(mk('h2','',ERAS[ei].t)); h.appendChild(mk('p','',ERAS[ei].s)); return h; }
+  if(mode==='list'){
+    var all = bib.concat(oth).sort(function(x,y){ return (x.key-y.key) || ((x.lane==='bib'?0:1)-(y.lane==='bib'?0:1)); });
+    var lbox = mk('div','lst');
+    all.forEach(function(e){
+      var ei = eraIdx(e.key);
+      if(ei!==lastEra){ lastEra=ei; lbox.appendChild(eraHead(ei)); }
+      lbox.appendChild(card(e,ctx));
+    });
+    elTl.appendChild(lbox);
+  } else if(mode==='h'){
+    elTl.appendChild(mk('p','hint','Deslize para os lados para andar no tempo. A Bíblia fica em cima da linha e a história da mesma época embaixo.'));
+    var g = mk('div','hgrid');
+    rows.forEach(function(r){
+      var ei = eraIdx(r.key);
+      if(ei!==lastEra){
+        lastEra=ei;
+        var he = mk('div','htop hera'); he.appendChild(mk('h2','',ERAS[ei].t)); he.appendChild(mk('p','',ERAS[ei].s));
+        g.appendChild(he); g.appendChild(mk('div','hmid')); g.appendChild(mk('div','hbot'));
+      }
+      var t = mk('div','htop');
+      if(r.b) t.appendChild(card(r.b,ctx)); else t.appendChild(mk('div','lead','Antes do próximo acontecimento da Bíblia'));
+      var m = mk('div','hmid'+(r.b?'':' empty')); if(r.b) m.appendChild(mk('span','hdot'));
+      var bt = mk('div','hbot'); r.p.forEach(function(e){ bt.appendChild(card(e,ctx)); });
+      g.appendChild(t); g.appendChild(m); g.appendChild(bt);
+    });
+    var hs = mk('div','hscroll'); hs.appendChild(g); elTl.appendChild(hs);
+  } else {
+    rows.forEach(function(r){
+      var ei = eraIdx(r.key);
+      if(ei!==lastEra){ lastEra=ei; elTl.appendChild(eraHead(ei)); }
+      var row = mk('div','row');
+      var bc = mk('div','bcol'+(r.b?'':' empty'));
+      if(r.b){ bc.appendChild(mk('span','dot')); bc.appendChild(card(r.b,ctx)); }
+      else { bc.appendChild(mk('div','lead','Antes do próximo acontecimento da Bíblia')); }
+      var pc = mk('div','pcol');
+      r.p.forEach(function(e){ pc.appendChild(card(e,ctx)); });
+      row.appendChild(bc); row.appendChild(pc);
+      elTl.appendChild(row);
+    });
+  }
+  var total = bib.length + oth.length;
+  document.getElementById('count').textContent = (qn ? (matches+(matches===1?' resultado':' resultados')+' para "'+elQ.value.trim()+'" · ') : '') + total + ' acontecimentos mostrados (' + bib.length + ' na linha da Bíblia)';
+  document.getElementById('bRes').textContent = 'Restaurar ocultos' + (state.hidden.length? ' ('+state.hidden.length+')':'');
+  document.getElementById('bRes').disabled = !state.hidden.length;
+  renderLin();
+}
+
+function jump(id){
+  var e = allEvents().filter(function(x){return x.id===id;})[0];
+  if(!e) return;
+  if(state.off.indexOf(e.lane)>-1){ state.off.splice(state.off.indexOf(e.lane),1); persist(); render(); }
+  var el = document.getElementById('ev-'+id);
+  if(!el) return;
+  el.scrollIntoView({behavior: reduce?'auto':'smooth', block:'center', inline:'center'});
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+  setTimeout(function(){ el.classList.remove('flash'); }, 1800);
+}
+
+/* ---------- fotos ---------- */
+var photoCache = {}, photoDb = null, idbP = null;
+var IMG_RE = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/;
+function okImg(u){ return typeof u==='string' && u.length<420000 && IMG_RE.test(u); }
+function idb(){
+  if(idbP) return idbP;
+  idbP = new Promise(function(res){
+    try{
+      var r = window.indexedDB.open('linha-viva-fotos',1);
+      r.onupgradeneeded = function(){ r.result.createObjectStore('f'); };
+      r.onsuccess = function(){ res(r.result); };
+      r.onerror = function(){ res(null); };
+    }catch(e){ res(null); }
+  });
+  return idbP;
+}
+function idbRun(mode,fn){
+  return idb().then(function(d){
+    if(!d) return null;
+    return new Promise(function(res){
+      try{
+        var st = d.transaction('f',mode).objectStore('f'), q = fn(st);
+        q.onsuccess = function(){ res(q.result===undefined?true:q.result); };
+        q.onerror = function(){ res(null); };
+      }catch(e){ res(null); }
+    });
+  });
+}
+function photoPut(id,url){
+  photoCache[id] = url;
+  function local(){ return idbRun('readwrite',function(s){ return s.put(url,id); }).then(function(r){ return !!r; }); }
+  if(photoDb){ return photoDb.doc(id).set({d:url}).then(function(){ return true; },function(){ return local(); }); }
+  return local();
+}
+function photoGet(id){
+  if(photoCache[id]) return Promise.resolve(photoCache[id]);
+  var p = photoDb ? photoDb.doc(id).get().then(function(s){ var d = s.exists ? s.data() : null; return d && typeof d.d==='string' ? d.d : null; },function(){ return null; }) : Promise.resolve(null);
+  return p.then(function(u){ return u || idbRun('readonly',function(s){ return s.get(id); }); }).then(function(u){
+    if(okImg(u)){ photoCache[id]=u; return u; }
+    return null;
+  });
+}
+function photoDel(id){
+  delete photoCache[id];
+  if(photoDb){ try{ photoDb.doc(id).delete().catch(function(){}); }catch(e){} }
+  idbRun('readwrite',function(s){ return s.delete(id); });
+}
+function compress(file){
+  return new Promise(function(res,rej){
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function(){
+      URL.revokeObjectURL(url);
+      var w = img.naturalWidth, h = img.naturalHeight, best = null;
+      if(!w || !h){ rej(new Error('vazia')); return; }
+      var sizes = [1000,800,640,480];
+      for(var i=0;i<sizes.length;i++){
+        var k = Math.min(1, sizes[i]/Math.max(w,h));
+        var c = document.createElement('canvas'); c.width = Math.max(1,Math.round(w*k)); c.height = Math.max(1,Math.round(h*k));
+        var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(img,0,0,c.width,c.height);
+        var qs = [0.82,0.7,0.55];
+        for(var j=0;j<qs.length;j++){
+          var d = c.toDataURL('image/jpeg',qs[j]);
+          if(d.length <= 170000){ res(d); return; }
+          best = d;
+        }
+      }
+      if(best && best.length < 400000) res(best); else rej(new Error('grande'));
+    };
+    img.onerror = function(){ URL.revokeObjectURL(url); rej(new Error('formato')); };
+    img.src = url;
+  });
+}
+var lb = document.getElementById('lb');
+document.getElementById('lbClose').addEventListener('click',function(){ lb.close(); });
+lb.addEventListener('click',function(e){ if(e.target===lb) lb.close(); });
+function openPhoto(url,cap){ document.getElementById('lbImg').src = url; document.getElementById('lbImg').alt = cap; document.getElementById('lbCap').textContent = cap; lb.showModal(); }
+function photoStrip(e){
+  var ids = e.photos || [];
+  if(!ids.length) return null;
+  var box = mk('div','ph'+(ids.length===1?' one':''));
+  ids.forEach(function(id){
+    var b = mk('button'); b.type = 'button'; b.textContent = '…'; b.setAttribute('aria-label','Ampliar foto de '+e.title);
+    box.appendChild(b);
+    photoGet(id).then(function(u){
+      if(!u){ b.textContent = 'Foto indisponível'; b.disabled = true; b.style.cursor = 'default'; return; }
+      var im = mk('img'); im.alt = 'Foto: '+e.title; im.src = u;
+      b.textContent = ''; b.appendChild(im);
+      b.addEventListener('click',function(){ openPhoto(u,e.title); });
+    });
+  });
+  return box;
+}
+
+/* ---------- remoções ---------- */
+function removeCustom(id){
+  state.events.forEach(function(e){ if(e.id===id) (e.photos||[]).forEach(photoDel); });
+  state.events = state.events.filter(function(e){return e.id!==id;});
+  state.events.forEach(function(e){ e.links=(e.links||[]).filter(function(x){return x!==id;}); });
+  Object.keys(state.edits).forEach(function(k){ if(state.edits[k].links) state.edits[k].links = state.edits[k].links.filter(function(x){return x!==id;}); });
+  persist(); render();
+}
+function removeLane(id){
+  var l = laneOf(id);
+  var used = allEvents().some(function(e){return e.lane===id;});
+  if(used){ alert('A faixa "'+l.name+'" ainda tem acontecimentos. Mude ou exclua esses acontecimentos antes de removê-la.'); return; }
+  if(!confirm('Remover a faixa "'+l.name+'"?')) return;
+  state.lanes = state.lanes.filter(function(x){return x.id!==id;});
+  state.off = state.off.filter(function(x){return x!==id;});
+  persist(); render();
+}
+
+/* ---------- formulário ---------- */
+var dlg = document.getElementById('dlg'), frm = document.getElementById('frm');
+var fLane=document.getElementById('fLane'), fYear=document.getElementById('fYear'), fEra=document.getElementById('fEra'),
+    fLabel=document.getElementById('fLabel'), fTitle=document.getElementById('fTitle'), fText=document.getElementById('fText'),
+    fRef=document.getElementById('fRef'), fDt=document.getElementById('fDt'), fLinks=document.getElementById('fLinks'),
+    fFilter=document.getElementById('fFilter'), fErr=document.getElementById('fErr'), newLane=document.getElementById('newLane'),
+    fLaneName=document.getElementById('fLaneName'), fSw=document.getElementById('fSw');
+var editing = null, pickedColor = PALETTE[0];
+var pPhotos = [], origPhotos = [];
+var fPhoto = document.getElementById('fPhoto'), fThumbs = document.getElementById('fThumbs'), fPhotoHint = document.getElementById('fPhotoHint');
+function renderThumbs(){
+  fThumbs.innerHTML = '';
+  pPhotos.forEach(function(p,i){
+    var d = mk('div','th');
+    if(p.url){ var im = mk('img'); im.alt = 'Foto '+(i+1); im.src = p.url; d.appendChild(im); }
+    var b = mk('button','','×'); b.type = 'button'; b.setAttribute('aria-label','Remover foto '+(i+1));
+    b.addEventListener('click',function(){ pPhotos.splice(i,1); renderThumbs(); });
+    d.appendChild(b); fThumbs.appendChild(d);
+  });
+  fPhoto.disabled = pPhotos.length >= 4;
+}
+fPhoto.addEventListener('change',function(){
+  var files = Array.prototype.slice.call(fPhoto.files || []);
+  fPhoto.value = '';
+  var room = 4 - pPhotos.length;
+  if(files.length > room){ fErr.textContent = 'Cabem no máximo 4 fotos. As que passaram do limite foram ignoradas.'; files = files.slice(0,room); } else fErr.textContent = '';
+  files.forEach(function(f){
+    if(!/^image\//.test(f.type)){ fErr.textContent = 'Um dos arquivos não é imagem e foi ignorado.'; return; }
+    compress(f).then(function(url){
+      if(pPhotos.length >= 4) return;
+      pPhotos.push({id:'p'+uid().slice(1)+Math.random().toString(36).slice(2,5), url:url, isNew:true});
+      renderThumbs();
+    },function(){ fErr.textContent = 'Não consegui ler uma das fotos (formato não aceito ou arquivo grande demais).'; });
+  });
+});
+
+function buildSwatches(){
+  fSw.innerHTML='';
+  PALETTE.forEach(function(c){
+    var b = mk('button'); b.type='button'; b.style.setProperty('--c',c); b.setAttribute('role','radio');
+    b.setAttribute('aria-label','Cor '+c); b.setAttribute('aria-checked', c===pickedColor);
+    b.addEventListener('click',function(){ pickedColor=c; buildSwatches(); });
+    fSw.appendChild(b);
+  });
+}
+function fillLanes(sel){
+  fLane.innerHTML='';
+  lanes().forEach(function(l){ var o=mk('option','',l.name); o.value=l.id; fLane.appendChild(o); });
+  var n = mk('option','','+ Nova ramificação…'); n.value='__new'; fLane.appendChild(n);
+  fLane.value = sel;
+  newLane.hidden = fLane.value!=='__new';
+}
+fLane.addEventListener('change',function(){ newLane.hidden = fLane.value!=='__new'; if(!newLane.hidden){ buildSwatches(); fLaneName.focus(); } });
+
+function fillLinks(selected, selfId){
+  fLinks.innerHTML='';
+  allEvents().sort(cmp).forEach(function(e){
+    if(e.id===selfId) return;
+    var lb = mk('label'); lb.dataset.t = norm(e.label+' '+e.title);
+    var cb = mk('input'); cb.type='checkbox'; cb.value=e.id; cb.checked = selected.indexOf(e.id)>-1;
+    lb.appendChild(cb); lb.appendChild(document.createTextNode(e.label+' · '+e.title));
+    fLinks.appendChild(lb);
+  });
+  fFilter.value='';
+}
+fFilter.addEventListener('input',function(){
+  var q = norm(fFilter.value.trim());
+  Array.prototype.forEach.call(fLinks.children,function(lb){ lb.hidden = q && lb.dataset.t.indexOf(q)<0; });
+});
+
+// openForm(ev) edita; openForm(null, base) cria ramificação ligada a base; openForm(null) cria novo
+function openForm(ev, base){
+  editing = ev || null; fErr.textContent='';
+  document.getElementById('dlgT').textContent = ev ? 'Editar acontecimento' : (base ? 'Ramificar: ' + trunc(base.title,40) : 'Novo acontecimento');
+  var src = ev || null;
+  var defLane = ev ? ev.lane : (base && base.lane!=='bib' ? base.lane : (lanes().filter(function(l){return l.id!=='bib';})[0]||{}).id || 'ori');
+  if(!ev && !base) defLane = 'bib';
+  fillLanes(defLane);
+  var keyRef = src ? src : base;
+  if(keyRef && keyRef.dt!==0){ fYear.value = Math.abs(Math.round(keyRef.key)) || ''; fEra.value = keyRef.key<0 ? 'bc':'dc'; }
+  else { fYear.value=''; fEra.value='bc'; }
+  fLabel.value = src ? src.label : ''; fTitle.value = src ? src.title : ''; fText.value = src ? src.text : '';
+  fRef.value = src ? (src.ref||'') : '';
+  fDt.value = String(src ? src.dt : (base && base.dt===0 ? 1 : (base ? base.dt : 1)));
+  if(!src && base && base.dt===0) fDt.value='1';
+  origPhotos = src ? (src.photos||[]).slice() : [];
+  pPhotos = origPhotos.map(function(id){ return {id:id,url:null,isNew:false}; });
+  renderThumbs();
+  pPhotos.forEach(function(p){ photoGet(p.id).then(function(u){ p.url = u; renderThumbs(); }); });
+  fillLinks(src ? (src.links||[]) : (base ? [base.id] : []), src ? src.id : null);
+  fLaneName.value=''; pickedColor = PALETTE[state.lanes.length % PALETTE.length]; buildSwatches();
+  dlg.showModal();
+  fTitle.focus();
+}
+document.getElementById('fCancel').addEventListener('click',function(){ dlg.close(); });
+
+frm.addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var title = fTitle.value.trim();
+  if(!title){ fErr.textContent='Escreva um título.'; fTitle.focus(); return; }
+  var laneId = fLane.value, newL = null;
+  if(laneId==='__new'){
+    var nm = fLaneName.value.trim();
+    if(!nm){ fErr.textContent='Dê um nome à nova ramificação.'; fLaneName.focus(); return; }
+    newL = {id:'l'+uid(), name:nm, color:pickedColor}; laneId = newL.id;
+  }
+  var yv = fYear.value.trim(), key, label = fLabel.value.trim();
+  if(yv===''){
+    if(editing){ key = editing.key; label = label || editing.label; }
+    else { fErr.textContent='Informe o ano (use a era "a.C." para antes de Cristo).'; fYear.focus(); return; }
+  } else {
+    var y = parseInt(yv,10);
+    if(!(y>=1)){ fErr.textContent='O ano deve ser um número maior que zero.'; fYear.focus(); return; }
+    key = fEra.value==='bc' ? -y : y;
+    if(!label) label = fEra.value==='bc' ? y+' a.C.' : String(y);
+  }
+  var links = []; Array.prototype.forEach.call(fLinks.querySelectorAll('input:checked'),function(cb){ links.push(cb.value); });
+  var data = {lane:laneId,key:key,label:label,title:title,text:fText.value.trim(),ref:fRef.value.trim(),dt:parseInt(fDt.value,10),links:links,photos:pPhotos.map(function(p){return p.id;})};
+  var puts = pPhotos.filter(function(p){return p.isNew && p.url;}).map(function(p){ return photoPut(p.id,p.url); });
+  origPhotos.forEach(function(id){ if(!pPhotos.some(function(p){return p.id===id;})) photoDel(id); });
+  if(puts.length) Promise.all(puts).then(function(r){ if(r.some(function(x){return !x;})) setStatus('Não consegui guardar uma foto. Faça um backup para não perdê-la.'); });
+  if(newL) state.lanes.push(newL);
+  if(editing){
+    if(editing.seed){ state.edits[editing.id] = data; }
+    else { for(var i=0;i<state.events.length;i++){ if(state.events[i].id===editing.id){ data.id=editing.id; state.events[i]=data; } } }
+  } else {
+    data.id = uid(); state.events.push(data); editing = {id:data.id};
+  }
+  var focusId = editing.id;
+  persist(); dlg.close(); render();
+  setTimeout(function(){ jump(focusId); }, 50);
+});
+
+/* ---------- exportar e importar ---------- */
+function usedPhotoIds(s){
+  var ids = [];
+  function add(e){ (e.photos||[]).forEach(function(id){ if(ids.indexOf(id)<0) ids.push(id); }); }
+  s.events.forEach(add);
+  Object.keys(s.edits).forEach(function(k){ add(s.edits[k]); });
+  return ids;
+}
+function dateStamp(){ var d = new Date(); function z(n){ return (n<10?'0':'')+n; } return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate()); }
+document.getElementById('bExp').addEventListener('click',function(){
+  var ids = usedPhotoIds(state);
+  setStatus('Preparando o backup…');
+  Promise.all(ids.map(function(id){ return photoGet(id); })).then(function(urls){
+    var photos = {}, miss = 0;
+    ids.forEach(function(id,i){ if(urls[i]) photos[id] = urls[i]; else miss++; });
+    var payload = JSON.stringify({app:'linha-do-tempo-viva',v:2,exportedAt:new Date().toISOString(),state:state,photos:photos});
+    var fname = 'linha-do-tempo-viva-'+dateStamp()+'.json';
+    var done = function(){ setStatus('Backup salvo ('+Object.keys(photos).length+(Object.keys(photos).length===1?' foto':' fotos')+')'+(miss?'. '+miss+' foto(s) não foram encontradas e ficaram de fora.':'')); };
+    function fallback(){
+      try{
+        var blob = new Blob([payload],{type:'application/json'});
+        var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fname;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(a.href); },2000);
+        done();
+      }catch(e){ setStatus('Não foi possível exportar neste ambiente.'); }
+    }
+    if(window.claude && typeof window.claude.use==='function'){
+      window.claude.use('downloads').then(function(d){
+        if(!d){ fallback(); return; }
+        d.save({filename:fname,data:payload}).then(done,function(err){ if(err && err.code==='declined') setStatus(''); else setStatus('Não foi possível exportar.'); });
+      },function(){ fallback(); });
+    } else fallback();
+  });
+});
+document.getElementById('bImp').addEventListener('click',function(){ document.getElementById('fileIn').click(); });
+document.getElementById('fileIn').addEventListener('change',function(ev){
+  var f = ev.target.files && ev.target.files[0]; if(!f) return;
+  var rd = new FileReader();
+  rd.onload = function(){
+    var o, ns;
+    try{
+      o = JSON.parse(String(rd.result));
+      if(!o || o.app!=='linha-do-tempo-viva' || !o.state) throw new Error('formato');
+      ns = cleanState(o.state);
+    }catch(e){ alert('Esse arquivo não parece ser um backup desta linha do tempo.'); return; }
+    var pin = (o.photos && typeof o.photos==='object') ? o.photos : {};
+    var newIds = usedPhotoIds(ns), ok = newIds.filter(function(id){ return okImg(pin[id]); });
+    var msg = 'Importar este backup vai substituir o que está na tela agora.\n\nEle tem '+ns.events.length+' acontecimento(s) seu(s), '+Object.keys(ns.edits).length+' alterado(s), '+ns.lin.items.length+' item(ns) da linhagem e '+ok.length+' foto(s). Continuar?';
+    if(!confirm(msg)) return;
+    var oldIds = usedPhotoIds(state);
+    state = ns;
+    Promise.all(ok.map(function(id){ return photoPut(id,pin[id]); })).then(function(r){
+      oldIds.forEach(function(id){ if(newIds.indexOf(id)<0) photoDel(id); });
+      persist(); render();
+      setStatus('Backup restaurado'+(r.some(function(x){return !x;})?'. Alguma foto não pôde ser guardada.':''));
+    });
+  };
+  rd.readAsText(f); ev.target.value='';
+});
+document.getElementById('bRes').addEventListener('click',function(){
+  if(!state.hidden.length) return;
+  state.hidden=[]; persist(); render();
+});
+document.getElementById('bAdd').addEventListener('click',function(){ openForm(null); });
+elQ.addEventListener('input',render);
+elQ.addEventListener('keydown',function(e){
+  if(e.key==='Enter'){ e.preventDefault(); var first = elTl.querySelector('.card:not(.dim)'); if(first && elQ.value.trim()){ first.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center',inline:'center'}); } }
+});
+
+
+/* ---------- modos de visualização e abas ---------- */
+var MODE_KEY = 'linha-viva-modo', mode = 'col', tab = 'tl';
+try{ var m0 = window.localStorage.getItem(MODE_KEY); if(m0==='h'||m0==='list'||m0==='col') mode = m0; }catch(e){}
+function renderModeBtns(){
+  Array.prototype.forEach.call(document.querySelectorAll('#seg button'),function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-m')===mode ? 'true':'false'); });
+}
+Array.prototype.forEach.call(document.querySelectorAll('#seg button'),function(b){
+  b.addEventListener('click',function(){
+    mode = b.getAttribute('data-m');
+    try{ window.localStorage.setItem(MODE_KEY, mode); }catch(e){}
+    render();
+  });
+});
+function setTab(t){
+  tab = t; var lin = (t==='lin');
+  ['rowSearch','chips','rowView','count','tl','bRes'].forEach(function(id){ document.getElementById(id).hidden = lin; });
+  document.getElementById('vLin').hidden = !lin;
+  document.getElementById('tabTl').setAttribute('aria-selected', lin?'false':'true');
+  document.getElementById('tabLin').setAttribute('aria-selected', lin?'true':'false');
+  if(lin) renderLin();
+}
+document.getElementById('tabTl').addEventListener('click',function(){ setTab('tl'); });
+document.getElementById('tabLin').addEventListener('click',function(){ setTab('lin'); });
+
+/* ---------- linhagem: nascimento e morte ---------- */
+var linPpy = 0.45, linEditing = null;
+function isNum(v){ return typeof v==='number' && isFinite(v); }
+function bcTxt(n){
+  var b = state.lin.base; if(b===null || !isNum(n)) return '';
+  var v = b - n; return v>0 ? v+' a.C.' : (1-v)+' d.C.';
+}
+function yTxt(n){ var t = bcTxt(n); return 'ano '+n+(t?' (≈ '+t+')':''); }
+function ageTxt(i){ return (isNum(i.b)&&isNum(i.d)&&i.d>=i.b) ? (i.d-i.b)+(i.d-i.b===1?' ano':' anos') : ''; }
+
+function renderLin(){
+  var L = state.lin, box = document.getElementById('linChart'), lst = document.getElementById('linList');
+  var bi = document.getElementById('linBase');
+  if(document.activeElement!==bi) bi.value = L.base===null ? '' : L.base;
+  box.innerHTML=''; lst.innerHTML='';
+  var items = L.items.slice();
+  var pers = items.filter(function(i){return i.k==='p';}), evs = items.filter(function(i){return i.k==='e' && isNum(i.b);});
+  if(!items.length){
+    box.appendChild(mk('p','hint','Ainda não há nada aqui. Use "+ Pessoa" e "+ Acontecimento", ou "Preencher com Gênesis 5 e 11" para começar com Adão até José.'));
+    return;
+  }
+  var vals = [];
+  items.forEach(function(i){ if(isNum(i.b)) vals.push(i.b); if(isNum(i.d)) vals.push(i.d); });
+  if(vals.length){
+    var maxV = Math.max.apply(null,vals), minV0 = Math.min(0, Math.min.apply(null,vals));
+    var steps = [10,25,50,100,200,250,500,1000,2000,5000], step = 5000;
+    for(var q=0;q<steps.length;q++){ if(steps[q]*linPpy>=70){ step = steps[q]; break; } }
+    var minV = Math.floor(minV0/step)*step, NW = 150, W = Math.ceil((maxV-minV)*linPpy)+80;
+    var X = function(v){ return Math.round((v-minV)*linPpy); };
+    var grid = 'linear-gradient(to right,var(--line) 1px,transparent 1px)';
+    var inner = mk('div','linner'); inner.style.width = (NW+W)+'px';
+    // linha dos acontecimentos
+    var h1 = mk('div','lr lh'); h1.appendChild(mk('div','ln','Acontecimentos'));
+    var t1 = mk('div','lt'); t1.style.width = W+'px';
+    evs.slice().sort(function(a,b){return a.b-b.b;}).forEach(function(e,idx){
+      var bt = mk('button','lel',e.name+' · '+e.b); bt.type='button';
+      bt.style.left = X(e.b)+'px'; bt.style.top = (4+(idx%3)*20)+'px';
+      bt.title = 'Editar: '+e.name; bt.addEventListener('click',function(){ openLin(e); });
+      t1.appendChild(bt);
+    });
+    h1.appendChild(t1); inner.appendChild(h1);
+    // régua
+    var h2 = mk('div','lr lh2'); h2.appendChild(mk('div','ln','Anos desde Adão'));
+    var t2 = mk('div','lt'); t2.style.width = W+'px';
+    for(var n=minV; n<=maxV+step; n+=step){
+      var tk = mk('div','tk'); tk.style.left = X(n)+'px';
+      tk.appendChild(mk('div','',String(n)));
+      var bt2 = bcTxt(n); if(bt2) tk.appendChild(mk('div','',bt2));
+      t2.appendChild(tk);
+    }
+    h2.appendChild(t2); inner.appendChild(h2);
+    // pessoas
+    var sorted = pers.slice().sort(function(a,b){
+      var ha = isNum(a.b), hb = isNum(b.b);
+      if(ha!==hb) return ha?-1:1;
+      return ha ? (a.b-b.b) : 0;
+    });
+    sorted.forEach(function(p,idx){
+      var r = mk('div','lr'+(idx%2?' alt':''));
+      var nm = mk('div','ln',p.name); nm.title = p.name; r.appendChild(nm);
+      var t = mk('div','lt'); t.style.width = W+'px';
+      t.style.backgroundImage = grid; t.style.backgroundSize = Math.max(1,step*linPpy)+'px 100%'; t.style.backgroundPosition = '0 0';
+      if(isNum(p.b)){
+        var has = isNum(p.d) && p.d>=p.b;
+        var bar = mk('button','lbar'+(has?'':' pt')); bar.type='button';
+        bar.style.left = X(p.b)+'px';
+        var lbl = p.name+': nasceu no '+yTxt(p.b)+(isNum(p.d)?', morreu no '+yTxt(p.d):', sem ano de morte')+(ageTxt(p)?', viveu '+ageTxt(p):'');
+        bar.title = lbl; bar.setAttribute('aria-label',lbl);
+        if(has){ var w = Math.max(5,(p.d-p.b)*linPpy); bar.style.width = w+'px'; if(w>=34) bar.textContent = String(p.d-p.b); }
+        bar.addEventListener('click',function(){ openLin(p); });
+        t.appendChild(bar);
+      }
+      r.appendChild(t); inner.appendChild(r);
+    });
+    evs.forEach(function(e){
+      var ln = mk('div','lev'); ln.style.left = (NW+X(e.b))+'px'; inner.appendChild(ln);
+    });
+    var wrap = mk('div','lbox'); wrap.appendChild(inner); box.appendChild(wrap);
+  } else {
+    box.appendChild(mk('p','hint','Preencha os anos de nascimento e de morte para ver as barras.'));
+  }
+  // lista
+  var ord = items.slice().sort(function(a,b){
+    var ha = isNum(a.b), hb = isNum(b.b); if(ha!==hb) return ha?-1:1; return ha ? a.b-b.b : 0;
+  });
+  ord.forEach(function(i){
+    var isE = i.k==='e';
+    var c = mk('article','card'); c.style.setProperty('--c', isE ? 'var(--ori)' : 'var(--bib)');
+    var when;
+    if(isE) when = isNum(i.b) ? yTxt(i.b) : 'sem ano';
+    else when = 'Nasceu: '+(isNum(i.b)?yTxt(i.b):'—')+' · Morreu: '+(isNum(i.d)?yTxt(i.d):'—');
+    c.appendChild(mk('div','when',when));
+    c.appendChild(mk('h3','',i.name));
+    var meta = mk('div','meta');
+    if(isE) meta.appendChild(mk('span','pill','acontecimento'));
+    else if(ageTxt(i)) meta.appendChild(mk('span','pill','viveu '+ageTxt(i)));
+    else if(isNum(i.b)||isNum(i.d)) meta.appendChild(mk('span','pill dt0','falta um dos anos'));
+    else meta.appendChild(mk('span','pill dt0','sem anos ainda'));
+    if(i.ref) meta.appendChild(mk('span','pill',i.ref));
+    c.appendChild(meta);
+    if(i.note) c.appendChild(mk('p','',i.note));
+    if(!isE && isNum(i.b) && isNum(i.d) && i.d>=i.b){
+      var cont = [], during = [];
+      pers.forEach(function(o){ if(o.id!==i.id && isNum(o.b) && isNum(o.d) && o.b<=i.d && o.d>=i.b) cont.push(o.name); });
+      evs.forEach(function(e){ if(e.b>=i.b && e.b<=i.d) during.push(e.name+' (aos '+(e.b-i.b)+')'); });
+      if(cont.length || during.length){
+        var dt = mk('details'); dt.appendChild(mk('summary','','Na mesma época'));
+        if(during.length) dt.appendChild(mk('div','','Durante a vida: '+during.join(', ')+'.'));
+        if(cont.length) dt.appendChild(mk('div','','Viveram ao mesmo tempo: '+cont.join(', ')+'.'));
+        c.appendChild(dt);
+      }
+    }
+    var acts = mk('div','acts');
+    var be = mk('button','act','Editar'); be.type='button'; be.addEventListener('click',function(){ openLin(i); });
+    var bd = mk('button','act','Excluir'); bd.type='button'; bd.addEventListener('click',function(){
+      if(confirm('Excluir "'+i.name+'"?')){ state.lin.items = state.lin.items.filter(function(x){return x.id!==i.id;}); persist(); renderLin(); }
+    });
+    acts.appendChild(be); acts.appendChild(bd); c.appendChild(acts);
+    lst.appendChild(c);
+  });
+}
+
+var dlgL = document.getElementById('dlgL'), lErr = document.getElementById('lErr');
+function lKind(){
+  var e = document.getElementById('lK').value==='e';
+  document.getElementById('lPer').hidden = e; document.getElementById('lEv').hidden = !e;
+  document.getElementById('dlgLT').textContent = (linEditing ? 'Editar ' : 'Novo ') + (e ? 'acontecimento' : 'pessoa');
+}
+document.getElementById('lK').addEventListener('change',lKind);
+function openLin(item, kind){
+  linEditing = item || null; lErr.textContent='';
+  document.getElementById('lK').value = item ? item.k : (kind||'p');
+  document.getElementById('lName').value = item ? item.name : '';
+  document.getElementById('lB').value = (item && item.k==='p' && isNum(item.b)) ? item.b : '';
+  document.getElementById('lD').value = (item && isNum(item.d)) ? item.d : '';
+  document.getElementById('lY').value = (item && item.k==='e' && isNum(item.b)) ? item.b : '';
+  document.getElementById('lRef').value = item ? item.ref : '';
+  document.getElementById('lNote').value = item ? item.note : '';
+  lKind(); dlgL.showModal(); document.getElementById('lName').focus();
+}
+function readNum(id){
+  var v = document.getElementById(id).value.trim(); if(v==='') return null;
+  var n = Number(v); return (isFinite(n) && Math.floor(n)===n) ? n : NaN;
+}
+document.getElementById('lCancel').addEventListener('click',function(){ dlgL.close(); });
+document.getElementById('frmL').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var name = document.getElementById('lName').value.trim();
+  if(!name){ lErr.textContent='Escreva o nome.'; document.getElementById('lName').focus(); return; }
+  var isE = document.getElementById('lK').value==='e', b, d = null;
+  if(isE){
+    b = readNum('lY');
+    if(b===null || isNaN(b)){ lErr.textContent='Informe o ano do acontecimento, em número inteiro.'; document.getElementById('lY').focus(); return; }
+  } else {
+    b = readNum('lB'); d = readNum('lD');
+    if(isNaN(b) || isNaN(d)){ lErr.textContent='Use números inteiros nos anos.'; return; }
+    if(b!==null && d!==null && d<b){ lErr.textContent='O ano da morte não pode ser antes do nascimento.'; document.getElementById('lD').focus(); return; }
+  }
+  var o = {id: linEditing ? linEditing.id : uid(), k: isE?'e':'p', name:name, b:b, d:d, ref:document.getElementById('lRef').value.trim(), note:document.getElementById('lNote').value.trim()};
+  if(linEditing){ state.lin.items = state.lin.items.map(function(x){ return x.id===o.id ? o : x; }); }
+  else state.lin.items.push(o);
+  persist(); dlgL.close(); renderLin();
+});
+document.getElementById('lAddP').addEventListener('click',function(){ openLin(null,'p'); });
+document.getElementById('lAddE').addEventListener('click',function(){ openLin(null,'e'); });
+document.getElementById('zIn').addEventListener('click',function(){ linPpy = Math.min(4, linPpy*1.35); renderLin(); });
+document.getElementById('zOut').addEventListener('click',function(){ linPpy = Math.max(0.08, linPpy/1.35); renderLin(); });
+document.getElementById('linBase').addEventListener('change',function(){
+  var v = this.value.trim(), n = Number(v);
+  state.lin.base = (v==='' || !isFinite(n)) ? null : Math.round(n);
+  persist(); renderLin();
+});
+document.getElementById('lClr').addEventListener('click',function(){
+  if(!state.lin.items.length) return;
+  if(confirm('Apagar todas as '+state.lin.items.length+' entradas da linhagem? Faça um backup antes, se quiser guardar.')){ state.lin.items = []; persist(); renderLin(); }
+});
+/* Gênesis 5 e 11 (texto massorético): [id, nome, idade ao gerar o herdeiro, anos vividos, referência, observação] */
+var GN = [
+  ['adao','Adão',130,930,'Gn 5:3-5',''],
+  ['sete','Sete',105,912,'Gn 5:6-8',''],
+  ['enos','Enos',90,905,'Gn 5:9-11',''],
+  ['caina','Cainã',70,910,'Gn 5:12-14',''],
+  ['maalaleel','Maalaleel',65,895,'Gn 5:15-17',''],
+  ['jarede','Jarede',162,962,'Gn 5:18-20',''],
+  ['enoque','Enoque',65,365,'Gn 5:21-24','Não morreu: "Deus o tomou" (Gn 5:24). O ano da "morte" é o fim dos 365 anos.'],
+  ['matusalem','Matusalém',187,969,'Gn 5:25-27',''],
+  ['lameque','Lameque',182,777,'Gn 5:28-31',''],
+  ['noe','Noé',502,950,'Gn 5:32; 9:28-29','Tinha 500 anos quando começou a ter filhos (Gn 5:32). Sem nasceu quando Noé tinha 502: Sem tinha 100 anos dois anos depois do Dilúvio (Gn 11:10), e o Dilúvio foi quando Noé tinha 600 (Gn 7:6).'],
+  ['sem','Sem',100,600,'Gn 11:10-11',''],
+  ['arfaxade','Arfaxade',35,438,'Gn 11:12-13',''],
+  ['sala','Salá',30,433,'Gn 11:14-15',''],
+  ['heber','Héber',34,464,'Gn 11:16-17',''],
+  ['pelegue','Pelegue',30,239,'Gn 11:18-19',''],
+  ['reu','Reú',32,239,'Gn 11:20-21',''],
+  ['serugue','Serugue',30,230,'Gn 11:22-23',''],
+  ['naor','Naor',29,148,'Gn 11:24-25',''],
+  ['tera','Terá',70,205,'Gn 11:24-32','Lê-se que Abraão nasceu quando Terá tinha 70 anos (Gn 11:26). Atos 7:4 sugere que Abraão saiu de Harã depois da morte de Terá, o que levaria a outro cálculo.'],
+  ['abraao','Abraão',100,175,'Gn 21:5; 25:7','Isaque nasceu quando Abraão tinha 100 anos.'],
+  ['isaque','Isaque',60,180,'Gn 25:26; 35:28','Jacó nasceu quando Isaque tinha 60 anos.'],
+  ['jaco','Jacó',91,147,'Gn 47:9, 28','José nasceu quando Jacó tinha cerca de 91 anos (calculado: Jacó tinha 130 quando foi ao Egito, José tinha 39; Gn 41:46; 45:6; 47:9).'],
+  ['jose','José',null,110,'Gn 50:26','']
+];
+document.getElementById('lGn').addEventListener('click',function(){
+  if(!confirm('Vou adicionar Adão até José e os acontecimentos Criação, Dilúvio e Entrada de Jacó no Egito, com os anos calculados pelas idades de Gênesis 5 e 11 (leitura direta do texto hebraico tradicional). Não apaga o que você já escreveu. Depois você pode corrigir qualquer ano. Continuar?')) return;
+  var have = {}; state.lin.items.forEach(function(i){ have[i.id]=1; });
+  var b = 0, born = {}, added = 0;
+  GN.forEach(function(g){
+    born[g[0]] = b;
+    var id = 'gn-'+g[0];
+    if(!have[id]){ state.lin.items.push({id:id,k:'p',name:g[1],b:b,d:b+g[3],ref:g[4],note:g[5]}); added++; }
+    if(g[2]!==null) b += g[2];
+  });
+  function ev(id,name,y,ref,note){ if(!have['gn-'+id]){ state.lin.items.push({id:'gn-'+id,k:'e',name:name,b:y,d:null,ref:ref,note:note}); added++; } }
+  ev('criacao','Criação de Adão',0,'Gn 1–2','Ponto de partida da contagem (ano 0).');
+  ev('diluvio','Dilúvio',born.noe+600,'Gn 7:6','Noé tinha 600 anos.');
+  ev('egito','Jacó entra no Egito',born.jaco+130,'Gn 47:9','Jacó tinha 130 anos.');
+  persist(); renderLin(); setStatus(added+' entradas adicionadas');
+});
+
+/* ---------- início ---------- */
+var local = loadLocal(); if(local) state = local;
+render();
+setStatus(local ? 'Salvo neste navegador' : '');
+initDb();
+})();
+</script>
+</body>
+</html>

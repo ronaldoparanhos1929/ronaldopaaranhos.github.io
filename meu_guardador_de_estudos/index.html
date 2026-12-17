@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <title>Meu Guardador de Estudos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">✦</div>
+        <div><strong>Meu Guardador</strong><small>de estudos</small></div>
+      </div>
+      <button class="new-note-btn" id="newNoteBtn"><span>＋</span> Nova anotação</button>
+      <div class="nav-label">BIBLIOTECA</div>
+      <nav id="categoryNav" class="category-nav"></nav>
+      <div class="sidebar-bottom">
+        <div class="storage-card">
+          <div class="storage-icon">▣</div>
+          <div><strong>Seus estudos, no seu navegador</strong><small>Faça backups regularmente para manter uma cópia segura.</small></div>
+        </div>
+        <button class="nav-action" id="backupBtn">⇩ <span>Fazer backup</span></button>
+        <button class="nav-action" id="restoreBtn">⇧ <span>Restaurar backup</span></button>
+        <button class="nav-action" id="helpBtn">ⓘ <span>Como funciona</span></button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu">☰</button>
+        <div class="breadcrumb"><span>Biblioteca</span><b>/</b><strong id="crumbCurrent">Todos os estudos</strong></div>
+        <div class="top-actions">
+          <span class="save-indicator"><i></i> Salvamento automático</span>
+          <button class="icon-btn" id="topBackup" title="Fazer backup">⇩</button>
+          <div class="avatar">E</div>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">SEU ESPAÇO DE APRENDIZADO</p>
+            <h1 id="pageTitle">Todos os estudos</h1>
+            <p class="subtitle">Guarde comandos, macetes, descobertas, imagens e tudo o que aprender.</p>
+          </div>
+          <button class="primary-btn" id="newNoteBtnTop">＋ Nova anotação</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card"><span class="stat-icon purple">▤</span><div><strong id="statNotes">0</strong><small>Anotações</small></div></div>
+          <div class="stat-card"><span class="stat-icon blue">⌘</span><div><strong id="statCommands">0</strong><small>Comandos salvos</small></div></div>
+          <div class="stat-card"><span class="stat-icon orange">▧</span><div><strong id="statImages">0</strong><small>Imagens anexadas</small></div></div>
+          <div class="stat-card"><span class="stat-icon green">☆</span><div><strong id="statFavorites">0</strong><small>Favoritos</small></div></div>
+        </div>
+
+        <div class="toolbar">
+          <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar por título, conteúdo, comando ou etiqueta..."><kbd>⌘ K</kbd></label>
+          <select id="typeFilter" aria-label="Filtrar tipo">
+            <option value="">Todos os tipos</option><option value="Comando">Comando</option><option value="Macete">Macete</option><option value="Estudo">Estudo</option><option value="Tutorial">Tutorial</option><option value="Referência">Referência</option><option value="Ideia">Ideia</option>
+          </select>
+          <select id="sortSelect" aria-label="Ordenar">
+            <option value="updated">Mais recentes</option><option value="created">Mais antigos</option><option value="title">Título A–Z</option>
+          </select>
+        </div>
+
+        <div class="section-heading">
+          <div><h2 id="listHeading">Suas anotações</h2><span id="resultCount">0 itens</span></div>
+          <div class="view-toggle"><button class="view-btn active" id="gridView" title="Visualização em cartões">▦</button><button class="view-btn" id="listView" title="Visualização em lista">☷</button></div>
+        </div>
+        <div id="notesContainer" class="notes-grid"></div>
+        <div id="emptyState" class="empty-state hidden">
+          <div class="empty-illustration">✎</div><h3>Nenhuma anotação por aqui ainda</h3>
+          <p>Registre o que você acabou de aprender. Pode ser um comando, uma dica, um passo a passo ou uma imagem.</p>
+          <button class="primary-btn" id="emptyNewBtn">＋ Criar primeira anotação</button>
+        </div>
+      </section>
+      <footer class="footer">Feito para organizar sua evolução, um aprendizado de cada vez.</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="editorModal">
+    <section class="editor-modal" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+      <div class="modal-header"><div><p class="eyebrow">SUA BASE DE CONHECIMENTO</p><h2 id="editorTitle">Nova anotação</h2></div><button class="close-btn" data-close="editorModal">×</button></div>
+      <form id="noteForm">
+        <input type="hidden" id="noteId">
+        <div class="form-grid">
+          <label class="field full"><span>Título <b>*</b></span><input id="noteTitle" required maxlength="120" placeholder="Ex.: Como enviar um projeto para o GitHub"></label>
+          <label class="field"><span>Assunto / aba</span><select id="noteCategory"></select></label>
+          <label class="field"><span>Tipo de anotação</span><select id="noteType"><option>Comando</option><option>Macete</option><option>Estudo</option><option>Tutorial</option><option>Referência</option><option>Ideia</option></select></label>
+          <label class="field full"><span>Resumo (opcional)</span><input id="noteSummary" maxlength="220" placeholder="Uma frase para lembrar rapidamente do que se trata"></label>
+          <label class="field full"><span>Conteúdo / explicação</span><textarea id="noteContent" rows="5" placeholder="Explique com suas palavras. Você pode usar listas, etapas e exemplos..."></textarea></label>
+          <label class="field full"><span>Comandos ou código (opcional)</span><textarea id="noteCode" class="code-input" rows="5" spellcheck="false" placeholder="Cole aqui comandos, códigos, fórmulas ou consultas..."></textarea><small class="hint">Use este espaço para trechos que você queira copiar rapidamente.</small></label>
+          <label class="field full"><span>Etiquetas (separe por vírgulas)</span><input id="noteTags" placeholder="ex.: git, commit, terminal, iniciante"></label>
+          <div class="field full">
+            <span>Imagens e referências visuais</span>
+            <label class="upload-zone" for="imageInput"><span class="upload-symbol">＋</span><strong>Adicionar imagens</strong><small>Escolha capturas de tela, diagramas ou fotos do seu estudo.</small><input id="imageInput" type="file" accept="image/*" multiple></label>
+            <div id="imagePreview" class="image-preview"></div>
+          </div>
+          <label class="favorite-check"><input id="noteFavorite" type="checkbox"><span>☆ Marcar como favorito</span></label>
+        </div>
+        <div class="modal-footer"><button type="button" class="text-btn danger-text hidden" id="deleteNoteBtn">Excluir anotação</button><div class="footer-spacer"></div><button type="button" class="secondary-btn" data-close="editorModal">Cancelar</button><button type="submit" class="primary-btn">Salvar anotação</button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop hidden" id="detailModal">
+    <article class="detail-modal">
+      <div class="detail-top"><span class="type-pill" id="detailType"></span><div><button class="icon-btn" id="detailEdit" title="Editar">✎</button><button class="close-btn" data-close="detailModal">×</button></div></div>
+      <h2 id="detailTitle"></h2><p class="detail-summary" id="detailSummary"></p>
+      <div class="detail-meta" id="detailMeta"></div>
+      <div class="detail-content" id="detailContent"></div>
+      <div id="detailCodeWrap" class="detail-code-wrap hidden"><div class="code-heading"><span>Comandos / código</span><button class="copy-btn" id="copyCodeBtn">▢ Copiar</button></div><pre><code id="detailCode"></code></pre></div>
+      <div id="detailImages" class="detail-images"></div>
+      <div class="detail-tags" id="detailTags"></div>
+    </article>
+  </div>
+
+  <div class="modal-backdrop hidden" id="helpModal">
+    <section class="help-modal"><div class="modal-header"><div><p class="eyebrow">GUIA RÁPIDO</p><h2>Como usar seu Guardador</h2></div><button class="close-btn" data-close="helpModal">×</button></div>
+      <div class="help-content">
+        <div><b>1. Crie uma anotação</b><p>Escolha o assunto (Git, Python, Power BI etc.), dê um título e registre o que aprendeu.</p></div>
+        <div><b>2. Guarde códigos e comandos</b><p>Use o campo separado para código. Depois, abra a anotação e copie com um clique.</p></div>
+        <div><b>3. Anexe imagens</b><p>Adicione capturas de tela, fotos de quadro, diagramas ou imagens de sistemas. Elas ficam junto da anotação.</p></div>
+        <div><b>4. Faça backup</b><p>O navegador salva automaticamente neste computador. Use “Fazer backup” para baixar um arquivo JSON com suas anotações e imagens. Guarde esse arquivo em outro local.</p></div>
+        <div class="warning-box"><b>Importante:</b> os dados ficam neste navegador e neste perfil do computador. Limpar os dados do navegador pode apagá-los. O backup é sua cópia de segurança. Para levar seus estudos a outro computador, restaure o arquivo de backup nele.</div>
+      </div>
+    </section>
+  </div>
+
+  <input id="backupFileInput" type="file" accept=".json,application/json" hidden>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
